@@ -9,7 +9,7 @@ metadata:
   updated: 2026-06-20
   agent_slug: "owasp-top10-classifier"
   frameworks:
-    owasp_top10: [A01, A02, A03, A04, A05, A06, A07, A08]
+    owasp_top10: [A01, A02, A03, A04, A05, A06, A07, A08]  # capped at 8; the skill covers all ten
 ---
 
 # OWASP Top 10 Classifier
@@ -56,16 +56,20 @@ A classification output is only complete when:
 
 | Category | Keywords (case-insensitive) | CWE anchors |
 |---|---|---|
-| **A01 Broken access control** | `access-control`, `idor`, `path traversal`, `bola`, `directory traversal`, `csrf` | CWE-22, CWE-285, CWE-639 |
-| **A02 Cryptographic failures** | `crypto`, `tls`, `mac`, `weak hash`, `md5`, `plaintext password` | CWE-327, CWE-330 |
-| **A03 Injection** | `sql`, `nosql`, `cmd-inject`, `command injection`, `xxe`, `xss`, `dom`, `template-inject`, `ldap-inject` | CWE-79, CWE-89, CWE-77, CWE-91 |
-| **A04 Insecure design** | `design flaw`, `business logic`, `race condition`, `missing rate limit` (design-stage) | CWE-840 |
-| **A05 Security misconfiguration** | `default password`, `header missing`, `cors *`, `s3 public`, `debug enabled`, `misconfig` | CWE-16, CWE-732 |
-| **A06 Vulnerable and outdated components** | `cve-`, `library out of date`, `dependency vuln` | CWE-1104 |
-| **A07 Identification and authentication failures** | `auth bypass`, `weak session`, `mfa missing`, `password policy` | CWE-287, CWE-384 |
-| **A08 Software and data integrity failures** | `serial`, `deserialization`, `unsafe-load`, `supply chain` (runtime side) | CWE-502, CWE-829 |
-| **A09 Security logging and monitoring failures** | `no logs`, `audit missing`, `siem gap` | CWE-778 |
-| **A10 Server-side request forgery** | `ssrf`, `internal callback`, `metadata endpoint` | CWE-918 |
+| **A01 Broken Access Control** | `access control`, `idor`, `bola`, `path traversal`, `csrf`, `ssrf`, `metadata endpoint`, `open redirect` | CWE-22, CWE-285, CWE-352, CWE-639, CWE-862, CWE-918 |
+| **A02 Security Misconfiguration** | `default password`, `header missing`, `cors *`, `s3 public`, `debug enabled`, `misconfig`, `xxe` | CWE-16, CWE-489, CWE-611, CWE-942 |
+| **A03 Software Supply Chain Failures** | `cve-`, `outdated component`, `vulnerable dependency`, `supply chain`, `typosquat` | CWE-1104, CWE-1357, CWE-1395 |
+| **A04 Cryptographic Failures** | `crypto`, `weak tls`, `weak hash`, `md5`, `cleartext`, `plaintext password` | CWE-319, CWE-327, CWE-330, CWE-916 |
+| **A05 Injection** | `sql`, `nosql`, `command injection`, `xss`, `template injection`, `ldap injection` | CWE-20, CWE-77, CWE-79, CWE-89, CWE-94 |
+| **A06 Insecure Design** | `design flaw`, `business logic`, `race condition`, `missing rate limit` | CWE-362, CWE-434, CWE-522, CWE-841 |
+| **A07 Authentication Failures** | `auth bypass`, `weak session`, `session fixation`, `mfa missing`, `password policy` | CWE-287, CWE-307, CWE-384, CWE-798 |
+| **A08 Software or Data Integrity Failures** | `deserialization`, `unsafe-load`, `unsigned update` | CWE-345, CWE-494, CWE-502, CWE-829 |
+| **A09 Security Logging and Alerting Failures** | `no logs`, `audit missing`, `siem gap`, `no alert` | CWE-117, CWE-532, CWE-778 |
+| **A10 Mishandling of Exceptional Conditions** | `fail open`, `unhandled exception`, `stack trace`, `verbose error` | CWE-209, CWE-476, CWE-636, CWE-755 |
+
+The tool uses the complete CWE list per category from `shared/scripts/owasp_top10.py`; the anchors above are the common ones.
+
+**Codes from the 2021 edition mean different things.** A 2021 `A03` is Injection; a 2025 `A03` is Software Supply Chain Failures. Translate before comparing: 2021 A02→A04, A03→A05, A04→A06, A05→A02, A06→A03, A10→A01; A01, A07, A08 and A09 keep their number.
 
 ## USAP Runtime Contract
 
@@ -74,7 +78,7 @@ Output payload conforms to `standards/output-contract.md`. Required fields popul
 - `agent_slug: "owasp-top10-classifier"`
 - `intent_type: "detect"` (or `"report"` on out-of-scope)
 - `action`, `rationale`, `confidence`, `severity`
-- `key_findings` — each entry begins with the OWASP code (`A03: ...`)
+- `key_findings` — each entry begins with the OWASP code (`A05: ...`)
 - `evidence_references` — required at `high` and above
 - `next_agents` — always populated
 - `human_approval_required: false` (this skill never recommends mutations)

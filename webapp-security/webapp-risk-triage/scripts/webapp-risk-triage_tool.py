@@ -33,11 +33,12 @@ SEVERITY_MATRIX = {
 
 EXPLOIT_BUMP = {"theoretical": 0, "poc": 0, "public-exploit": 1, "active-in-the-wild": 1}
 
+# OWASP Top 10:2025 codes.
 OWASP_HEURISTICS = (
-    (("sql", "nosql", "cmd-inject", "xxe", "xss", "dom", "template-inject"), "A03"),
+    (("sql", "nosql", "cmd-inject", "xss", "dom", "template-inject"), "A05"),
     (("auth", "session", "mfa", "password", "weak_auth"), "A07"),
-    (("redirect", "cors", "csrf-token-missing", "broken_access"), "A01"),
-    (("public", "default password", "header missing", "misconfig"), "A05"),
+    (("redirect", "cors", "csrf-token-missing", "ssrf", "broken_access"), "A01"),
+    (("public", "default password", "header missing", "misconfig", "xxe"), "A02"),
     (("serial", "deserialization"), "A08"),
 )
 

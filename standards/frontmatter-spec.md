@@ -125,7 +125,7 @@ Top-level form (preferred):
 name: detection-engineering
 description: ...
 license: MIT
-mitre_attack: [T1059.001, T1098.001, T1110, T1562.008]
+mitre_attack: [T1059.001, T1098.001, T1110, T1685.008]
 nist_csf:     [DE.AE-02, DE.CM-01, DE.CM-09]
 metadata:
   version: "2.0.0"

@@ -49,7 +49,7 @@
     "T1619",
     "T1098.001",
     "T1530",
-    "T1562.008"
+    "T1685.002"
   ],
   "affected_assets": [
     "repo:acme-corp/payments-service",

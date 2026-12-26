@@ -82,20 +82,20 @@ Invoke all tools with `--output json` for machine-readable output compatible wit
 
 ---
 
-## OWASP Top 10 Coverage (2021)
+## OWASP Top 10 Coverage (2025)
 
 | Category | Skills | Detection Method |
 |---|---|---|
-| A01 — Broken Access Control | `appsec-code-review`, `sast-dast-coordinator` | Static pattern matching; DAST auth bypass probes |
-| A02 — Cryptographic Failures | `appsec-code-review`, `secure-sdlc` | Algorithm allowlist check; TLS version scan |
-| A03 — Injection | `appsec-code-review`, `sast-dast-coordinator` | Parameterized query enforcement; DAST injection payloads |
-| A04 — Insecure Design | `secure-sdlc` | Threat model review; abuse case analysis |
-| A05 — Security Misconfiguration | `pipeline-security-scan`, `devsecops-pipeline` | Pipeline YAML audit; default credential checks |
-| A06 — Vulnerable and Outdated Components | `supply-chain-risk`, `sast-dast-coordinator` | SBOM diff against CVE database; SCA results coordination |
-| A07 — Identification and Auth Failures | `appsec-code-review`, `secure-sdlc` | Session management pattern review; JWT validation check |
-| A08 — Software and Data Integrity Failures | `build-integrity`, `supply-chain-risk` | Artifact signing verification; SLSA provenance check |
-| A09 — Security Logging and Monitoring Failures | `secure-sdlc`, `appsec-code-review` | Logging coverage review; sensitive data in logs pattern |
-| A10 — Server-Side Request Forgery | `appsec-code-review`, `sast-dast-coordinator` | URL validation pattern check; DAST SSRF probes |
+| A01 — Broken Access Control (includes SSRF) | `appsec-code-review`, `sast-dast-coordinator` | Static pattern matching; DAST auth bypass and SSRF probes |
+| A02 — Security Misconfiguration | `pipeline-security-scan`, `devsecops-pipeline` | Pipeline YAML audit; default credential checks |
+| A03 — Software Supply Chain Failures | `supply-chain-risk`, `build-integrity`, `sast-dast-coordinator` | SBOM diff against CVE database; provenance checks; SCA results coordination |
+| A04 — Cryptographic Failures | `appsec-code-review`, `secure-sdlc` | Algorithm allowlist check; TLS version scan |
+| A05 — Injection | `appsec-code-review`, `sast-dast-coordinator` | Parameterized query enforcement; DAST injection payloads |
+| A06 — Insecure Design | `secure-sdlc` | Threat model review; abuse case analysis |
+| A07 — Authentication Failures | `appsec-code-review`, `secure-sdlc` | Session management pattern review; JWT validation check |
+| A08 — Software or Data Integrity Failures | `build-integrity`, `supply-chain-risk` | Artifact signing verification; SLSA provenance check |
+| A09 — Security Logging and Alerting Failures | `secure-sdlc`, `appsec-code-review` | Logging coverage review; sensitive data in logs pattern |
+| A10 — Mishandling of Exceptional Conditions | `appsec-code-review` | Fail-open and swallowed-exception review; error message leakage |
 
 ---
 
@@ -233,7 +233,7 @@ L4 skills have authority to produce `block_required: true` decisions. L3 skills 
 |---|---|
 | OWASP SAMM 2.0 | Secure SDLC maturity model; `secure-sdlc` maturity scoring |
 | BSIMM 14 | Observed security practices benchmark; gap analysis for `secure-sdlc` |
-| OWASP Top 10 (2021) | Primary vulnerability taxonomy for `appsec-code-review` and `sast-dast-coordinator` |
+| OWASP Top 10 (2025) | Primary vulnerability taxonomy for `appsec-code-review` and `sast-dast-coordinator` |
 | CWE Top 25 | Secondary finding classification; CWE IDs attached to all findings |
 | SLSA Framework (L1-L4) | Build integrity and provenance requirements; `build-integrity` assessment |
 | Sigstore / cosign | Artifact signing mechanism referenced in `build-integrity` |

@@ -210,8 +210,8 @@ The skills in this domain map to the MITRE ATT&CK Enterprise and ICS matrices as
 |---|---|---|
 | Valid Accounts — Cloud | T1078.004 | cloud-security-posture (IAM anomaly → cascade to identity-access-risk) |
 | Exploit Public-Facing Application | T1190 | cloud-security-posture (internet-facing resources), cloud-workload-protection, container-image-scan (vulnerable base-image/dependency component reachable from a public-facing image) |
-| Drive-by Compromise (HMI) | T1817 (ICS) | ot-iot-device-security |
-| Default Credentials (IoT) | T1812 (ICS) | ot-iot-device-security |
+| Drive-by Compromise (HMI) | T0817 (ICS) | ot-iot-device-security |
+| Default Credentials (IoT) | T0812 (ICS) | ot-iot-device-security |
 
 ### Execution
 
@@ -240,13 +240,13 @@ The skills in this domain map to the MITRE ATT&CK Enterprise and ICS matrices as
 | Escape to Host | T1611 | cloud-workload-protection (privileged container detection) |
 | Exploitation for Privilege Escalation | T1068 | endpoint-os-security (patch priority matrix) |
 
-### Defense Evasion
+### Defense Impairment
 
 | Technique | ID | Detecting Skill |
 |---|---|---|
 | Modify Cloud Compute Infrastructure | T1578 | cloud-security-posture (drift detection) |
-| Impair Defenses — Disable Cloud Logs | T1562.008 | cloud-security-posture (CloudTrail / Azure Monitor checks) |
-| Impair Defenses — Disable or Modify Tools | T1562.001 | endpoint-os-security (EDR agent offline detection) |
+| Disable or Modify Cloud Log | T1685.002 | cloud-security-posture (CloudTrail / Azure Monitor checks) |
+| Disable or Modify Tools | T1685 | endpoint-os-security (EDR agent offline detection) |
 
 ### Credential Access
 

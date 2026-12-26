@@ -7,48 +7,42 @@ emits a USAP 11-field contract payload. Stdlib only.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 SLUG = "owasp-top10-classifier"
 
-# (code, label, keywords, cwe_anchors)
-CATEGORIES = [
-    ("A01", "Broken access control",
-     ("access-control", "idor", "path traversal", "bola", "directory traversal", "csrf"),
-     ("CWE-22", "CWE-285", "CWE-639")),
-    ("A02", "Cryptographic failures",
-     ("crypto", "tls", "mac", "weak hash", "md5", "plaintext password"),
-     ("CWE-327", "CWE-330")),
-    ("A03", "Injection",
-     ("sql", "nosql", "cmd-inject", "command injection", "xxe", "xss", "dom",
-      "template-inject", "ldap-inject"),
-     ("CWE-79", "CWE-89", "CWE-77", "CWE-91")),
-    ("A04", "Insecure design",
-     ("design flaw", "business logic", "race condition", "missing rate limit"),
-     ("CWE-840",)),
-    ("A05", "Security misconfiguration",
-     ("default password", "header missing", "cors *", "s3 public", "debug enabled",
-      "misconfig"),
-     ("CWE-16", "CWE-732")),
-    ("A06", "Vulnerable and outdated components",
-     ("cve-", "library out of date", "dependency vuln"),
-     ("CWE-1104",)),
-    ("A07", "Identification and authentication failures",
-     ("auth bypass", "weak session", "mfa missing", "password policy"),
-     ("CWE-287", "CWE-384")),
-    ("A08", "Software and data integrity failures",
-     ("serial", "deserialization", "unsafe-load", "supply chain"),
-     ("CWE-502", "CWE-829")),
-    ("A09", "Security logging and monitoring failures",
-     ("no logs", "audit missing", "siem gap"),
-     ("CWE-778",)),
-    ("A10", "Server-side request forgery",
-     ("ssrf", "internal callback", "metadata endpoint"),
-     ("CWE-918",)),
-]
+REPO_ROOT = Path(__file__).resolve().parents[3]
+_spec = importlib.util.spec_from_file_location("owasp_top10", REPO_ROOT / "shared" / "scripts" / "owasp_top10.py")
+owasp_top10 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(owasp_top10)  # type: ignore[union-attr]
+
+# Keywords per OWASP Top 10:2025 category. Names and CWE lists come from
+# shared/scripts/owasp_top10.py. A keyword matches at a word start, so "dom xss"
+# matches but "random" does not.
+KEYWORDS = {
+    "A01": ("access control", "access-control", "idor", "path traversal", "bola",
+            "directory traversal", "csrf", "ssrf", "server-side request forgery",
+            "metadata endpoint", "open redirect"),
+    "A02": ("default password", "default credential", "header missing", "missing header", "cors *",
+            "s3 public", "debug enabled", "misconfig", "xxe", "xml external entit"),
+    "A03": ("cve-", "library out of date", "outdated librar", "outdated component",
+            "dependency vuln", "vulnerable dependenc", "supply chain", "typosquat"),
+    "A04": ("crypto", "weak tls", "weak hash", "md5", "sha1", "cleartext", "plaintext password"),
+    "A05": ("sql", "nosql", "cmd-inject", "command injection", "xss", "cross-site scripting",
+            "template-inject", "template injection", "ldap-inject", "ldap injection"),
+    "A06": ("design flaw", "business logic", "race condition", "missing rate limit"),
+    "A07": ("auth bypass", "authentication bypass", "weak session", "session fixation",
+            "mfa missing", "missing mfa", "password policy"),
+    "A08": ("deserializ", "deserialis", "unsafe-load", "unsigned update"),
+    "A09": ("no logs", "no audit log", "audit missing", "siem gap", "no alert"),
+    "A10": ("fail open", "fails open", "fail-open", "unhandled exception", "stack trace",
+            "verbose error", "swallowed exception"),
+}
 
 DEFAULT_FINDING = {
     "description": (
@@ -75,14 +69,16 @@ def _classify(finding: dict) -> list[tuple[str, str, float, list[str]]]:
     cvss = float(finding.get("cvss_score") or 0)
 
     results = []
-    for code, label, kws, cwes in CATEGORIES:
+    cwe_code = owasp_top10.category_for_cwe(cwe)
+    for code, kws in KEYWORDS.items():
+        label = owasp_top10.name(code)
         score = 0.0
         hits = []
         for kw in kws:
-            if kw in desc:
+            if re.search(rf"(?<![a-z0-9]){re.escape(kw)}", desc):
                 score = min(0.7, score + 0.5)
                 hits.append(kw)
-        if cwe in cwes:
+        if code == cwe_code:
             score = min(1.0, score + 0.5)
             hits.append(cwe)
         results.append((code, label, score, hits))

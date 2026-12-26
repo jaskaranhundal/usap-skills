@@ -10,7 +10,7 @@ metadata:
   agent_slug: "patch-candidate"
   frameworks:
     mitre_attack: [T1190]
-    owasp_top10: [A03, A05, A07]
+    owasp_top10: [A02, A05, A07]
 disable-model-invocation: true
 user-invocable: true
 allowed-tools: "Read Glob Grep Bash(git diff:*) Bash(git apply --check:*)"

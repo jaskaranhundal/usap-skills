@@ -61,20 +61,20 @@ python scripts/appsec-code-review_tool.py --output json
 
 ---
 
-## OWASP Top 10 Coverage (2021)
+## OWASP Top 10 Coverage (2025)
 
 | ID | Category | Review Approach |
 |---|---|---|
-| A01 | Broken Access Control | Check authorization checks on all endpoints; review IDOR patterns |
-| A02 | Cryptographic Failures | Verify TLS versions, key sizes, hashing algorithms |
-| A03 | Injection | Parameterized queries, input sanitization, template injection |
-| A04 | Insecure Design | Logic flaw review, threat model alignment |
-| A05 | Security Misconfiguration | Default credentials, debug flags, exposed admin endpoints |
-| A06 | Vulnerable Components | Dependency version check against known CVE databases |
-| A07 | Auth Failures | Session management, JWT validation, password storage |
-| A08 | Data Integrity Failures | Deserialization, SBOM validation, CI/CD integrity |
-| A09 | Logging Failures | Sensitive data in logs, missing security event logging |
-| A10 | SSRF | URL validation, request forwarding controls |
+| A01 | Broken Access Control | Check authorization on all endpoints; review IDOR patterns; validate outbound URLs (SSRF) |
+| A02 | Security Misconfiguration | Default credentials, debug flags, exposed admin endpoints, XML external entities |
+| A03 | Software Supply Chain Failures | Dependency versions against known CVE databases; lockfile and registry provenance |
+| A04 | Cryptographic Failures | Verify TLS versions, key sizes, hashing algorithms |
+| A05 | Injection | Parameterized queries, input sanitization, template injection |
+| A06 | Insecure Design | Logic flaw review, threat model alignment |
+| A07 | Authentication Failures | Session management, JWT validation, password storage |
+| A08 | Software or Data Integrity Failures | Deserialization, artifact signatures, CI/CD integrity |
+| A09 | Security Logging and Alerting Failures | Sensitive data in logs, missing security event logging or alerts |
+| A10 | Mishandling of Exceptional Conditions | Fail-open paths, swallowed exceptions, error messages that leak internals |
 
 ---
 

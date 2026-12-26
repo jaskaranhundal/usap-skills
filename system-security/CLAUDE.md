@@ -18,7 +18,7 @@ Subdomains covered by this domain:
 
 | Skill | Slug | Primary Tool | MITRE Coverage |
 |---|---|---|---|
-| os-hardening | system-security/os-hardening | os-hardening_tool.py | T1222, T1068, T1021.004, T1548.001, T1562.002 |
+| os-hardening | system-security/os-hardening | os-hardening_tool.py | T1222, T1068, T1021.004, T1548.001, T1685.001 |
 
 All skill paths are relative from the repository root as `system-security/<slug>/`.
 

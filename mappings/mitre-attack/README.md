@@ -7,7 +7,7 @@ Auto-generated from `metadata.frameworks.mitre_attack` arrays across every activ
 | File | Source | Use |
 |---|---|---|
 | `attack-navigator-layer.json` | Navigator v4.5 layer | Load in <https://mitre-attack.github.io/attack-navigator/> to see per-technique skill counts. |
-| `ATTACK_COVERAGE.md` | Per-tactic kill-chain rollup | Read directly on GitHub. Reconnaissance through Impact, each tactic with an ASCII bar (covered / MITRE v16 total) and a table of T-IDs with covering skills. |
+| `ATTACK_COVERAGE.md` | Per-tactic kill-chain rollup | Read directly on GitHub. Reconnaissance through Impact, each tactic with an ASCII bar (covered / MITRE v20.2 total) and a table of T-IDs with covering skills. |
 | `coverage-summary.md` | Per-technique markdown table | Read directly on GitHub. Shows which skills cover each technique and how many techniques each domain cites. |
 
 ## Regenerate

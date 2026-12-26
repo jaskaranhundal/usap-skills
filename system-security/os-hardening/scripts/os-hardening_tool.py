@@ -31,7 +31,7 @@ TABLE = {
     "world_writable_system_files": ("critical", "detect", "T1222", "Correct permissions on system files (remove world-write)"),
     "unpatched_lpe_cve": ("critical", "respond", "T1068", "Patch the local privilege-escalation CVE immediately"),
     "weak_ssh_config": ("high", "detect", "T1021.004", "Harden sshd: disable root login and password auth, restrict ciphers"),
-    "missing_audit_logging": ("high", "detect", "T1562.002", "Enable auditd / Windows Event Logging with a shipped baseline"),
+    "missing_audit_logging": ("high", "detect", "T1685.001", "Enable auditd / Windows Event Logging with a shipped baseline"),
     "suid_sgid_outside_baseline": ("high", "detect", "T1548.001", "Remove or justify SUID/SGID binaries outside the baseline"),
     "missing_kernel_hardening": ("high", "detect", "T1055", "Enable ASLR, NX and seccomp"),
     "cleartext_protocol_services": ("high", "detect", "T1040", "Disable Telnet/FTP/rsh; use SSH/SFTP"),

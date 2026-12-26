@@ -21,18 +21,18 @@ Skills in this domain secure the software development lifecycle from code review
 secure-sdlc → appsec-code-review → sast-dast-coordinator → devsecops-pipeline → build-integrity → supply-chain-risk
 ```
 
-## OWASP Top 10 Coverage (2021)
+## OWASP Top 10 Coverage (2025)
 
 - A01: Broken Access Control
-- A02: Cryptographic Failures
-- A03: Injection
-- A04: Insecure Design
-- A05: Security Misconfiguration
-- A06: Vulnerable and Outdated Components
-- A07: Identification and Authentication Failures
-- A08: Software and Data Integrity Failures
-- A09: Security Logging and Monitoring Failures
-- A10: Server-Side Request Forgery
+- A02: Security Misconfiguration
+- A03: Software Supply Chain Failures
+- A04: Cryptographic Failures
+- A05: Injection
+- A06: Insecure Design
+- A07: Authentication Failures
+- A08: Software or Data Integrity Failures
+- A09: Security Logging and Alerting Failures
+- A10: Mishandling of Exceptional Conditions
 
 ## Orchestrator Agent
 

@@ -11,7 +11,7 @@ metadata:
   usap_level: "L3"
   frameworks:
     mitre_attack: [T1078, T1190]
-    owasp_top10: [A01, A03, A07]
+    owasp_top10: [A01, A05, A07]
 user-invocable: true
 allowed-tools: "Read Grep Glob"
 disallowed-tools: "Bash(rm:*) Bash(sudo:*)"

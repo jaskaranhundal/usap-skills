@@ -73,7 +73,7 @@ ANOMALY_PATTERNS: List[Tuple[str, List[str], str, str]] = [
          "deletedetector", "disableguardduty", "disablesecurityhub",
          "stopconfigurationrecorder", "logging disabled", "trail deleted", "guardduty disabled"],
         "critical",
-        "T1562.008",
+        "T1685.002",
     ),
     (
         "backdoor_creation",

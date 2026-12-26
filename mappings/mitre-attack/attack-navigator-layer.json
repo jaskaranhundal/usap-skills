@@ -1,7 +1,7 @@
 {
   "name": "USAP MITRE ATT&CK Coverage",
   "versions": {
-    "attack": "16",
+    "attack": "20",
     "navigator": "4.9.5",
     "layer": "4.5"
   },
@@ -403,16 +403,6 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1090",
-      "score": 1,
-      "color": "",
-      "comment": "USAP skills covering: pentest/web-app-pentest",
-      "enabled": true,
-      "metadata": [],
-      "links": [],
-      "showSubtechniques": true
-    },
-    {
       "techniqueID": "T1098.001",
       "score": 1,
       "color": "",
@@ -524,9 +514,9 @@
     },
     {
       "techniqueID": "T1195.001",
-      "score": 3,
+      "score": 4,
       "color": "",
-      "comment": "USAP skills covering: appsec-devsecops/supply-chain-risk, appsec-devsecops/supply-chain-simulation, detection/threat-intelligence",
+      "comment": "USAP skills covering: appsec-devsecops/supply-chain-risk, appsec-devsecops/supply-chain-simulation, detection/threat-intelligence, pentest/web-app-pentest",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -544,9 +534,9 @@
     },
     {
       "techniqueID": "T1203",
-      "score": 3,
+      "score": 2,
       "color": "",
-      "comment": "USAP skills covering: pentest/web-app-pentest, response/zero-day-response, system-security/os-hardening",
+      "comment": "USAP skills covering: response/zero-day-response, system-security/os-hardening",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -753,46 +743,6 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1562",
-      "score": 4,
-      "color": "",
-      "comment": "USAP skills covering: governance/security-debt-tracker, governance/security-roadmap-planner, pentest/web-app-pentest, response/incident-commander",
-      "enabled": true,
-      "metadata": [],
-      "links": [],
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1562.001",
-      "score": 1,
-      "color": "",
-      "comment": "USAP skills covering: governance/persona-coverage-audit",
-      "enabled": true,
-      "metadata": [],
-      "links": [],
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1562.002",
-      "score": 1,
-      "color": "",
-      "comment": "USAP skills covering: system-security/os-hardening",
-      "enabled": true,
-      "metadata": [],
-      "links": [],
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1562.008",
-      "score": 2,
-      "color": "",
-      "comment": "USAP skills covering: cloud-infra/cloud-security-posture, detection/detection-engineering",
-      "enabled": true,
-      "metadata": [],
-      "links": [],
-      "showSubtechniques": true
-    },
-    {
       "techniqueID": "T1563.001",
       "score": 1,
       "color": "",
@@ -927,6 +877,36 @@
       "score": 1,
       "color": "",
       "comment": "USAP skills covering: identity-access/identity-access-risk",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685",
+      "score": 5,
+      "color": "",
+      "comment": "USAP skills covering: governance/persona-coverage-audit, governance/security-debt-tracker, governance/security-roadmap-planner, pentest/web-app-pentest, response/incident-commander",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685.001",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: system-security/os-hardening",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685.002",
+      "score": 2,
+      "color": "",
+      "comment": "USAP skills covering: cloud-infra/cloud-security-posture, detection/detection-engineering",
       "enabled": true,
       "metadata": [],
       "links": [],

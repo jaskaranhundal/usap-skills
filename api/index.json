@@ -118,7 +118,7 @@
         ],
         "owasp_top10": [
           "A01",
-          "A03",
+          "A02",
           "A05"
         ]
       },
@@ -138,7 +138,7 @@
           "T1190"
         ],
         "owasp_top10": [
-          "A03",
+          "A02",
           "A05",
           "A07"
         ]
@@ -222,7 +222,7 @@
         ],
         "owasp_top10": [
           "A01",
-          "A04"
+          "A06"
         ]
       },
       "allowed-tools": "Read Glob Grep"
@@ -244,9 +244,9 @@
         ],
         "owasp_top10": [
           "A01",
+          "A02",
           "A03",
-          "A05",
-          "A06"
+          "A05"
         ]
       },
       "allowed-tools": "Read Glob Grep Bash(git:*) Bash(find:*) Bash(grep:*)"
@@ -382,7 +382,7 @@
           "T1059.001",
           "T1098.001",
           "T1110",
-          "T1562.008"
+          "T1685.002"
         ],
         "nist_csf": [
           "DE.AE-02",
@@ -1020,7 +1020,7 @@
         ],
         "owasp_top10": [
           "A01",
-          "A03",
+          "A05",
           "A07"
         ]
       },
@@ -1035,18 +1035,7 @@
       "category": "usap-webapp",
       "version": "1.0.0",
       "agent_slug": "owasp-top10-classifier",
-      "frameworks": {
-        "owasp_top10": [
-          "A01",
-          "A02",
-          "A03",
-          "A04",
-          "A05",
-          "A06",
-          "A07",
-          "A08"
-        ]
-      }
+      "frameworks": {}
     },
     {
       "name": "webapp-risk-triage",
@@ -1063,7 +1052,7 @@
         ],
         "owasp_top10": [
           "A01",
-          "A03",
+          "A02",
           "A05",
           "A07"
         ]

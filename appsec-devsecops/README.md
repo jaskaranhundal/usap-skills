@@ -6,7 +6,7 @@ Skills for securing the software development lifecycle from code review through 
 
 The `appsec-devsecops/` domain provides eight USAP skill packages that collectively enforce security from the earliest developer touchpoint (pre-commit) to the final release gate (artifact signing and SBOM delivery). Each skill is self-contained and executable as a standalone module; the [cs-devsecops-engineer](../agents/devsecops/cs-devsecops-engineer.md) agent orchestrates them into coherent security gate workflows.
 
-This domain directly addresses the OWASP Top 10 (2021), CWE Top 25, SLSA Framework levels 1-4, OWASP SAMM maturity model, and NIST SSDF secure development practice areas.
+This domain directly addresses the OWASP Top 10 (2025), CWE Top 25, SLSA Framework levels 1-4, OWASP SAMM maturity model, and NIST SSDF secure development practice areas.
 
 ## Skills
 
@@ -140,7 +140,7 @@ python appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_to
 
 | Standard | Covered By |
 |---|---|
-| OWASP Top 10 (2021) | `appsec-code-review`, `sast-dast-coordinator`, `secure-sdlc` |
+| OWASP Top 10 (2025) | `appsec-code-review`, `sast-dast-coordinator`, `secure-sdlc` |
 | CWE Top 25 | `appsec-code-review`, `sast-dast-coordinator` |
 | OWASP SAMM 2.0 | `secure-sdlc` |
 | BSIMM 14 | `secure-sdlc` |

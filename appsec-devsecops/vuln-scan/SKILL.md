@@ -10,7 +10,7 @@ metadata:
   agent_slug: "vuln-scan"
   frameworks:
     mitre_attack: [T1190, T1078, T1552.001]
-    owasp_top10: [A01, A03, A05, A06]
+    owasp_top10: [A01, A02, A03, A05]
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: "Read Glob Grep Bash(git:*) Bash(find:*) Bash(grep:*)"

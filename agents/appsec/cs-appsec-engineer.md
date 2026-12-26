@@ -52,7 +52,7 @@ The agent does not author rules or run scanners. It composes the existing skill 
 
 **ALWAYS:**
 1. Run `webapp-risk-triage` first when the input is a finding. Use its `next_agents` recommendation as the routing key.
-2. Cite the specific OWASP code and the specific upstream USAP skill in every output (`A03`, `webapp-risk-triage`, etc.).
+2. Cite the specific OWASP code and the specific upstream USAP skill in every output (`A05:2025`, `webapp-risk-triage`, etc.).
 3. Surface `human_approval_required: true` for any WAF rule, schema rewrite, or auth-model change recommendation.
 4. Fetch code-review evidence from a live MCP connector first (`mcp:code:get_pr_diff`, `mcp:code:list_repos`) when the input names a repo, commit, or PR — reason from the fetched diff, not from operator-described code state.
 5. Cite every finding with a resolvable `evidence_references[].source` — the `mcp:<logical>:<tool>:<tool_call_id>` of the call that produced it, or `local://<repo-relative-path>` for an in-repo file. A finding with no resolvable source is rejected by the output contract.

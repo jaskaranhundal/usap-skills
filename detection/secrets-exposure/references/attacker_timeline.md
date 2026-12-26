@@ -23,7 +23,7 @@ The timelines are based on real-world incident data and threat intelligence repo
 | T+10m | Creates backdoor user | `iam:CreateUser`, `iam:CreateAccessKey`, `iam:AttachUserPolicy` | T1098.001 |
 | T+15m | Starts data exfiltration | `s3:GetObject` (all buckets), `secretsmanager:GetSecretValue` | T1530 |
 | T+20m | Checks for CloudTrail | `cloudtrail:DescribeTrails`, `cloudtrail:GetTrailStatus` | T1526 |
-| T+25m | Disables logging | `cloudtrail:StopLogging` or `cloudtrail:DeleteTrail` | T1562.008 |
+| T+25m | Disables logging | `cloudtrail:StopLogging` or `cloudtrail:DeleteTrail` | T1685.002 |
 | T+30m | Deploys crypto miner | `ec2:RunInstances` (GPU instances, high cost) | T1496 |
 | T+45m | Completes bulk data export | `s3:GetObject` via sync tools | T1530 |
 | T+2h | Account may be useless to legitimate owner | Billing spike, resource deletion | T1485 |

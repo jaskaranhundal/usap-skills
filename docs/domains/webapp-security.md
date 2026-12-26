@@ -11,9 +11,9 @@ Webapp and API security skills for runtime triage and OWASP Top 10 / OWASP API T
 
 | Slug | Level | Intent | Frameworks (frontmatter) |
 |---|---|---|---|
-| `webapp-risk-triage` | L3 | analyze | OWASP A01, A03, A05, A07; MITRE T1190 |
-| `owasp-top10-classifier` | L3 | detect | OWASP A01–A08 |
-| `api-security-posture` | L3 | analyze | OWASP A01, A03, A07; MITRE T1078, T1190 |
+| `webapp-risk-triage` | L3 | analyze | OWASP A01, A02, A05, A07; MITRE T1190 |
+| `owasp-top10-classifier` | L3 | detect | OWASP A01–A10 |
+| `api-security-posture` | L3 | analyze | OWASP A01, A05, A07; MITRE T1078, T1190 |
 
 ## Orchestrator
 

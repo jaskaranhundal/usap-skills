@@ -160,7 +160,7 @@ This gate runs before every scheduled hunt sprint and before any reactive hunt t
 | Execution | TA0002 | threat-hunting, behavioral-analytics, detection-engineering |
 | Persistence | TA0003 | deception-honeypot, threat-hunting, behavioral-analytics |
 | Privilege Escalation | TA0004 | behavioral-analytics, secrets-exposure, threat-hunting |
-| Defense Evasion | TA0005 | threat-hunting, detection-engineering, behavioral-analytics |
+| Stealth, Defense Impairment | TA0005, TA0112 | threat-hunting, detection-engineering, behavioral-analytics |
 | Credential Access | TA0006 | secrets-exposure, threat-hunting, behavioral-analytics |
 | Discovery | TA0007 | threat-hunting, deception-honeypot, network-exposure |
 | Lateral Movement | TA0008 | threat-hunting, behavioral-analytics, deception-honeypot |

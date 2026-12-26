@@ -2,7 +2,7 @@
 name: persona-coverage-audit
 description: USAP agent skill for Persona Coverage Audit. Use for measuring which security-relevant sessions carried a recorded USAP persona pass and reporting the uncovered ones.
 license: MIT
-mitre_attack: [T1562.001]
+mitre_attack: [T1685]
 nist_csf: [GV.OV-01, GV.PO-01, ID.IM-01]
 metadata:
   version: "1.0.0"
@@ -42,7 +42,7 @@ The USAP persona gate (`plugins/usap/hooks/`) blocks writes to CI, IaC, hooks, s
 
 | Observation | Severity | Meaning | Framework mapping |
 |---|---|---|---|
-| Gated sessions exist, zero passes recorded | `high` | The gate did not fire or was bypassed for every change; treat as a disabled control | ATT&CK T1562.001 (Impair Defenses: Disable or Modify Tools) as the adversarial analogue; NIST CSF GV.OV-01 |
+| Gated sessions exist, zero passes recorded | `high` | The gate did not fire or was bypassed for every change; treat as a disabled control | ATT&CK T1685 (Impair Defenses: Disable or Modify Tools) as the adversarial analogue; NIST CSF GV.OV-01 |
 | Some gated sessions without a pass | `medium` | Partial coverage; each uncovered change needs a retrospective review | NIST CSF ID.IM-01 |
 | Gated session with `hook_seen: false` | adds to `medium` or `high` | The plugin was not loaded in that session (accepted residual risk DR-7); the bypass is now visible | NIST CSF GV.PO-01 |
 | Every gated session covered | `low` | Control operating as designed | GV.OV-01 |
