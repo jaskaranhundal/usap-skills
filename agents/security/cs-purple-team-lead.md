@@ -313,8 +313,8 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 python3 shared/scripts/bb_scope_enforcer.py --target "fintech.example.com" --scope-file scope.json
 cat tests/scenarios/themes/ransomware/2026-q3-fintech-ransomware.yaml
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$ENGAGEMENT_JSON" --output json
-python3 detection/detection-engineering/scripts/detection-engineering_tool.py --output json
-python3 response/incident-classification/scripts/incident-classification_tool.py --output json
+python3 detection/detection-engineering/scripts/detection-engineering_tool.py --input "$INPUT_JSON" --output json
+python3 response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
 
 # Run a Threat Test for a specific TTP
 python3 red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$PLAY_JSON" --output json

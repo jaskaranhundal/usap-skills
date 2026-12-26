@@ -223,23 +223,23 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
 
 1. **Threat Hunting Tool**
    - **Path:** `../../detection/threat-hunting/scripts/threat-hunting_tool.py`
-   - **Usage:** `python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --output json`
+   - **Usage:** `python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json`
 
 2. **Behavioral Analytics Tool**
    - **Path:** `../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py`
-   - **Usage:** `python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json`
+   - **Usage:** `python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json`
 
 3. **Secrets Exposure Tool**
    - **Path:** `../../detection/secrets-exposure/scripts/secrets-exposure_tool.py`
-   - **Usage:** `python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --output json`
+   - **Usage:** `python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --input "$INPUT_JSON" --output json`
 
 4. **Incident Classification Tool**
    - **Path:** `../../response/incident-classification/scripts/incident-classification_tool.py`
-   - **Usage:** `python ../../response/incident-classification/scripts/incident-classification_tool.py --output json`
+   - **Usage:** `python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json`
 
 5. **Telemetry Signal Quality Tool**
    - **Path:** `../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py`
-   - **Usage:** `python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json`
+   - **Usage:** `python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json`
 
 ---
 
@@ -270,15 +270,15 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
 2. **Pull code context (only if the alert touches code or CI)** — `mcp:code:list_repos`, then `mcp:code:get_pr_diff` for the suspect change; cite `mcp:code:get_pr_diff:<tool_call_id>`.
 3. **Classify** — run incident-classification on the FETCHED evidence
    ```bash
-   python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+   python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Check telemetry quality** — validate the fetched sources were healthy
    ```bash
-   python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
+   python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Assess behavioral context** — run behavioral-analytics if the alert involves a user entity
    ```bash
-   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Decision** — state a clear recommendation: close as FP, escalate to cs-incident-responder (SEV1/2), or open a tracked finding. Emit the 11-field payload; every `evidence_references` entry's `source` is the `mcp:` URI of the call that produced it.
 
@@ -315,7 +315,7 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
 **Steps:**
 1. **Assess telemetry quality**
    ```bash
-   python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
+   python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Define hypothesis** — "Threat actor using [TTP] would produce [observable] in [data source]"
 3. **Execute the hunt query against live SIEM data**
@@ -324,11 +324,11 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
    ```
    Then interpret results with the hunting analysis tool:
    ```bash
-   python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --output json
+   python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Correlate behavioral signals**
    ```bash
-   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Produce evidence package** — verdict (confirmed / not observed / inconclusive), dwell time estimate, MITRE TTPs; every `evidence_references[].source` is the `mcp:siem:search:<tool_call_id>` that produced the observable (or its absence)
 6. **Escalate if confirmed** — Route to cs-incident-responder for active incident handling
@@ -373,19 +373,19 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
    Record each tool-call id for the evidence chain.
 2. **Initial classification**
    ```bash
-   python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+   python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Secrets sweep**
    ```bash
-   python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --output json
+   python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Behavioral deviation check**
    ```bash
-   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Threat hunt** (interpret the fetched SIEM results)
    ```bash
-   python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --output json
+   python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Compile compromise assessment** — confidence score, affected scope, recommended response; the evidence chain is a list of `mcp:` sources, one per fetched artifact
 
@@ -555,19 +555,19 @@ python3 ../../tools/mcp_router.py --resolve mcp:cloud:list_findings # -> None if
 python3 ../../tools/output_contract.py alex-verdict.json   # rejects verdicts with no resolvable source
 
 # Alert triage pipeline (analysis tools run on fetched evidence)
-python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
 
 # Check telemetry before hunting
-python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
+python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
 
 # Execute threat hunt
-python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --output json
+python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
 
 # Check entity behavioral risk
-python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
 
 # Run secrets exposure check
-python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --output json
+python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --input "$INPUT_JSON" --output json
 
 # Pre-alert document intake
 python ../../appsec-devsecops/security-requirements-review/scripts/security-requirements-review_tool.py \

@@ -280,11 +280,11 @@ python3 tools/mcp_router.py --resolve mcp:code:get_pr_diff   # -> mcp__github__g
 python3 tools/mcp_router.py --resolve mcp:code:list_repos    # -> mcp__github__list_repos (or None)
 
 # End-to-end runtime triage
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
-python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --input "$INPUT_JSON" --output json
+python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --input "$INPUT_JSON" --output json
 
 # API posture review
-python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --output json
+python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --input "$INPUT_JSON" --output json
 
 # Build-time bridge (route a runtime finding back to build-time AppSec)
 python3 appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --help

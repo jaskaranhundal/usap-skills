@@ -258,8 +258,8 @@ python3 tools/mcp_router.py --resolve mcp:code:get_pr_diff   # -> None if no cod
 python3 tools/output_contract.py defender-verdict.json       # rejects verdicts with no resolvable source
 
 # Triage an npm SBOM with one malicious finding
-python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
-python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
+python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
 
 # Quarterly supply chain simulation
 python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py --input malicious-typo.json --output json

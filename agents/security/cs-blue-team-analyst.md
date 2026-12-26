@@ -121,11 +121,11 @@ Skills are referenced via relative paths from `agents/security/` using `../../<d
 
 **Python tools** (run from repository root):
 ```bash
-python detection/threat-hunting/scripts/threat-hunting_tool.py --output json
-python detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
-python detection/threat-intelligence/scripts/threat-intelligence_tool.py --output json
-python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
-python detection/detection-engineering/scripts/detection-engineering_tool.py --output json
+python detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
+python detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
+python detection/threat-intelligence/scripts/threat-intelligence_tool.py --input "$INPUT_JSON" --output json
+python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
+python detection/detection-engineering/scripts/detection-engineering_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ---
@@ -283,14 +283,14 @@ python tools/output_contract.py blue-team-verdict.json
 
 # AT — start triage from an exported alert
 python response/incident-classification/scripts/incident-classification_tool.py --input alert.json --output json
-python detection/threat-intelligence/scripts/threat-intelligence_tool.py --output json
+python detection/threat-intelligence/scripts/threat-intelligence_tool.py --input "$INPUT_JSON" --output json
 
 # TH — telemetry gate before a hunt, then hunt
-python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
-python detection/threat-hunting/scripts/threat-hunting_tool.py --output json
+python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
+python detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
 
 # DE — author a detection to close a confirmed gap
-python detection/detection-engineering/scripts/detection-engineering_tool.py --output json
+python detection/detection-engineering/scripts/detection-engineering_tool.py --input "$INPUT_JSON" --output json
 ```
 
 Register as `/usap-blue-team` in `.claude/commands/usap-blue-team.md`:
