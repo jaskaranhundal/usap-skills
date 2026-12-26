@@ -38,55 +38,55 @@ Run any skill tool directly from the repository root. All tools accept `--help` 
 **threat-hunting**
 ```bash
 python detection/threat-hunting/scripts/threat-hunting_tool.py --help
-python detection/threat-hunting/scripts/threat-hunting_tool.py --playbook wmi-lateral-movement --lookback-days 30 --output json
+python detection/threat-hunting/scripts/threat-hunting_tool.py --input input.json --output json
 ```
 
 **secrets-exposure**
 ```bash
 python detection/secrets-exposure/scripts/secrets-exposure_tool.py --help
-python detection/secrets-exposure/scripts/secrets-exposure_tool.py --scope repo --entropy-threshold 4.5 --output json
+python detection/secrets-exposure/scripts/secrets-exposure_tool.py --input input.json --output json
 ```
 
 **behavioral-analytics**
 ```bash
 python detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --help
-python detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --entity svc-account-01 --baseline-days 30 --risk-threshold 75 --output json
+python detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input input.json --output json
 ```
 
 **telemetry-signal-quality**
 ```bash
 python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --help
-python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --source all --window 24h --output json
+python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input input.json --output json
 ```
 
 **network-exposure**
 ```bash
 python detection/network-exposure/scripts/network-exposure_tool.py --help
-python detection/network-exposure/scripts/network-exposure_tool.py --target 10.0.0.0/16 --ports 0-65535 --output json
+python detection/network-exposure/scripts/network-exposure_tool.py --input input.json --output json
 ```
 
 **attack-surface-management**
 ```bash
 python detection/attack-surface-management/scripts/attack-surface-management_tool.py --help
-python detection/attack-surface-management/scripts/attack-surface-management_tool.py --org example.com --scope external --output json
+python detection/attack-surface-management/scripts/attack-surface-management_tool.py --input input.json --output json
 ```
 
 **threat-intelligence**
 ```bash
 python detection/threat-intelligence/scripts/threat-intelligence_tool.py --help
-python detection/threat-intelligence/scripts/threat-intelligence_tool.py --ioc 198.51.100.42 --type ip --output json
+python detection/threat-intelligence/scripts/threat-intelligence_tool.py --input input.json --output json
 ```
 
 **detection-engineering**
 ```bash
 python detection/detection-engineering/scripts/detection-engineering_tool.py --help
-python detection/detection-engineering/scripts/detection-engineering_tool.py --coverage-map current --output json
+python detection/detection-engineering/scripts/detection-engineering_tool.py --input input.json --output json
 ```
 
 **deception-honeypot**
 ```bash
 python detection/deception-honeypot/scripts/deception-honeypot_tool.py --help
-python detection/deception-honeypot/scripts/deception-honeypot_tool.py --environment datacenter --density medium --output json
+python detection/deception-honeypot/scripts/deception-honeypot_tool.py --input input.json --output json
 ```
 
 ---

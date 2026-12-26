@@ -20,32 +20,25 @@ Five skill packages covering cloud security posture, infrastructure-as-code secu
 
 ```bash
 # Cloud Security Posture — AWS account scan
-python cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py \
-  --provider aws --account-id <ACCOUNT_ID> --output json
+python cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --input input.json --output json> --output json
 
 # Cloud Security Posture — Azure subscription scan
-python cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py \
-  --provider azure --output json
+python cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --input input.json --output json
 
 # IaC Security — Terraform directory
-python cloud-infra/iac-security/scripts/iac-security_tool.py \
-  --target terraform --dir ./infrastructure --output json
+python cloud-infra/iac-security/scripts/iac-security_tool.py --input input.json --output json
 
 # IaC Security — Kubernetes manifests
-python cloud-infra/iac-security/scripts/iac-security_tool.py \
-  --target kubernetes --dir ./k8s --output json
+python cloud-infra/iac-security/scripts/iac-security_tool.py --input input.json --output json
 
 # Endpoint & OS Security — Linux host
-python cloud-infra/endpoint-os-security/scripts/endpoint-os-security_tool.py \
-  --os linux --host <HOSTNAME> --output json
+python cloud-infra/endpoint-os-security/scripts/endpoint-os-security_tool.py --input input.json --output json> --output json
 
 # OT/IoT Device Security — IT/OT DMZ zone
-python cloud-infra/ot-iot-device-security/scripts/ot-iot-device-security_tool.py \
-  --zone 3 --env ot --output json
+python cloud-infra/ot-iot-device-security/scripts/ot-iot-device-security_tool.py --input input.json --output json
 
 # Cloud Workload Protection — EKS cluster
-python cloud-infra/cloud-workload-protection/scripts/cloud-workload-protection_tool.py \
-  --target containers --cluster <CLUSTER_NAME> --output json
+python cloud-infra/cloud-workload-protection/scripts/cloud-workload-protection_tool.py --input input.json --output json> --output json
 ```
 
 ---

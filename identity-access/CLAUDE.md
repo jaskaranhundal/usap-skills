@@ -27,6 +27,7 @@ All skills in this domain are `read_only` analysts. They query, score, correlate
 | data-security-classification | `identity-access/data-security-classification` | `data-security-classification_tool.py` | DLP posture, data classification (L1-L4), sensitivity labeling, regulatory control mapping |
 | cryptography-key-management | `identity-access/cryptography-key-management` | `cryptography-key-management_tool.py` | PKI health, key rotation compliance, HSM coverage gaps, weak algorithm detection |
 | insider-physical-risk | `identity-access/insider-physical-risk` | `insider-physical-risk_tool.py` | UEBA-driven insider threat scoring, physical access anomalies, privileged user behavioral indicators |
+| saas-oauth-risk | identity-access/saas-oauth-risk | saas-oauth-risk_tool.py | T1528, T1550.001, T1566.004, T1671, T1098.005 |
 
 All skill paths are relative from the repository root as `identity-access/<slug>/`. For example, the identity-access-risk skill lives at `identity-access/identity-access-risk/`.
 
@@ -36,10 +37,11 @@ All skill paths are relative from the repository root as `identity-access/<slug>
 
 | Tool | Path | Purpose | Key Args |
 |---|---|---|---|
-| `identity-access-risk_tool.py` | `identity-access/identity-access-risk/scripts/identity-access-risk_tool.py` | IAM anomaly detection, privilege escalation scoring, CloudTrail pattern matching (5 patterns), over-permissioned role analysis | `--account-id`, `--lookback-days`, `--provider aws\|azure\|gcp`, `--output` |
-| `data-security-classification_tool.py` | `identity-access/data-security-classification/scripts/data-security-classification_tool.py` | Classifies data assets by sensitivity level (L1-L4), maps to GDPR/HIPAA/PCI DSS/SOC 2, recommends DLP controls | `--scope`, `--regulatory-framework`, `--output` |
-| `cryptography-key-management_tool.py` | `identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py` | Assesses cryptographic key lifecycle: weak algorithms, key rotation age, HSM coverage gaps, certificate expiry | `--provider aws\|azure\|gcp\|on-prem`, `--key-store`, `--rotation-threshold-days`, `--output` |
-| `insider-physical-risk_tool.py` | `identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py` | UEBA entity risk scoring for insider threat, physical access anomaly detection, privileged user behavioral baseline deviation | `--entity`, `--baseline-days`, `--risk-threshold`, `--include-physical`, `--output` |
+| `identity-access-risk_tool.py` | `identity-access/identity-access-risk/scripts/identity-access-risk_tool.py` | IAM anomaly detection, privilege escalation scoring, CloudTrail pattern matching (5 patterns), over-permissioned role analysis | `--input`, `--output json` |
+| `data-security-classification_tool.py` | `identity-access/data-security-classification/scripts/data-security-classification_tool.py` | Classifies data assets by sensitivity level (L1-L4), maps to GDPR/HIPAA/PCI DSS/SOC 2, recommends DLP controls | `--input`, `--output json` |
+| `cryptography-key-management_tool.py` | `identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py` | Assesses cryptographic key lifecycle: weak algorithms, key rotation age, HSM coverage gaps, certificate expiry | `--input`, `--output json` |
+| `insider-physical-risk_tool.py` | `identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py` | UEBA entity risk scoring for insider threat, physical access anomaly detection, privileged user behavioral baseline deviation | `--input`, `--output json` |
+| `saas-oauth-risk_tool.py` | `identity-access/saas-oauth-risk/scripts/saas-oauth-risk_tool.py` | Third-party app grants and integration tokens in SaaS tenants; takeover through help-desk resets and device codes | `--input`, `--output json` |
 
 All tools accept `--help` for full usage and `--output json` for machine-readable output.
 
@@ -173,8 +175,7 @@ Trigger: Scheduled weekly assessment or alert from UEBA/SIEM on entity anomaly.
 Action: Score all privileged entities against behavioral baselines for the past 30 days. Flag entities with a risk score above threshold (default: 75). Identify after-hours access patterns, unusual data volume downloads, or physical access to restricted zones outside normal patterns. Pass high-risk entity list to Step 2 as scope context.
 
 ```bash
-python identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py \
-  --baseline-days 30 --risk-threshold 75 --include-physical true --output json
+python identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py --input input.json --output json
 ```
 
 **Step 2 — IAM Anomaly and Privilege Escalation Scan (identity-access-risk)**
@@ -184,8 +185,7 @@ Trigger: Completion of Step 1, deployment event, or scheduled daily scan.
 Action: Analyze IAM configurations and CloudTrail events for the five privilege escalation patterns. Apply elevated scrutiny to entities flagged in Step 1. Score all IAM principals for over-permissioning using Access Advisor or equivalent. Cascade Critical findings (root usage, escalation chain, dormant key creation) to `incident-commander` immediately.
 
 ```bash
-python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py \
-  --account-id 123456789012 --lookback-days 7 --provider aws --output json
+python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input input.json --output json
 ```
 
 **Step 3 — Data Exposure Scope (data-security-classification)**
@@ -195,8 +195,7 @@ Trigger: Completion of Step 2 or new data store provisioned.
 Action: Classify all data stores accessible by the over-permissioned or anomalous principals identified in Step 2. Quantify the maximum data exposure scope by classification level. Map findings to applicable regulatory frameworks (GDPR, HIPAA, PCI DSS). Output a data exposure impact matrix.
 
 ```bash
-python identity-access/data-security-classification/scripts/data-security-classification_tool.py \
-  --scope cloud-storage --regulatory-framework gdpr,hipaa --output json
+python identity-access/data-security-classification/scripts/data-security-classification_tool.py --input input.json --output json
 ```
 
 **Step 4 — Cryptographic Key Risk (cryptography-key-management)**
@@ -206,8 +205,7 @@ Trigger: Completion of Step 3 or key rotation policy audit.
 Action: Assess the cryptographic key lifecycle for all key stores protecting L3 and L4 data identified in Step 3. Flag overdue rotations, weak algorithms (RSA < 2048-bit, DES, MD5 signing), missing HSM backing, and expiring certificates within a 30-day window. Produce a key risk register.
 
 ```bash
-python identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py \
-  --provider aws --key-store kms --rotation-threshold-days 90 --output json
+python identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py --input input.json --output json
 ```
 
 **Step 5 — Aggregate and Report**
@@ -286,17 +284,13 @@ python identity-access/<slug>/scripts/<tool>.py --help
 Examples:
 
 ```bash
-python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py \
-  --account-id 123456789012 --lookback-days 7 --provider aws --output json
+python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input input.json --output json
 
-python identity-access/data-security-classification/scripts/data-security-classification_tool.py \
-  --scope all --regulatory-framework gdpr --output json
+python identity-access/data-security-classification/scripts/data-security-classification_tool.py --input input.json --output json
 
-python identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py \
-  --provider aws --key-store kms --rotation-threshold-days 90 --output json
+python identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py --input input.json --output json
 
-python identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py \
-  --entity jsmith --baseline-days 30 --risk-threshold 75 --output json
+python identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py --input input.json --output json
 ```
 
 ---

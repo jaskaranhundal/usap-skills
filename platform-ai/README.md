@@ -21,6 +21,7 @@ This is a platform-level domain. No single cs-* agent exclusively owns it. Platf
 | guardrail | Enforces USAP output contracts and intent classification on all agent outputs before delivery to operators or downstream skills. | Blocking a non-compliant agent output; classifying agent intent before a mutating action is permitted |
 | agent-integrity-monitor | Monitors AI agent behavior against established baselines. Detects prompt injection indicators, instruction override, and output manipulation. | Continuous session monitoring; responding to suspected agent compromise |
 | ai-agent-security | Security assessment of AI/LLM deployments. Evaluates the full inference stack against OWASP LLM Top 10 and MITRE ATLAS. | Pre-production AI agent security review; annual LLM security assessment |
+| mcp-server-security | Reviews MCP servers and tool definitions: poisoned or changed tools, missing auth, broad scopes, unapproved servers. | Before installing an MCP server; when a tool definition changes |
 | ai-ethics-governance | AI ethics and governance review. Produces risk tier classifications aligned to EU AI Act and NIST AI RMF. Covers bias, fairness, transparency, and human oversight. | EU AI Act compliance review; new AI system deployment approval |
 | third-party-vendor-risk | Vendor risk assessment for AI/ML providers and data processors. Evaluates security posture, data handling practices, and contractual control adequacy. | New AI vendor onboarding; annual vendor reassessment |
 
@@ -33,43 +34,43 @@ All tools accept `--help` and `--output json`. Run from the repository root.
 **orchestrator**
 ```bash
 python platform-ai/orchestrator/scripts/orchestrator_tool.py --help
-python platform-ai/orchestrator/scripts/orchestrator_tool.py --event security-alert --cascade-policy standard --output json
+python platform-ai/orchestrator/scripts/orchestrator_tool.py --input input.json --output json
 ```
 
 **tool-execution-broker**
 ```bash
 python platform-ai/tool-execution-broker/scripts/tool-execution-broker_tool.py --help
-python platform-ai/tool-execution-broker/scripts/tool-execution-broker_tool.py --tool credential-revoke --scope incident-response --requester cs-security-analyst --output json
+python platform-ai/tool-execution-broker/scripts/tool-execution-broker_tool.py --input input.json --output json
 ```
 
 **guardrail**
 ```bash
 python platform-ai/guardrail/scripts/guardrail_tool.py --help
-python platform-ai/guardrail/scripts/guardrail_tool.py --output-contract standard-v1 --intent-class advisory --output json
+python platform-ai/guardrail/scripts/guardrail_tool.py --input input.json --output json
 ```
 
 **agent-integrity-monitor**
 ```bash
 python platform-ai/agent-integrity-monitor/scripts/agent-integrity-monitor_tool.py --help
-python platform-ai/agent-integrity-monitor/scripts/agent-integrity-monitor_tool.py --agent-id cs-security-analyst --lookback 24 --output json
+python platform-ai/agent-integrity-monitor/scripts/agent-integrity-monitor_tool.py --input input.json --output json
 ```
 
 **ai-agent-security**
 ```bash
 python platform-ai/ai-agent-security/scripts/ai-agent-security_tool.py --help
-python platform-ai/ai-agent-security/scripts/ai-agent-security_tool.py --target my-llm-agent --assessment-type full --output json
+python platform-ai/ai-agent-security/scripts/ai-agent-security_tool.py --input input.json --output json
 ```
 
 **ai-ethics-governance**
 ```bash
 python platform-ai/ai-ethics-governance/scripts/ai-ethics-governance_tool.py --help
-python platform-ai/ai-ethics-governance/scripts/ai-ethics-governance_tool.py --system my-llm-agent --framework eu-ai-act --output json
+python platform-ai/ai-ethics-governance/scripts/ai-ethics-governance_tool.py --input input.json --output json
 ```
 
 **third-party-vendor-risk**
 ```bash
 python platform-ai/third-party-vendor-risk/scripts/third-party-vendor-risk_tool.py --help
-python platform-ai/third-party-vendor-risk/scripts/third-party-vendor-risk_tool.py --vendor openai --data-class pii --output json
+python platform-ai/third-party-vendor-risk/scripts/third-party-vendor-risk_tool.py --input input.json --output json
 ```
 
 ---

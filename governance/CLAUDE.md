@@ -45,15 +45,15 @@ All skill paths are relative from the repository root as `governance/<slug>/`. F
 
 | Tool | Path | Purpose | Key Args |
 |---|---|---|---|
-| security-architecture_tool.py | governance/security-architecture/scripts/security-architecture_tool.py | Reviews enterprise architecture against zero trust principles, TOGAF phases, and control coverage baselines | `--architecture`, `--framework`, `--output` |
-| security-policy-control_tool.py | governance/security-policy-control/scripts/security-policy-control_tool.py | Assesses policy lifecycle status, control mapping completeness, and gap analysis against target frameworks | `--policy-set`, `--framework`, `--output` |
-| security-awareness_tool.py | governance/security-awareness/scripts/security-awareness_tool.py | Analyzes phishing simulation results, training completion rates, and program effectiveness trends | `--program`, `--period`, `--output` |
-| findings-tracker_tool.py | governance/findings-tracker/scripts/findings-tracker_tool.py | Tracks finding lifecycle from discovery through closure, enforces SLA bands, deduplicates across sources | `--source`, `--sla-band`, `--output` |
-| vulnerability-management_tool.py | governance/vulnerability-management/scripts/vulnerability-management_tool.py | Full vulnerability lifecycle: CVSS v3.1 + EPSS scoring, SLA-based patch prioritization, remediation tracking | `--scope`, `--cvss-floor`, `--epss-threshold`, `--output` |
-| metrics-reporting_tool.py | governance/metrics-reporting/scripts/metrics-reporting_tool.py | Generates KPI dashboards: MTTD, MTTR, patch coverage, SLA compliance, false-positive rates | `--period`, `--metrics`, `--audience`, `--output` |
-| knowledge-management_tool.py | governance/knowledge-management/scripts/knowledge-management_tool.py | Maintains runbook currency, captures lessons learned, and surfaces knowledge gaps from recent incidents | `--runbook`, `--incident-id`, `--output` |
-| security-posture-score_tool.py | governance/security-posture-score/scripts/security-posture-score_tool.py | Aggregates findings, metrics, and control coverage from all domains into a 0–100 executive scorecard | `--domains`, `--period`, `--output` |
-| ciso-brief-generator_tool.py | governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py | Synthesizes posture score, vulnerability trends, and metrics into board-ready narrative briefs | `--audience`, `--period`, `--format`, `--output` |
+| security-architecture_tool.py | governance/security-architecture/scripts/security-architecture_tool.py | Reviews enterprise architecture against zero trust principles, TOGAF phases, and control coverage baselines | `--input`, `--output json` |
+| security-policy-control_tool.py | governance/security-policy-control/scripts/security-policy-control_tool.py | Assesses policy lifecycle status, control mapping completeness, and gap analysis against target frameworks | `--input`, `--output json` |
+| security-awareness_tool.py | governance/security-awareness/scripts/security-awareness_tool.py | Analyzes phishing simulation results, training completion rates, and program effectiveness trends | `--input`, `--output json` |
+| findings-tracker_tool.py | governance/findings-tracker/scripts/findings-tracker_tool.py | Tracks finding lifecycle from discovery through closure, enforces SLA bands, deduplicates across sources | `--input`, `--output json` |
+| vulnerability-management_tool.py | governance/vulnerability-management/scripts/vulnerability-management_tool.py | Full vulnerability lifecycle: CVSS v3.1 + EPSS scoring, SLA-based patch prioritization, remediation tracking | `--input`, `--output json` |
+| metrics-reporting_tool.py | governance/metrics-reporting/scripts/metrics-reporting_tool.py | Generates KPI dashboards: MTTD, MTTR, patch coverage, SLA compliance, false-positive rates | `--input`, `--output json` |
+| knowledge-management_tool.py | governance/knowledge-management/scripts/knowledge-management_tool.py | Maintains runbook currency, captures lessons learned, and surfaces knowledge gaps from recent incidents | `--input`, `--output json` |
+| security-posture-score_tool.py | governance/security-posture-score/scripts/security-posture-score_tool.py | Aggregates findings, metrics, and control coverage from all domains into a 0–100 executive scorecard | `--input`, `--output json` |
+| ciso-brief-generator_tool.py | governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py | Synthesizes posture score, vulnerability trends, and metrics into board-ready narrative briefs | `--input`, `--output json` |
 | security-roadmap-planner_tool.py | governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py | Builds investment-prioritized 12-month security program roadmap from posture, risk, and compliance inputs | `--input`, `--risk-input`, `--compliance-input`, `--output` |
 | security-debt-tracker_tool.py | governance/security-debt-tracker/scripts/security-debt-tracker_tool.py | Analyzes findings aging, SLA breach counts, debt accumulation rate; exits 0/1/2 for stable/accumulating/critical | `--input`, `--output` |
 | persona-coverage-audit_tool.py | governance/persona-coverage-audit/scripts/persona-coverage-audit_tool.py | Pairs gated sessions with persona_pass audit entries by session id; exits 0/1/2 for covered/partly covered/zero passes | `--input`, `--audit-dir`, `--transcripts-dir`, `--since-days`, `--output` |
@@ -313,13 +313,13 @@ python governance/<slug>/scripts/<tool>.py --help
 Example invocations:
 
 ```bash
-python governance/vulnerability-management/scripts/vulnerability-management_tool.py --scope enterprise --cvss-floor 7.0 --epss-threshold 0.3 --output json
-python governance/metrics-reporting/scripts/metrics-reporting_tool.py --period last-30-days --metrics all --audience board --output json
-python governance/security-posture-score/scripts/security-posture-score_tool.py --domains all --period last-quarter --output json
-python governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --audience board --period last-quarter --format narrative --output pdf
-python governance/findings-tracker/scripts/findings-tracker_tool.py --source all --sla-band critical --output json
-python governance/knowledge-management/scripts/knowledge-management_tool.py --incident-id INC-2024-0042 --output json
-python governance/security-architecture/scripts/security-architecture_tool.py --architecture zero-trust --framework nist-sp-800-207 --output json
-python governance/security-awareness/scripts/security-awareness_tool.py --program enterprise --period last-quarter --output json
-python governance/security-policy-control/scripts/security-policy-control_tool.py --policy-set enterprise --framework iso27001 --output json
+python governance/vulnerability-management/scripts/vulnerability-management_tool.py --input input.json --output json
+python governance/metrics-reporting/scripts/metrics-reporting_tool.py --input input.json --output json
+python governance/security-posture-score/scripts/security-posture-score_tool.py --input input.json --output json
+python governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input input.json --output json
+python governance/findings-tracker/scripts/findings-tracker_tool.py --input input.json --output json
+python governance/knowledge-management/scripts/knowledge-management_tool.py --input input.json --output json
+python governance/security-architecture/scripts/security-architecture_tool.py --input input.json --output json
+python governance/security-awareness/scripts/security-awareness_tool.py --input input.json --output json
+python governance/security-policy-control/scripts/security-policy-control_tool.py --input input.json --output json
 ```

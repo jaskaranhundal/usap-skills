@@ -48,8 +48,7 @@ Run any skill tool directly from the repository root. All tools accept `--help` 
 python red-team/red-team-planner/scripts/red-team-planner_tool.py --help
 
 # Generate engagement phase map from scope file
-python red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --scope-file ./engagement/scope.json --duration-days 14 --output json
+python red-team/red-team-planner/scripts/red-team-planner_tool.py --input input.json --output json
 ```
 
 **red-team-operations**
@@ -57,12 +56,10 @@ python red-team/red-team-planner/scripts/red-team-planner_tool.py \
 python red-team/red-team-operations/scripts/red-team-operations_tool.py --help
 
 # Generate kill chain phase plan for initial access phase
-python red-team/red-team-operations/scripts/red-team-operations_tool.py \
-  --phase initial-access --opsec-level high --output json
+python red-team/red-team-operations/scripts/red-team-operations_tool.py --input input.json --output json
 
 # C2 architecture design
-python red-team/red-team-operations/scripts/red-team-operations_tool.py \
-  --phase command-and-control --c2-type https-malleable --output json
+python red-team/red-team-operations/scripts/red-team-operations_tool.py --input input.json --output json
 ```
 
 **safe-exploitation**
@@ -70,9 +67,7 @@ python red-team/red-team-operations/scripts/red-team-operations_tool.py \
 python red-team/safe-exploitation/scripts/safe-exploitation_tool.py --help
 
 # Scoped exploitation attempt with abort conditions
-python red-team/safe-exploitation/scripts/safe-exploitation_tool.py \
-  --target 10.1.2.3 --scope-file ./engagement/scope.json \
-  --abort-conditions ./engagement/abort.json --output json
+python red-team/safe-exploitation/scripts/safe-exploitation_tool.py --input input.json --output json
 ```
 
 **continuous-pentesting**
@@ -80,8 +75,7 @@ python red-team/safe-exploitation/scripts/safe-exploitation_tool.py \
 python red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --help
 
 # Ingest and prioritize BAS tool results
-python red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py \
-  --bas-results ./bas-output.json --framework attack --priority-threshold high --output json
+python red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --input input.json --output json
 ```
 
 **attack-path-analysis**
@@ -89,9 +83,7 @@ python red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py \
 python red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --help
 
 # Map lateral movement paths from initial access to target
-python red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py \
-  --source-node 10.1.2.3 --target-asset db-prod-01 \
-  --topology-file ./engagement/topology.json --output json
+python red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --input input.json --output json
 ```
 
 **ai-red-teaming**
@@ -99,14 +91,10 @@ python red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py \
 python red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py --help
 
 # Prompt injection test suite
-python red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py \
-  --model-endpoint https://api.internal/v1/chat \
-  --test-type prompt-injection --output json
+python red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py --input input.json --output json
 
 # Full adversarial test catalog
-python red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py \
-  --model-endpoint https://api.internal/v1/chat \
-  --test-type all --attack-catalog standard --output json
+python red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py --input input.json --output json
 ```
 
 **security-research**
@@ -114,9 +102,7 @@ python red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py \
 python red-team/security-research/scripts/security-research_tool.py --help
 
 # CVE research and PoC scope validation
-python red-team/security-research/scripts/security-research_tool.py \
-  --cve-id CVE-2024-12345 --target-version 3.2.1 \
-  --disclosure-deadline 2025-06-01 --output json
+python red-team/security-research/scripts/security-research_tool.py --input input.json --output json
 ```
 
 ---

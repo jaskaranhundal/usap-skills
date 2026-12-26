@@ -13,7 +13,7 @@ Generate CISO-level security briefs — risk posture summaries, incident narrati
 
 ```bash
 python scripts/ciso-brief-generator_tool.py --help
-python scripts/ciso-brief-generator_tool.py --brief-type board_quarterly --output json
+python scripts/ciso-brief-generator_tool.py --input input.json --output json
 ```
 
 ## Skill Level: L2
