@@ -4,7 +4,7 @@
   "hubId": "usap-telemetry-signal-quality",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Telemetry Signal Quality",
+  "description": "USAP agent skill for Telemetry and Signal Quality Assessment. Use for evaluating SIEM data source health, log completeness, normalization error rates, and detection data fidelity before running threat hunts or drawing conclusions from negative detection results.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {

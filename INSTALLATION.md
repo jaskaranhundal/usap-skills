@@ -11,7 +11,7 @@ USAP runs anywhere an LLM runs. Every skill is a self-contained `SKILL.md` syste
 /plugin install usap@usap
 ```
 
-Activates 7 slash commands (`/usap:run`, `/usap:fortigate`, `/usap:orchestrate`, `/usap:challenge`, `/usap:compare`, `/usap:test`, `/usap:README`), 6 orchestrator personas (`@usap-alex`, `@usap-ciso`, `@usap-devsecops`, `@usap-incident-responder`, `@usap-program-manager`, `@usap-red-teamer`), and the bundled MCP server (Splunk/GitHub/Slack reference adapters in safe fixture mode).
+Activates 6 slash commands (`/usap:run`, `/usap:fortigate`, `/usap:orchestrate`, `/usap:challenge`, `/usap:compare`, `/usap:test`), 6 orchestrator personas (`@usap-alex`, `@usap-ciso`, `@usap-devsecops`, `@usap-incident-responder`, `@usap-program-manager`, `@usap-red-teamer`), and the bundled MCP server (Splunk/GitHub/Slack reference adapters in safe fixture mode).
 
 ---
 

@@ -8,7 +8,8 @@ description: >
 ---
 
 Read the full agent definition from `agents/devsecops/cs-devsecops-engineer.md`
-relative to the repo root, then fully activate that persona.
+relative to the USAP root (the
+repository root in a checkout), then fully activate that persona.
 
 Stay in character. Follow all command shortcuts defined in the Command Menu
 section of the agent (PR, RS, PA, DR, and any others defined).

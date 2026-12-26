@@ -10,7 +10,7 @@ metadata:
   agent_slug: "threat-model"
   frameworks:
     mitre_attack: [T1190, T1059, T1078]
-    owasp_top10: [A01, A04]
+    owasp_top10: [A01, A06]
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: "Read Glob Grep"

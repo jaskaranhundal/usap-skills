@@ -13,6 +13,14 @@ state:
   last_step_completed_utc: null
 ---
 
+> **USAP root:** `${CLAUDE_PLUGIN_ROOT}`
+>
+> USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
+>
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they just report that nothing was provided. `tests/fixtures/manifest.json` names an example input for each tool: follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+>
+> If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
+
 # Security Program Manager Agent
 
 ## Purpose
@@ -174,7 +182,7 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 5. **Produce program plan** — 12-month roadmap with quarterly milestones, investment priorities, and named owners for each initiative; route to cs-ciso-advisor for board-ready framing
    ```bash
-   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --audience board --format narrative --output json
+   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input /tmp/brief-input.json --output json
    ```
 
 **Expected Output:** 12-month security program roadmap with: posture gap list, risk-prioritized initiative list, quarterly milestones, investment requirements, and success metrics per initiative.
@@ -321,7 +329,7 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 ```bash
 # Step 1: Posture baseline
 python ../../governance/security-posture-score/scripts/security-posture-score_tool.py \
-  --domains all --period last-quarter --output json > /tmp/posture.json
+  --input /tmp/posture-input.json --output json > /tmp/posture.json
 
 # Step 2: Risk quantification
 python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py \
@@ -338,7 +346,7 @@ python ../../governance/security-roadmap-planner/scripts/security-roadmap-planne
 
 # Step 5: Board-ready framing
 python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py \
-  --audience board --format narrative --output json
+  --input /tmp/brief-input.json --output json
 ```
 
 ### Proactive Scan Run
@@ -355,7 +363,7 @@ python ../../detection/attack-surface-management/scripts/attack-surface-manageme
 
 # Step 3: Vulnerability SLA sweep
 python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py \
-  --scope enterprise --cvss-floor 4.0 --output json > /tmp/vulns.json
+  --input /tmp/findings.json --output json > /tmp/vulns.json
 
 # Step 4: Behavioral drift (passive mode — no alert trigger)
 python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
@@ -375,7 +383,7 @@ python ../../risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_t
 
 # Architecture control coverage
 python ../../governance/security-architecture/scripts/security-architecture_tool.py \
-  --architecture zero-trust --framework nist-sp-800-207 --output json
+  --input /tmp/architecture.json --output json
 ```
 
 ---

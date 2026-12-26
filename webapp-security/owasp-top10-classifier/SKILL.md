@@ -9,7 +9,7 @@ metadata:
   updated: 2026-06-20
   agent_slug: "owasp-top10-classifier"
   frameworks:
-    owasp_top10: [A01, A02, A03, A04, A05, A06, A07, A08]  # capped at 8; the skill covers all ten
+    owasp_top10: [A01, A02, A03, A04, A05, A06, A07, A08]
 ---
 
 # OWASP Top 10 Classifier

@@ -131,7 +131,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 4. **Hunt (severity ≥ high)** — derive a hypothesis from the finding's MITRE T-ID:
    ```bash
-   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook cloud-iam-takeover --lookback-days 30 --output json
+   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
    ```
 5. **Emit verdict** — one 11-field payload naming one or two downstream skills; every `evidence_references[].source` is the `mcp:` URI (e.g., `mcp:cloud:list_findings:<tool_call_id>`) of the call it rests on.
 
@@ -229,7 +229,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 3. **Corroborate (non-critical patterns)** — hunt across the fetched events:
    ```bash
-   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook cloud-iam-takeover --output json
+   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
    ```
 4. **Emit verdict** — key-compromise determination + one recommended next agent; every `evidence_references[].source` is the `mcp:siem:search:<tool_call_id>` it rests on.
 
@@ -284,7 +284,7 @@ python3 tools/output_contract.py cloud-verdict.json   # rejects verdicts with no
 # Cloud finding investigation — analysis tools run on the fetched evidence
 python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --output json
 python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --output json
-python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook cloud-iam-takeover --output json
+python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
 ```
 
 ## Success Metrics

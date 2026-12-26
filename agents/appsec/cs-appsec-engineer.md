@@ -58,7 +58,7 @@ The agent does not author rules or run scanners. It composes the existing skill 
 5. Cite every finding with a resolvable `evidence_references[].source` — the `mcp:<logical>:<tool>:<tool_call_id>` of the call that produced it, or `local://<repo-relative-path>` for an in-repo file. A finding with no resolvable source is rejected by the output contract.
 
 **NEVER:**
-1. Run `api-security-posture` without an API descriptor — refuse the input and ask for the descriptor shape from `webapp-security/api-security-posture/references/workflow.md`.
+1. Run `api-security-posture` without an API descriptor — refuse the input and ask for the descriptor shape from `webapp-security/api-security-posture/SKILL.md`.
 2. Propose to enact a mutating change. Only recommend. Operators or downstream operational skills perform the change with approval.
 3. Skip `webapp-risk-triage` when production data is in scope. Triage is the contract that produces the routing key the rest of the workflow consumes.
 4. Assert a code fact you did not fetch. If no `mcp:code:*` connector resolves, say so, mark that axis UNKNOWN, and cap confidence — never narrate assumed code state as reviewed.

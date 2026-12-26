@@ -4,8 +4,25 @@ All notable changes to USAP are recorded here. Format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+### Security
+
+- **Scope checks refuse look-alike targets.** `credential-attacks`, `web-app-pentest` and `web-enumeration` compared host names as text, so with scope `example.com` a password spray against `evilexample.com` was planned and `example.com.attacker.net` was accepted. They now use `shared/scripts/scope_match.py`, which compares label by label.
+- **`bb_scope_enforcer.py` fails closed.** A missing, unreadable or empty scope file used to authorize every target; it now authorizes none. `https://evil.net/x.example.com` no longer matches `*.example.com`, and an exclusion now also blocks URLs on that host and its subdomains. The documented `--target`, `--scope-file` and `--batch` options exist now (the script used to ignore them and wait on stdin). **Behaviour change:** callers that passed no scope file must now pass one.
+
+### Changed
+
+- **The plugin is self-contained.** It shipped 58 of 81 skills and 6 of 13 agents and pointed at files that exist only in a checkout. `tools/sync_plugin.py` now generates the whole payload: every skill with its scripts and references, 12 agents, and the shared files they use, with a note that tells Claude where the plugin is installed. `/usap:README` is gone: it was a documentation file that had become a command.
+- **OWASP Top 10:2025.** Skills labelled 2025 used the 2021 list. Categories, CWE lists and conversion from 2021 codes now live in `shared/scripts/owasp_top10.py`, and findings that carry a CWE deduplicate across scanners on different editions.
+- **MITRE ATT&CK v20.2.** Coverage was measured against v16. Retired technique IDs are replaced and the tactic list matches the current matrix.
+
+### Fixed
+
+- **Agent commands that could not run.** Five agents called skill tools with options that do not exist (`--playbook`, `--ioc`, `--coverage-map` and others). They now pass `--input`.
+- **Nine skills pointed at files that never existed**, and `/usap:run` listed domains that do not exist and left out three that do.
+
 ### Added
 
+- **Gates for the above.** `tools/plugin_payload_test.py` runs the plugin from a copy outside the repository, `tools/validate_attack_ids.py` rejects retired technique IDs, and `tools/shared_modules_test.py` covers scope and OWASP handling.
 - **De-stub risk-compliance tools** — all seven now ship real analysis tools, taking the repository to zero stub tools. `cyber-insurance` flags coverage gaps and denial-trigger exclusions; `enterprise-risk-assessment` tiers scenarios by FAIR Annual Loss Expectancy; `internal-audit-assurance` tests the control-plane audit dimensions and maps failures to ISO 27001 / SOC 2 / PCI-DSS / GDPR; `privacy-dpia` checks lawful basis, the Art. 35 DPIA requirement and data-subject rights; `quantum-security-readiness` tiers assets for post-quantum migration; `regulatory-horizon` flags applicable regulations the organization is not ready for; `risk-threat-modeling` classifies threats by STRIDE and scores them by likelihood × impact.
 - **De-stub red-team tools** — all seven now ship real analysis tools. `ai-red-teaming` maps adversarial results to the MITRE ATLAS table and refuses unauthorized runs; `attack-path-analysis` scores paths by likelihood × impact and surfaces choke points; `continuous-pentesting` prioritises attack-surface changes P0/P1; `red-team-operations`, `red-team-planner` and `safe-exploitation` classify each requested action as read-only planning or an approval-gated execution directive (safe-exploitation additionally refuses any execution outside a lab environment); `security-research` scores emerging threats by evidence-based confidence and P0–P3 action priority.
 - **De-stub platform-ai tools** — all seven now ship real analysis tools. `agent-integrity-monitor` classifies agent integrity violations (prompt injection, execution attempts, evidence tampering); `ai-agent-security` maps injection/misuse indicators to the read-only vs. mutating action table; `ai-ethics-governance` scores EU AI Act risk-tier gaps; `guardrail` enforces the control-plane checklist (approval, RBAC approver authority, separation of duties, blast-radius elevation) returning a `guardrail_result`; `orchestrator` routes events to the deterministic primary/secondary agent sequence; `third-party-vendor-risk` checks the tiered vendor evidence matrix; `tool-execution-broker` runs the eight pre-execution authorization checks and returns authorize or the first blocking reason.

@@ -174,7 +174,7 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 5. **Produce program plan** — 12-month roadmap with quarterly milestones, investment priorities, and named owners for each initiative; route to cs-ciso-advisor for board-ready framing
    ```bash
-   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --audience board --format narrative --output json
+   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input /tmp/brief-input.json --output json
    ```
 
 **Expected Output:** 12-month security program roadmap with: posture gap list, risk-prioritized initiative list, quarterly milestones, investment requirements, and success metrics per initiative.
@@ -321,7 +321,7 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 ```bash
 # Step 1: Posture baseline
 python ../../governance/security-posture-score/scripts/security-posture-score_tool.py \
-  --domains all --period last-quarter --output json > /tmp/posture.json
+  --input /tmp/posture-input.json --output json > /tmp/posture.json
 
 # Step 2: Risk quantification
 python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py \
@@ -338,7 +338,7 @@ python ../../governance/security-roadmap-planner/scripts/security-roadmap-planne
 
 # Step 5: Board-ready framing
 python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py \
-  --audience board --format narrative --output json
+  --input /tmp/brief-input.json --output json
 ```
 
 ### Proactive Scan Run
@@ -355,7 +355,7 @@ python ../../detection/attack-surface-management/scripts/attack-surface-manageme
 
 # Step 3: Vulnerability SLA sweep
 python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py \
-  --scope enterprise --cvss-floor 4.0 --output json > /tmp/vulns.json
+  --input /tmp/findings.json --output json > /tmp/vulns.json
 
 # Step 4: Behavioral drift (passive mode — no alert trigger)
 python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
@@ -375,7 +375,7 @@ python ../../risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_t
 
 # Architecture control coverage
 python ../../governance/security-architecture/scripts/security-architecture_tool.py \
-  --architecture zero-trust --framework nist-sp-800-207 --output json
+  --input /tmp/architecture.json --output json
 ```
 
 ---

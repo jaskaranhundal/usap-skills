@@ -129,19 +129,19 @@ python3 shared/scripts/bb_scope_enforcer.py --target "$TARGET" --scope-file "$SC
 
 # 2. Invoke cs-red-teamer for the attacker chain
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --objective "tabletop-attack-chain" --output json
+  --input "$ENGAGEMENT_JSON" --output json
 python3 red-team/red-team-operations/scripts/red-team-operations_tool.py \
-  --authorized --play "$PLAY_ID" --output json
+  --input "$PLAY_JSON" --output json
 
 # 3. Invoke cs-blue-team-analyst for detection coverage
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+  --input "$COVERAGE_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --playbook hypothesis-driven --output json
+  --input "$HUNT_JSON" --output json
 
 # 4. Invoke cs-incident-responder for the containment walkthrough
 python3 response/incident-classification/scripts/incident-classification_tool.py \
-  --event "$EVENT_ID" --output json
+  --input "$FACT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -179,11 +179,11 @@ python3 response/incident-classification/scripts/incident-classification_tool.py
 ```bash
 python3 shared/scripts/bb_scope_enforcer.py --target "$TARGET" --scope-file "$SCOPE"
 python3 red-team/red-team-operations/scripts/red-team-operations_tool.py \
-  --authorized --play "$TTP_PLAY" --output json
+  --input "$PLAY_JSON" --output json
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --rule "$RULE_ID" --coverage-map "$MAP" --output json
+  --input "$COVERAGE_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --hypothesis "$TTP_ID" --output json
+  --input "$HUNT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -220,9 +220,9 @@ python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
 ```bash
 python3 tools/framework_extractor.py --emit navigator
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+  --input "$COVERAGE_JSON" --output json
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --objective "tactics-gap" --output json
+  --input "$ENGAGEMENT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -262,15 +262,15 @@ cat tests/scenarios/themes/<theme>/<scenario>.yaml
 
 # Walk the kill-chain
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --objective "kill-chain-walkthrough" --output json
+  --input "$ENGAGEMENT_JSON" --output json
 
 # Per-step detection check
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+  --input "$COVERAGE_JSON" --output json
 
 # Containment annotation
 python3 response/incident-classification/scripts/incident-classification_tool.py \
-  --event "$SCENARIO_ID" --output json
+  --input "$FACT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -312,17 +312,17 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 # Run a Purple Tabletop against a themed scenario
 python3 shared/scripts/bb_scope_enforcer.py --target "fintech.example.com" --scope-file scope.json
 cat tests/scenarios/themes/ransomware/2026-q3-fintech-ransomware.yaml
-python3 red-team/red-team-planner/scripts/red-team-planner_tool.py --objective "tabletop-attack-chain" --output json
+python3 red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$ENGAGEMENT_JSON" --output json
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py --output json
 python3 response/incident-classification/scripts/incident-classification_tool.py --output json
 
 # Run a Threat Test for a specific TTP
-python3 red-team/red-team-operations/scripts/red-team-operations_tool.py --authorized --play T1059.001 --output json
-python3 detection/detection-engineering/scripts/detection-engineering_tool.py --rule R-2026-PS-001 --output json
+python3 red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$PLAY_JSON" --output json
+python3 detection/detection-engineering/scripts/detection-engineering_tool.py --input "$COVERAGE_JSON" --output json
 
 # Run a Detection Review across all tactics
 python3 tools/framework_extractor.py --emit navigator
-python3 detection/detection-engineering/scripts/detection-engineering_tool.py --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+python3 detection/detection-engineering/scripts/detection-engineering_tool.py --input "$COVERAGE_JSON" --output json
 ```
 
 ## Success Metrics

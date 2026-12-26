@@ -50,6 +50,40 @@ class Scope(unittest.TestCase):
             self.assertEqual((code, p["intent_type"]), (2, "block"), slug)
 
 
+class ScopeEnforcer(unittest.TestCase):
+    SCOPE = {"in_scope": ["*.example.com", "10.0.0.0/24", "shop.test/app"],
+             "out_of_scope": ["admin.example.com", "api.example.com/internal"]}
+
+    def verdict(self, target, scope=None):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "scope.json"
+            if scope is not False:
+                f.write_text(json.dumps(scope or self.SCOPE), encoding="utf-8")
+            r = subprocess.run([sys.executable, str(ROOT / "shared/scripts/bb_scope_enforcer.py"),
+                                "--target", target, "--scope-file", str(f)],
+                               capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=30)
+        status = json.loads(r.stdout)["scope_status"]
+        self.assertEqual(r.returncode == 0, status == "in_scope")
+        return status
+
+    def test_allowed(self):
+        for t in ("api.example.com", "https://api.example.com:8443/v1", "10.0.0.7", "https://shop.test/app/cart"):
+            self.assertEqual(self.verdict(t), "in_scope", t)
+
+    def test_refused(self):
+        for t in ("https://evil.net/x.example.com", "evilexample.com", "example.com", "10.0.1.7",
+                  "shop.test/application", "shop.test/app/../admin", "https://api.example.com@evil.net/"):
+            self.assertEqual(self.verdict(t), "not_in_scope", t)
+
+    def test_exclusions_cover_urls_and_subdomains(self):
+        for t in ("https://admin.example.com/login", "old.admin.example.com", "api.example.com/%69nternal/x"):
+            self.assertEqual(self.verdict(t), "out_of_scope", t)
+
+    def test_no_rules_authorise_nothing(self):
+        self.assertEqual(self.verdict("api.example.com", {"program": "x"}), "not_in_scope")
+        self.assertEqual(self.verdict("api.example.com", False), "not_in_scope")
+
+
 class Owasp(unittest.TestCase):
     def test_ten_categories_and_unique_cwes(self):
         self.assertEqual(sorted(owasp_top10.CATEGORIES), [f"A{i:02d}" for i in range(1, 11)])

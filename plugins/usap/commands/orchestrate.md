@@ -2,6 +2,14 @@
 description: Run the full 4-agent USAP orchestration chain (cs-security-analyst → cs-incident-responder → cs-ciso-advisor → cs-security-program-manager) against the Perfect Storm scenario. Shows inter-agent handoffs and per-agent mock comparison.
 ---
 
+> **USAP root:** `${CLAUDE_PLUGIN_ROOT}`
+>
+> USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
+>
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they just report that nothing was provided. `tests/fixtures/manifest.json` names an example input for each tool: follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+>
+> If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
+
 You are running the full USAP 4-agent orchestration chain against the Perfect Storm scenario.
 
 Read `tests/scenarios/nation-state-apt-crisis.json` now — you will use it throughout.

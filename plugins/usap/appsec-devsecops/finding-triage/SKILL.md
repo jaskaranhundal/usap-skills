@@ -10,7 +10,7 @@ metadata:
   agent_slug: "finding-triage"
   frameworks:
     mitre_attack: [T1190, T1078]
-    owasp_top10: [A01, A03, A05]
+    owasp_top10: [A01, A02, A05]
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: "Read Glob Grep"

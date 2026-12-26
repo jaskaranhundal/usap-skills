@@ -153,8 +153,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/mitre_attack_mappings.md` — Detailed ATT&CK technique reference
-- `references/ioc_taxonomy.md` — IOC classification and enrichment guidance
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/threat-intelligence.yaml

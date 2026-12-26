@@ -193,8 +193,7 @@ Monitoring, logging, or investigation-only recommendations
 
 ## Knowledge Sources
 
-- `references/containment_playbook.md` — Detailed containment procedures per threat type
-- `references/production_impact_matrix.md` — Assessment of service impact per containment action
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/containment-advisor.yaml

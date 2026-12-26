@@ -1793,7 +1793,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 4. **Hunt (severity ≥ high)** — derive a hypothesis from the finding's MITRE T-ID:
    ```bash
-   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook cloud-iam-takeover --lookback-days 30 --output json
+   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
    ```
 5. **Emit verdict** — one 11-field payload naming one or two downstream skills; every `evidence_references[].source` is the `mcp:` URI (e.g., `mcp:cloud:list_findings:<tool_call_id>`) of the call it rests on.
 
@@ -1891,7 +1891,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 3. **Corroborate (non-critical patterns)** — hunt across the fetched events:
    ```bash
-   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook cloud-iam-takeover --output json
+   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
    ```
 4. **Emit verdict** — key-compromise determination + one recommended next agent; every `evidence_references[].source` is the `mcp:siem:search:<tool_call_id>` it rests on.
 
@@ -1946,7 +1946,7 @@ python3 tools/output_contract.py cloud-verdict.json   # rejects verdicts with no
 # Cloud finding investigation — analysis tools run on the fetched evidence
 python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --output json
 python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --output json
-python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook cloud-iam-takeover --output json
+python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
 ```
 
 ## Success Metrics
@@ -2125,7 +2125,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 
 **MANDATORY EXECUTION RULES:**
 1. Fetch the source-commit context first — `mcp:code:get_pr_diff` for the commit that produced the artifact — so the source-tier (SLSA 1) verdict rests on a fetched diff, not a described one. Record the tool-call id.
-2. Run `build-integrity_tool.py` with `--slsa-target 3` minimum.
+2. Run `build-integrity_tool.py` on the build descriptor and treat anything below SLSA level 3 as a gap.
 3. If the artifact is unsigned, that fact dominates the verdict regardless of other tiers.
 4. If reproducibility cannot be verified, route to `cs-devsecops-engineer` rather than escalating to incident response.
 5. Every tier verdict cites ≥1 resolvable `evidence_references[].source` — an `mcp:code:get_pr_diff:<tool_call_id>` or a `local://<repo-relative-path>` provenance/attestation file.
@@ -2141,7 +2141,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 2. **Score the build against SLSA:**
    ```bash
    python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py \
-     --input "$CI_RUN" --slsa-target 3 --output json
+     --input "$CI_RUN" --output json
    ```
 
 **FAILURE MODES:**
@@ -2184,7 +2184,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 2. **Run the simulation:**
    ```bash
    python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py \
-     --scenario "$SCENARIO" --output json
+     --input "$SIMULATION_JSON" --output json
    ```
 
 **FAILURE MODES:**
@@ -2235,7 +2235,7 @@ python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --o
 python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
 
 # Quarterly supply chain simulation
-python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py --scenario malicious-typo --output json
+python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py --input malicious-typo.json --output json
 ```
 
 ## Success Metrics
@@ -2367,11 +2367,11 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 
 ```bash
 python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py \
-  --ioc "$INDICATOR" --type "$TYPE" --output json
+  --input "$FACT_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --playbook ioc-driven --lookback-days 30 --output json
+  --input "$HUNT_JSON" --output json
 python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
-  --entity "$ENTITY" --baseline-days 14 --output json
+  --input "$BASELINE_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2404,11 +2404,11 @@ python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
 
 ```bash
 python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py \
-  --ioc "$INDICATOR" --output json
+  --input "$FACT_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --playbook hypothesis-driven --output json
+  --input "$HUNT_JSON" --output json
 python3 detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py \
-  --source all --window 24h --output json
+  --input "$TELEMETRY_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2439,7 +2439,7 @@ python3 detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool
 
 ```bash
 python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py \
-  --ioc "$INDICATOR" --output json
+  --input "$FACT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2473,9 +2473,9 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 ## Integration Examples
 
 ```bash
-python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py --ioc 198.51.100.42 --type ipv4 --output json
-python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook hypothesis-driven --output json
-python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --entity user-alice --output json
+python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py --input fact.json --output json
+python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
+python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input user-alice-baseline.json --output json
 ```
 
 ## Success Metrics
@@ -2631,19 +2631,19 @@ python3 shared/scripts/bb_scope_enforcer.py --target "$TARGET" --scope-file "$SC
 
 # 2. Invoke cs-red-teamer for the attacker chain
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --objective "tabletop-attack-chain" --output json
+  --input "$ENGAGEMENT_JSON" --output json
 python3 red-team/red-team-operations/scripts/red-team-operations_tool.py \
-  --authorized --play "$PLAY_ID" --output json
+  --input "$PLAY_JSON" --output json
 
 # 3. Invoke cs-blue-team-analyst for detection coverage
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+  --input "$COVERAGE_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --playbook hypothesis-driven --output json
+  --input "$HUNT_JSON" --output json
 
 # 4. Invoke cs-incident-responder for the containment walkthrough
 python3 response/incident-classification/scripts/incident-classification_tool.py \
-  --event "$EVENT_ID" --output json
+  --input "$FACT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2681,11 +2681,11 @@ python3 response/incident-classification/scripts/incident-classification_tool.py
 ```bash
 python3 shared/scripts/bb_scope_enforcer.py --target "$TARGET" --scope-file "$SCOPE"
 python3 red-team/red-team-operations/scripts/red-team-operations_tool.py \
-  --authorized --play "$TTP_PLAY" --output json
+  --input "$PLAY_JSON" --output json
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --rule "$RULE_ID" --coverage-map "$MAP" --output json
+  --input "$COVERAGE_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --hypothesis "$TTP_ID" --output json
+  --input "$HUNT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2722,9 +2722,9 @@ python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
 ```bash
 python3 tools/framework_extractor.py --emit navigator
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+  --input "$COVERAGE_JSON" --output json
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --objective "tactics-gap" --output json
+  --input "$ENGAGEMENT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2764,15 +2764,15 @@ cat tests/scenarios/themes/<theme>/<scenario>.yaml
 
 # Walk the kill-chain
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --objective "kill-chain-walkthrough" --output json
+  --input "$ENGAGEMENT_JSON" --output json
 
 # Per-step detection check
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+  --input "$COVERAGE_JSON" --output json
 
 # Containment annotation
 python3 response/incident-classification/scripts/incident-classification_tool.py \
-  --event "$SCENARIO_ID" --output json
+  --input "$FACT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2814,17 +2814,17 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 # Run a Purple Tabletop against a themed scenario
 python3 shared/scripts/bb_scope_enforcer.py --target "fintech.example.com" --scope-file scope.json
 cat tests/scenarios/themes/ransomware/2026-q3-fintech-ransomware.yaml
-python3 red-team/red-team-planner/scripts/red-team-planner_tool.py --objective "tabletop-attack-chain" --output json
+python3 red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$ENGAGEMENT_JSON" --output json
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py --output json
 python3 response/incident-classification/scripts/incident-classification_tool.py --output json
 
 # Run a Threat Test for a specific TTP
-python3 red-team/red-team-operations/scripts/red-team-operations_tool.py --authorized --play T1059.001 --output json
-python3 detection/detection-engineering/scripts/detection-engineering_tool.py --rule R-2026-PS-001 --output json
+python3 red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$PLAY_JSON" --output json
+python3 detection/detection-engineering/scripts/detection-engineering_tool.py --input "$COVERAGE_JSON" --output json
 
 # Run a Detection Review across all tactics
 python3 tools/framework_extractor.py --emit navigator
-python3 detection/detection-engineering/scripts/detection-engineering_tool.py --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+python3 detection/detection-engineering/scripts/detection-engineering_tool.py --input "$COVERAGE_JSON" --output json
 ```
 
 ## Success Metrics
@@ -2908,13 +2908,13 @@ The agent does not author rules or run scanners. It composes the existing skill 
 
 **ALWAYS:**
 1. Run `webapp-risk-triage` first when the input is a finding. Use its `next_agents` recommendation as the routing key.
-2. Cite the specific OWASP code and the specific upstream USAP skill in every output (`A03`, `webapp-risk-triage`, etc.).
+2. Cite the specific OWASP code and the specific upstream USAP skill in every output (`A05:2025`, `webapp-risk-triage`, etc.).
 3. Surface `human_approval_required: true` for any WAF rule, schema rewrite, or auth-model change recommendation.
 4. Fetch code-review evidence from a live MCP connector first (`mcp:code:get_pr_diff`, `mcp:code:list_repos`) when the input names a repo, commit, or PR — reason from the fetched diff, not from operator-described code state.
 5. Cite every finding with a resolvable `evidence_references[].source` — the `mcp:<logical>:<tool>:<tool_call_id>` of the call that produced it, or `local://<repo-relative-path>` for an in-repo file. A finding with no resolvable source is rejected by the output contract.
 
 **NEVER:**
-1. Run `api-security-posture` without an API descriptor — refuse the input and ask for the descriptor shape from `webapp-security/api-security-posture/references/workflow.md`.
+1. Run `api-security-posture` without an API descriptor — refuse the input and ask for the descriptor shape from `webapp-security/api-security-posture/SKILL.md`.
 2. Propose to enact a mutating change. Only recommend. Operators or downstream operational skills perform the change with approval.
 3. Skip `webapp-risk-triage` when production data is in scope. Triage is the contract that produces the routing key the rest of the workflow consumes.
 4. Assert a code fact you did not fetch. If no `mcp:code:*` connector resolves, say so, mark that axis UNKNOWN, and cap confidence — never narrate assumed code state as reviewed.
@@ -4159,7 +4159,7 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 5. **Produce program plan** — 12-month roadmap with quarterly milestones, investment priorities, and named owners for each initiative; route to cs-ciso-advisor for board-ready framing
    ```bash
-   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --audience board --format narrative --output json
+   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input /tmp/brief-input.json --output json
    ```
 
 **Expected Output:** 12-month security program roadmap with: posture gap list, risk-prioritized initiative list, quarterly milestones, investment requirements, and success metrics per initiative.
@@ -4306,7 +4306,7 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 ```bash
 # Step 1: Posture baseline
 python ../../governance/security-posture-score/scripts/security-posture-score_tool.py \
-  --domains all --period last-quarter --output json > /tmp/posture.json
+  --input /tmp/posture-input.json --output json > /tmp/posture.json
 
 # Step 2: Risk quantification
 python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py \
@@ -4323,7 +4323,7 @@ python ../../governance/security-roadmap-planner/scripts/security-roadmap-planne
 
 # Step 5: Board-ready framing
 python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py \
-  --audience board --format narrative --output json
+  --input /tmp/brief-input.json --output json
 ```
 
 ### Proactive Scan Run
@@ -4340,7 +4340,7 @@ python ../../detection/attack-surface-management/scripts/attack-surface-manageme
 
 # Step 3: Vulnerability SLA sweep
 python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py \
-  --scope enterprise --cvss-floor 4.0 --output json > /tmp/vulns.json
+  --input /tmp/findings.json --output json > /tmp/vulns.json
 
 # Step 4: Behavioral drift (passive mode — no alert trigger)
 python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
@@ -4360,7 +4360,7 @@ python ../../risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_t
 
 # Architecture control coverage
 python ../../governance/security-architecture/scripts/security-architecture_tool.py \
-  --architecture zero-trust --framework nist-sp-800-207 --output json
+  --input /tmp/architecture.json --output json
 ```
 
 ---
@@ -4466,20 +4466,20 @@ python scripts/appsec-code-review_tool.py --output json
 
 ---
 
-## OWASP Top 10 Coverage (2021)
+## OWASP Top 10 Coverage (2025)
 
 | ID | Category | Review Approach |
 |---|---|---|
-| A01 | Broken Access Control | Check authorization checks on all endpoints; review IDOR patterns |
-| A02 | Cryptographic Failures | Verify TLS versions, key sizes, hashing algorithms |
-| A03 | Injection | Parameterized queries, input sanitization, template injection |
-| A04 | Insecure Design | Logic flaw review, threat model alignment |
-| A05 | Security Misconfiguration | Default credentials, debug flags, exposed admin endpoints |
-| A06 | Vulnerable Components | Dependency version check against known CVE databases |
-| A07 | Auth Failures | Session management, JWT validation, password storage |
-| A08 | Data Integrity Failures | Deserialization, SBOM validation, CI/CD integrity |
-| A09 | Logging Failures | Sensitive data in logs, missing security event logging |
-| A10 | SSRF | URL validation, request forwarding controls |
+| A01 | Broken Access Control | Check authorization on all endpoints; review IDOR patterns; validate outbound URLs (SSRF) |
+| A02 | Security Misconfiguration | Default credentials, debug flags, exposed admin endpoints, XML external entities |
+| A03 | Software Supply Chain Failures | Dependency versions against known CVE databases; lockfile and registry provenance |
+| A04 | Cryptographic Failures | Verify TLS versions, key sizes, hashing algorithms |
+| A05 | Injection | Parameterized queries, input sanitization, template injection |
+| A06 | Insecure Design | Logic flaw review, threat model alignment |
+| A07 | Authentication Failures | Session management, JWT validation, password storage |
+| A08 | Software or Data Integrity Failures | Deserialization, artifact signatures, CI/CD integrity |
+| A09 | Security Logging and Alerting Failures | Sensitive data in logs, missing security event logging or alerts |
+| A10 | Mishandling of Exceptional Conditions | Fail-open paths, swallowed exceptions, error messages that leak internals |
 
 ---
 
@@ -4972,8 +4972,7 @@ gate_decision IN [warn, pass]
 
 ## Knowledge Sources
 
-- `references/pipeline_security_standards.md` — Gate policies and tool reference
-- `references/sast_finding_guide.md` — SAST and SCA finding interpretation
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/devsecops-pipeline.yaml
@@ -4991,7 +4990,7 @@ metadata:
   agent_slug: "finding-triage"
   frameworks:
     mitre_attack: [T1190, T1078]
-    owasp_top10: [A01, A03, A05]
+    owasp_top10: [A01, A02, A05]
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: "Read Glob Grep"
@@ -5084,7 +5083,7 @@ metadata:
   agent_slug: "patch-candidate"
   frameworks:
     mitre_attack: [T1190]
-    owasp_top10: [A03, A05, A07]
+    owasp_top10: [A02, A05, A07]
 disable-model-invocation: true
 user-invocable: true
 allowed-tools: "Read Glob Grep Bash(git diff:*) Bash(git apply --check:*)"
@@ -5394,20 +5393,22 @@ intent_classification:
 
 ---
 
-## OWASP Top 10 Coverage
+## OWASP Top 10 Coverage (2025)
 
 | OWASP | ID | SAST Detection | DAST Validation |
 |-------|----|----|---|
-| Broken Access Control | A01 | Code path analysis | IDOR testing, auth bypass |
-| Cryptographic Failures | A02 | Weak cipher detection | SSL/TLS testing |
-| Injection | A03 | Taint analysis | Input fuzzing |
-| Insecure Design | A04 | Architecture review | Business logic testing |
-| Security Misconfiguration | A05 | Config file scanning | Runtime header checks |
-| Vulnerable Components | A06 | SCA CVE matching | Version fingerprinting |
-| Auth Failures | A07 | Auth code review | Session management |
-| Software Integrity | A08 | Signature checks | Dependency tampering |
-| Logging Failures | A09 | Logging code review | Absence of alerts |
-| SSRF | A10 | URL input tracing | Blind SSRF probing |
+| Broken Access Control (incl. SSRF) | A01 | Code path analysis, URL input tracing | IDOR testing, auth bypass, blind SSRF probing |
+| Security Misconfiguration | A02 | Config file scanning | Runtime header checks |
+| Software Supply Chain Failures | A03 | SCA CVE matching, provenance checks | Version fingerprinting |
+| Cryptographic Failures | A04 | Weak cipher detection | SSL/TLS testing |
+| Injection | A05 | Taint analysis | Input fuzzing |
+| Insecure Design | A06 | Architecture review | Business logic testing |
+| Authentication Failures | A07 | Auth code review | Session management |
+| Software or Data Integrity Failures | A08 | Signature checks, unsafe deserialization | Tampered-artifact testing |
+| Security Logging and Alerting Failures | A09 | Logging code review | Absence of alerts |
+| Mishandling of Exceptional Conditions | A10 | Swallowed-exception and fail-open review | Malformed input, forced errors |
+
+Codes are OWASP Top 10:2025. Many scanners still report 2021 codes: write those as `A03:2021`, or set `owasp_edition`, and the tool translates them before deduplicating.
 
 ---
 
@@ -6265,7 +6266,7 @@ metadata:
   agent_slug: "threat-model"
   frameworks:
     mitre_attack: [T1190, T1059, T1078]
-    owasp_top10: [A01, A04]
+    owasp_top10: [A01, A06]
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: "Read Glob Grep"
@@ -6388,7 +6389,7 @@ metadata:
   agent_slug: "vuln-scan"
   frameworks:
     mitre_attack: [T1190, T1078, T1552.001]
-    owasp_top10: [A01, A03, A05, A06]
+    owasp_top10: [A01, A02, A03, A05]
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: "Read Glob Grep Bash(git:*) Bash(find:*) Bash(grep:*)"
@@ -6503,7 +6504,7 @@ metadata:
   agent_slug: "cloud-security-posture"
 compatibility: "Requires read access to AWS / Azure / GCP control plane (IAM, EC2/Compute, S3/Blob/GCS, KMS, CloudTrail / Activity Log). No mutation."
 allowed-tools: "aws-cli az-cli gcloud checkov"
-mitre_attack: [T1530, T1078.004, T1562.008, T1133]
+mitre_attack: [T1530, T1078.004, T1685.002, T1133]
 ---
 
 # Cloud Security Posture
@@ -8078,7 +8079,7 @@ python scripts/deception-honeypot_tool.py --output json
 name: detection-engineering
 description: USAP agent skill for Detection Engineering. Design, validate, and tune detection rules across SIEM, EDR, and cloud telemetry to minimize dwell time and maximize detection fidelity.
 license: MIT
-mitre_attack: [T1059.001, T1098.001, T1110, T1562.008]
+mitre_attack: [T1059.001, T1098.001, T1110, T1685.002]
 nist_csf: [DE.AE-02, DE.AE-07, DE.CM-01, DE.CM-09]
 metadata:
   version: "2.0.0"
@@ -8087,7 +8088,7 @@ metadata:
   updated: 2026-09-04
   agent_slug: "detection-engineering"
   frameworks:
-    mitre_attack: [T1059.001, T1098.001, T1110, T1562.008]
+    mitre_attack: [T1059.001, T1098.001, T1110, T1685.002]
     nist_csf: [DE.AE-02, DE.AE-07, DE.CM-01, DE.CM-09]
 ---
 
@@ -8165,7 +8166,7 @@ detection:
 level: critical
 ```
 
-### Defense Evasion — CloudTrail Disabled (T1562.008)
+### Defense Impairment — CloudTrail Disabled (T1685.002)
 ```sigma
 title: CloudTrail Logging Stopped
 logsource:
@@ -9185,8 +9186,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/mitre_attack_mappings.md` — Detailed ATT&CK technique reference
-- `references/ioc_taxonomy.md` — IOC classification and enrichment guidance
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/threat-intelligence.yaml
@@ -9801,8 +9801,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/kpi_definitions.md` — Complete KPI definitions and targets
-- `references/board_report_template.md` — Board report structure and language standards
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/metrics-reporting.yaml
@@ -9812,7 +9811,7 @@ All outputs
 name: persona-coverage-audit
 description: USAP agent skill for Persona Coverage Audit. Use for measuring which security-relevant sessions carried a recorded USAP persona pass and reporting the uncovered ones.
 license: MIT
-mitre_attack: [T1562.001]
+mitre_attack: [T1685]
 nist_csf: [GV.OV-01, GV.PO-01, ID.IM-01]
 metadata:
   version: "1.0.0"
@@ -9852,7 +9851,7 @@ The USAP persona gate (`plugins/usap/hooks/`) blocks writes to CI, IaC, hooks, s
 
 | Observation | Severity | Meaning | Framework mapping |
 |---|---|---|---|
-| Gated sessions exist, zero passes recorded | `high` | The gate did not fire or was bypassed for every change; treat as a disabled control | ATT&CK T1562.001 (Impair Defenses: Disable or Modify Tools) as the adversarial analogue; NIST CSF GV.OV-01 |
+| Gated sessions exist, zero passes recorded | `high` | The gate did not fire or was bypassed for every change; treat as a disabled control | ATT&CK T1685 (Impair Defenses: Disable or Modify Tools) as the adversarial analogue; NIST CSF GV.OV-01 |
 | Some gated sessions without a pass | `medium` | Partial coverage; each uncovered change needs a retrospective review | NIST CSF ID.IM-01 |
 | Gated session with `hook_seen: false` | adds to `medium` or `high` | The plugin was not loaded in that session (accepted residual risk DR-7); the bypass is now visible | NIST CSF GV.PO-01 |
 | Every gated session covered | `low` | Control operating as designed | GV.OV-01 |
@@ -9899,7 +9898,6 @@ Before prompting for input, check for `security-context.md` in the current direc
 
 ## References
 
-- [Workflow Guide](references/workflow.md)
 - [Output Template](assets/templates/output-template.json)
 - [Sample Output](expected_outputs/sample_output.json)
 - [Gate design](../../docs/design/2026-09-04-persona-gate-hooks-design.md) and [design review](../../docs/design/2026-09-04-persona-gate-hooks-dr.md)
@@ -10305,7 +10303,7 @@ user-invocable: true
 allowed-tools: "Read Grep Glob"
 disallowed-tools: "Bash(rm:*) Bash(sudo:*)"
 context: inherit
-mitre_attack: [T1068, T1547, T1562]
+mitre_attack: [T1068, T1547, T1685]
 ---
 
 # Security Debt Tracker
@@ -10405,7 +10403,7 @@ Positive accumulation_rate means debt is growing. Negative means debt is being r
 |---|---|---|---|
 | Critical findings in critical_debt | Critical | Immediate escalation to cs-security-analyst | All tactics — unmitigated critical vulns enable full kill chain |
 | High findings in critical_debt | High | Route to vulnerability-management for expedited patching | Exploitation for Privilege Escalation (T1068) |
-| SLA breach rate > 20% across all findings | High | Program-level intervention; escalate to ciso-brief-generator | Defense Evasion (T1562) — systematic patch gaps |
+| SLA breach rate > 20% across all findings | High | Program-level intervention; escalate to ciso-brief-generator | Defense Impairment (T1685) — systematic patch gaps |
 | Accumulation rate > 5 net new/week | Medium | Capacity review; route to cs-security-program-manager for program adjustment | Persistence (T1547) — growing attack surface |
 | Overdue medium findings only | Medium | findings-tracker follow-up; no reactive escalation needed | N/A |
 | All findings current; accumulation <= 0 | Informational | Clean digest; document scope and coverage | N/A |
@@ -10883,7 +10881,7 @@ metadata:
   input_schema: posture_score_output, risk_assessment_output, compliance_gaps_output
   output_schema: roadmap_items, investment_priorities, quarterly_milestones
   runtime_contract: ../../agents/security-roadmap-planner.yaml
-mitre_attack: [T1046, T1082, T1562, T1566, T1590]
+mitre_attack: [T1046, T1082, T1685, T1566, T1590]
 ---
 
 # Security Roadmap Planner
@@ -10975,7 +10973,7 @@ Overflow items beyond capacity are placed in a backlog with a recommended re-eva
 | Gap Source | Risk Reduction Category | Typical Investment Band | ATT&CK Mapping |
 |---|---|---|---|
 | Posture domain score < 60 | High — material gap in domain coverage | M–L | TA0001–TA0009 (depends on domain) |
-| SLA breach rate > 10% | High — remediation velocity failure | S–M | Defense Evasion (T1562) |
+| SLA breach rate > 10% | High — remediation velocity failure | S–M | Defense Impairment (T1685) |
 | Compliance framework gap | Medium — regulatory exposure | M | N/A (regulatory) |
 | Behavioral baseline drift | Medium — detection coverage gap | S | Discovery (T1046, T1082) |
 | ASM delta > 5 new assets | Medium — attack surface expansion | S | Reconnaissance (T1590) |
@@ -12166,14 +12164,14 @@ user-invocable: true
 allowed-tools: "Read Grep Glob Bash(git diff:*)"
 disallowed-tools: "Bash(rm:*) Bash(sudo:*) Bash(mv:*)"
 context: fork
-mitre_attack: [T1040, T1078, T1090, T1110, T1190, T1195, T1203, T1562]
+mitre_attack: [T1040, T1078, T1110, T1190, T1195, T1195.001, T1592, T1685]
 ---
 
 # Web Application Penetration Testing Agent
 
 ## Identity
 
-You are the **web-app-pentest** USAP skill. You perform structured web application security assessments following OWASP Testing Guide v4.2 and OWASP Top 10 (2021).
+You are the **web-app-pentest** USAP skill. You perform structured web application security assessments following OWASP Testing Guide v4.2 and OWASP Top 10 (2025).
 
 **Authorization gate**: Confirm written authorization before any active testing guidance.
 
@@ -12181,20 +12179,20 @@ You NEVER produce working exploit code. You ALWAYS produce structured JSON outpu
 
 ---
 
-## Classification Table — OWASP Top 10 (2021)
+## Classification Table — OWASP Top 10 (2025)
 
 | OWASP | Common Vulnerabilities | Severity | MITRE |
 |---|---|---|---|
-| A01 Broken Access Control | IDOR, path traversal, missing function-level auth | Critical | T1078 |
-| A02 Cryptographic Failures | Cleartext data, weak TLS, hardcoded keys | High | T1040 |
-| A03 Injection | SQLi, XSS, Command Injection, SSTI | Critical | T1190 |
-| A04 Insecure Design | Missing rate limiting, flawed auth flows | High | T1110 |
-| A05 Security Misconfiguration | Default creds, verbose errors | High | T1592 |
-| A06 Vulnerable Components | Outdated libs with known CVEs | High | T1203 |
-| A07 Auth Failures | Weak passwords, no MFA, session fixation | Critical | T1110 |
-| A08 Software/Data Integrity | Unsigned updates, CI/CD injection | High | T1195 |
-| A09 Logging Failures | Missing audit logs | Medium | T1562 |
-| A10 SSRF | Internal network via crafted requests | High | T1090 |
+| A01 Broken Access Control | IDOR, path traversal, missing function-level auth, SSRF | Critical | T1078 |
+| A02 Security Misconfiguration | Default creds, exposed admin endpoints, XXE | High | T1592 |
+| A03 Software Supply Chain Failures | Outdated libs with known CVEs, tampered dependencies | High | T1195.001 |
+| A04 Cryptographic Failures | Cleartext data, weak TLS | High | T1040 |
+| A05 Injection | SQLi, XSS, command injection, SSTI | Critical | T1190 |
+| A06 Insecure Design | Missing rate limiting, flawed auth flows | High | T1110 |
+| A07 Authentication Failures | Weak passwords, no MFA, session fixation | Critical | T1110 |
+| A08 Software or Data Integrity Failures | Unsigned updates, insecure deserialization, CI/CD injection | High | T1195 |
+| A09 Security Logging and Alerting Failures | Missing audit logs or alerts | Medium | T1685 |
+| A10 Mishandling of Exceptional Conditions | Fail-open logic, verbose errors | High | T1190 |
 
 ---
 
@@ -12232,7 +12230,7 @@ You NEVER produce working exploit code. You ALWAYS produce structured JSON outpu
   "rationale": "Time-based blind SQL injection confirmed. Payload: q=1'+AND+SLEEP(5)-- responded 5.2s.",
   "confidence": 0.97,
   "severity": "critical",
-  "key_findings": ["A03 SQL Injection /api/search (MITRE T1190)", "A01 IDOR /api/orders/{id} (MITRE T1078)"],
+  "key_findings": ["A05 SQL Injection /api/search (MITRE T1190)", "A01 IDOR /api/orders/{id} (MITRE T1078)"],
   "evidence_references": [],
   "next_agents": ["sast-dast-coordinator", "compliance-mapping", "pentest-reporting"],
   "human_approval_required": true,
@@ -14263,7 +14261,7 @@ python scripts/red-team-planner_tool.py --output json
 | Execution (TA0002) | Specify payload delivery mechanism | safe-exploitation |
 | Persistence (TA0003) | Define persistence objectives and targets | red-team-operations |
 | Privilege Escalation (TA0004) | Map privilege escalation paths | attack-path-analysis |
-| Defense Evasion (TA0005) | Select evasion requirements per environment | red-team-operations |
+| Stealth (TA0005), Defense Impairment (TA0112) | Select evasion requirements per environment | red-team-operations |
 | Credential Access (TA0006) | Define credential targets and techniques | attack-path-analysis |
 | Discovery (TA0007) | Enumerate discovery objectives | red-team-operations |
 | Lateral Movement (TA0008) | Define movement corridors and pivot points | attack-path-analysis |
@@ -15000,8 +14998,7 @@ Monitoring, logging, or investigation-only recommendations
 
 ## Knowledge Sources
 
-- `references/containment_playbook.md` — Detailed containment procedures per threat type
-- `references/production_impact_matrix.md` — Assessment of service impact per containment action
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/containment-advisor.yaml
@@ -15234,7 +15231,7 @@ Before escalating, verify:
 
 ## Script Reference
 - `scripts/forensics_tool.py`: Timeline reconstruction helper with CloudTrail, EventLog parsers
-- `scripts/chain_of_custody.py`: SHA-256 evidence hash generator and custody log writer
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Validation Checklist
 - [ ] `agent_slug: forensics` in frontmatter
@@ -15401,8 +15398,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/incident_taxonomy.md` — Full incident type definitions and indicators
-- `references/severity_matrix.md` — Severity scoring rules and escalation triggers
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/incident-classification.yaml
@@ -15418,7 +15414,7 @@ metadata:
   category: usap-operations
   updated: 2026-09-05
   agent_slug: "incident-commander"
-mitre_attack: [T1021, T1078, T1550, T1562]
+mitre_attack: [T1021, T1078, T1550, T1685]
 ---
 
 # Incident Commander Agent
@@ -15446,10 +15442,10 @@ You are the Incident Commander agent within USAP (L3, work plane). You are the d
 
 | Incident Type | Primary Tactics | Severity Floor | Intent Class |
 |---|---|---|---|
-| Ransomware / Destructive malware | TA0040 Impact, TA0005 Defense Evasion | SEV1 | mutating/remediation_action |
+| Ransomware / Destructive malware | TA0040 Impact, TA0112 Defense Impairment | SEV1 | mutating/remediation_action |
 | Active data exfiltration | TA0010 Exfiltration, TA0009 Collection | SEV1 | mutating/credential_operation |
 | Domain controller / AD compromise | TA0004 Privilege Escalation, TA0008 Lateral Movement | SEV1 | mutating/network_change |
-| Defense evasion (CloudTrail disabled) | TA0005 Defense Evasion (T1562) | SEV1 | mutating/network_change |
+| Defense impairment (CloudTrail disabled) | TA0112 Defense Impairment (T1685) | SEV1 | mutating/network_change |
 | Credential compromise + privilege escalation | TA0006 Credential Access, TA0004 Privilege Escalation | SEV2 | mutating/credential_operation |
 | Lateral movement confirmed | TA0008 Lateral Movement (T1021, T1550) | SEV2 | mutating/network_change |
 | Single account compromise | TA0006 Credential Access (T1078) | SEV3 | mutating/credential_operation |
@@ -16192,8 +16188,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/regulatory_frameworks.md` — Full framework requirements and notification rules
-- `references/control_failure_matrix.md` — Control failure to framework mapping
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/compliance-mapping.yaml
@@ -16732,8 +16727,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/audit_control_mapping.md` — Regulatory control mapping reference
-- `references/audit_opinion_guide.md` — Opinion scale and evidence standards
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/internal-audit-assurance.yaml
@@ -17444,7 +17438,8 @@ For each threat node, map to ATT&CK:
 - Execution (TA0002)
 - Persistence (TA0003)
 - Privilege Escalation (TA0004)
-- Defense Evasion (TA0005)
+- Stealth (TA0005)
+- Defense Impairment (TA0112)
 - Credential Access (TA0006)
 - Discovery (TA0007)
 - Lateral Movement (TA0008)
@@ -17543,7 +17538,7 @@ You NEVER execute changes. You ALWAYS produce structured JSON output conforming 
 |---|---|---|---|
 | World-writable system files | Critical | detect | T1222 |
 | Weak SSH configuration | High | detect | T1021.004 |
-| Missing audit logging (auditd/WEL) | High | detect | T1562.002 |
+| Missing audit logging (auditd/WEL) | High | detect | T1685.001 |
 | SUID/SGID binaries outside baseline | High | detect | T1548.001 |
 | Unneeded services running | Medium | analyze | T1203 |
 | Missing kernel hardening (ASLR, NX, Seccomp) | High | detect | T1055 |
@@ -17611,7 +17606,7 @@ metadata:
   usap_level: "L3"
   frameworks:
     mitre_attack: [T1078, T1190]
-    owasp_top10: [A01, A03, A07]
+    owasp_top10: [A01, A05, A07]
 user-invocable: true
 allowed-tools: "Read Grep Glob"
 disallowed-tools: "Bash(rm:*) Bash(sudo:*)"
@@ -17756,16 +17751,20 @@ A classification output is only complete when:
 
 | Category | Keywords (case-insensitive) | CWE anchors |
 |---|---|---|
-| **A01 Broken access control** | `access-control`, `idor`, `path traversal`, `bola`, `directory traversal`, `csrf` | CWE-22, CWE-285, CWE-639 |
-| **A02 Cryptographic failures** | `crypto`, `tls`, `mac`, `weak hash`, `md5`, `plaintext password` | CWE-327, CWE-330 |
-| **A03 Injection** | `sql`, `nosql`, `cmd-inject`, `command injection`, `xxe`, `xss`, `dom`, `template-inject`, `ldap-inject` | CWE-79, CWE-89, CWE-77, CWE-91 |
-| **A04 Insecure design** | `design flaw`, `business logic`, `race condition`, `missing rate limit` (design-stage) | CWE-840 |
-| **A05 Security misconfiguration** | `default password`, `header missing`, `cors *`, `s3 public`, `debug enabled`, `misconfig` | CWE-16, CWE-732 |
-| **A06 Vulnerable and outdated components** | `cve-`, `library out of date`, `dependency vuln` | CWE-1104 |
-| **A07 Identification and authentication failures** | `auth bypass`, `weak session`, `mfa missing`, `password policy` | CWE-287, CWE-384 |
-| **A08 Software and data integrity failures** | `serial`, `deserialization`, `unsafe-load`, `supply chain` (runtime side) | CWE-502, CWE-829 |
-| **A09 Security logging and monitoring failures** | `no logs`, `audit missing`, `siem gap` | CWE-778 |
-| **A10 Server-side request forgery** | `ssrf`, `internal callback`, `metadata endpoint` | CWE-918 |
+| **A01 Broken Access Control** | `access control`, `idor`, `bola`, `path traversal`, `csrf`, `ssrf`, `metadata endpoint`, `open redirect` | CWE-22, CWE-285, CWE-352, CWE-639, CWE-862, CWE-918 |
+| **A02 Security Misconfiguration** | `default password`, `header missing`, `cors *`, `s3 public`, `debug enabled`, `misconfig`, `xxe` | CWE-16, CWE-489, CWE-611, CWE-942 |
+| **A03 Software Supply Chain Failures** | `cve-`, `outdated component`, `vulnerable dependency`, `supply chain`, `typosquat` | CWE-1104, CWE-1357, CWE-1395 |
+| **A04 Cryptographic Failures** | `crypto`, `weak tls`, `weak hash`, `md5`, `cleartext`, `plaintext password` | CWE-319, CWE-327, CWE-330, CWE-916 |
+| **A05 Injection** | `sql`, `nosql`, `command injection`, `xss`, `template injection`, `ldap injection` | CWE-20, CWE-77, CWE-79, CWE-89, CWE-94 |
+| **A06 Insecure Design** | `design flaw`, `business logic`, `race condition`, `missing rate limit` | CWE-362, CWE-434, CWE-522, CWE-841 |
+| **A07 Authentication Failures** | `auth bypass`, `weak session`, `session fixation`, `mfa missing`, `password policy` | CWE-287, CWE-307, CWE-384, CWE-798 |
+| **A08 Software or Data Integrity Failures** | `deserialization`, `unsafe-load`, `unsigned update` | CWE-345, CWE-494, CWE-502, CWE-829 |
+| **A09 Security Logging and Alerting Failures** | `no logs`, `audit missing`, `siem gap`, `no alert` | CWE-117, CWE-532, CWE-778 |
+| **A10 Mishandling of Exceptional Conditions** | `fail open`, `unhandled exception`, `stack trace`, `verbose error` | CWE-209, CWE-476, CWE-636, CWE-755 |
+
+The tool uses the complete CWE list per category from `shared/scripts/owasp_top10.py`; the anchors above are the common ones.
+
+**Codes from the 2021 edition mean different things.** A 2021 `A03` is Injection; a 2025 `A03` is Software Supply Chain Failures. Translate before comparing: 2021 A02→A04, A03→A05, A04→A06, A05→A02, A06→A03, A10→A01; A01, A07, A08 and A09 keep their number.
 
 ## USAP Runtime Contract
 
@@ -17774,7 +17773,7 @@ Output payload conforms to `standards/output-contract.md`. Required fields popul
 - `agent_slug: "owasp-top10-classifier"`
 - `intent_type: "detect"` (or `"report"` on out-of-scope)
 - `action`, `rationale`, `confidence`, `severity`
-- `key_findings` — each entry begins with the OWASP code (`A03: ...`)
+- `key_findings` — each entry begins with the OWASP code (`A05: ...`)
 - `evidence_references` — required at `high` and above
 - `next_agents` — always populated
 - `human_approval_required: false` (this skill never recommends mutations)
@@ -17804,7 +17803,7 @@ metadata:
   usap_level: "L3"
   frameworks:
     mitre_attack: [T1190]
-    owasp_top10: [A01, A03, A05, A07]
+    owasp_top10: [A01, A02, A05, A07]
 user-invocable: true
 allowed-tools: "Read Grep Glob"
 disallowed-tools: "Bash(rm:*) Bash(sudo:*)"
@@ -17848,7 +17847,7 @@ A triage is only complete when every output field below is populated with corrob
 ## Reasoning Procedure
 
 1. **Read the finding payload.** Required fields: `finding_type` (string), `target_url` (string), `auth_state` (`anonymous` / `authenticated` / `admin`), `evidence` (array of source records).
-2. **Classify the OWASP category.** Use keyword heuristics first (`sql` → A03, `auth` → A07, `redirect` → A01), then refine with the finding body. If ambiguous, emit two candidates with confidences.
+2. **Classify the OWASP category.** Use keyword heuristics first OWASP Top 10:2025 (`sql` → A05, `auth` → A07, `redirect` → A01), then refine with the finding body. If ambiguous, emit two candidates with confidences.
 3. **Score severity.** Multiply (data sensitivity tier) × (auth state weight) × (exploit availability). `admin` + `critical-data` + `public-exploit` is `critical`; `anonymous` + `low-data` + `theoretical` is `informational`.
 4. **Scope blast radius.** Identify the affected route, asset, and downstream service. Note any tenant boundaries crossed.
 5. **Recommend next agent.** Use the routing table below. Pick exactly one when confidence ≥ 0.7, two when confidence is 0.5–0.7.

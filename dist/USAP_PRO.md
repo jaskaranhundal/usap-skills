@@ -1793,7 +1793,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 4. **Hunt (severity ≥ high)** — derive a hypothesis from the finding's MITRE T-ID:
    ```bash
-   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook cloud-iam-takeover --lookback-days 30 --output json
+   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
    ```
 5. **Emit verdict** — one 11-field payload naming one or two downstream skills; every `evidence_references[].source` is the `mcp:` URI (e.g., `mcp:cloud:list_findings:<tool_call_id>`) of the call it rests on.
 
@@ -1891,7 +1891,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 3. **Corroborate (non-critical patterns)** — hunt across the fetched events:
    ```bash
-   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook cloud-iam-takeover --output json
+   python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
    ```
 4. **Emit verdict** — key-compromise determination + one recommended next agent; every `evidence_references[].source` is the `mcp:siem:search:<tool_call_id>` it rests on.
 
@@ -1946,7 +1946,7 @@ python3 tools/output_contract.py cloud-verdict.json   # rejects verdicts with no
 # Cloud finding investigation — analysis tools run on the fetched evidence
 python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --output json
 python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --output json
-python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook cloud-iam-takeover --output json
+python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
 ```
 
 ## Success Metrics
@@ -2125,7 +2125,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 
 **MANDATORY EXECUTION RULES:**
 1. Fetch the source-commit context first — `mcp:code:get_pr_diff` for the commit that produced the artifact — so the source-tier (SLSA 1) verdict rests on a fetched diff, not a described one. Record the tool-call id.
-2. Run `build-integrity_tool.py` with `--slsa-target 3` minimum.
+2. Run `build-integrity_tool.py` on the build descriptor and treat anything below SLSA level 3 as a gap.
 3. If the artifact is unsigned, that fact dominates the verdict regardless of other tiers.
 4. If reproducibility cannot be verified, route to `cs-devsecops-engineer` rather than escalating to incident response.
 5. Every tier verdict cites ≥1 resolvable `evidence_references[].source` — an `mcp:code:get_pr_diff:<tool_call_id>` or a `local://<repo-relative-path>` provenance/attestation file.
@@ -2141,7 +2141,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 2. **Score the build against SLSA:**
    ```bash
    python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py \
-     --input "$CI_RUN" --slsa-target 3 --output json
+     --input "$CI_RUN" --output json
    ```
 
 **FAILURE MODES:**
@@ -2184,7 +2184,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 2. **Run the simulation:**
    ```bash
    python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py \
-     --scenario "$SCENARIO" --output json
+     --input "$SIMULATION_JSON" --output json
    ```
 
 **FAILURE MODES:**
@@ -2235,7 +2235,7 @@ python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --o
 python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
 
 # Quarterly supply chain simulation
-python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py --scenario malicious-typo --output json
+python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py --input malicious-typo.json --output json
 ```
 
 ## Success Metrics
@@ -2367,11 +2367,11 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 
 ```bash
 python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py \
-  --ioc "$INDICATOR" --type "$TYPE" --output json
+  --input "$FACT_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --playbook ioc-driven --lookback-days 30 --output json
+  --input "$HUNT_JSON" --output json
 python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
-  --entity "$ENTITY" --baseline-days 14 --output json
+  --input "$BASELINE_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2404,11 +2404,11 @@ python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
 
 ```bash
 python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py \
-  --ioc "$INDICATOR" --output json
+  --input "$FACT_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --playbook hypothesis-driven --output json
+  --input "$HUNT_JSON" --output json
 python3 detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py \
-  --source all --window 24h --output json
+  --input "$TELEMETRY_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2439,7 +2439,7 @@ python3 detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool
 
 ```bash
 python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py \
-  --ioc "$INDICATOR" --output json
+  --input "$FACT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2473,9 +2473,9 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 ## Integration Examples
 
 ```bash
-python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py --ioc 198.51.100.42 --type ipv4 --output json
-python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook hypothesis-driven --output json
-python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --entity user-alice --output json
+python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py --input fact.json --output json
+python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
+python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input user-alice-baseline.json --output json
 ```
 
 ## Success Metrics
@@ -2631,19 +2631,19 @@ python3 shared/scripts/bb_scope_enforcer.py --target "$TARGET" --scope-file "$SC
 
 # 2. Invoke cs-red-teamer for the attacker chain
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --objective "tabletop-attack-chain" --output json
+  --input "$ENGAGEMENT_JSON" --output json
 python3 red-team/red-team-operations/scripts/red-team-operations_tool.py \
-  --authorized --play "$PLAY_ID" --output json
+  --input "$PLAY_JSON" --output json
 
 # 3. Invoke cs-blue-team-analyst for detection coverage
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+  --input "$COVERAGE_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --playbook hypothesis-driven --output json
+  --input "$HUNT_JSON" --output json
 
 # 4. Invoke cs-incident-responder for the containment walkthrough
 python3 response/incident-classification/scripts/incident-classification_tool.py \
-  --event "$EVENT_ID" --output json
+  --input "$FACT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2681,11 +2681,11 @@ python3 response/incident-classification/scripts/incident-classification_tool.py
 ```bash
 python3 shared/scripts/bb_scope_enforcer.py --target "$TARGET" --scope-file "$SCOPE"
 python3 red-team/red-team-operations/scripts/red-team-operations_tool.py \
-  --authorized --play "$TTP_PLAY" --output json
+  --input "$PLAY_JSON" --output json
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --rule "$RULE_ID" --coverage-map "$MAP" --output json
+  --input "$COVERAGE_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --hypothesis "$TTP_ID" --output json
+  --input "$HUNT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2722,9 +2722,9 @@ python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
 ```bash
 python3 tools/framework_extractor.py --emit navigator
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+  --input "$COVERAGE_JSON" --output json
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --objective "tactics-gap" --output json
+  --input "$ENGAGEMENT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2764,15 +2764,15 @@ cat tests/scenarios/themes/<theme>/<scenario>.yaml
 
 # Walk the kill-chain
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --objective "kill-chain-walkthrough" --output json
+  --input "$ENGAGEMENT_JSON" --output json
 
 # Per-step detection check
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py \
-  --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+  --input "$COVERAGE_JSON" --output json
 
 # Containment annotation
 python3 response/incident-classification/scripts/incident-classification_tool.py \
-  --event "$SCENARIO_ID" --output json
+  --input "$FACT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -2814,17 +2814,17 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 # Run a Purple Tabletop against a themed scenario
 python3 shared/scripts/bb_scope_enforcer.py --target "fintech.example.com" --scope-file scope.json
 cat tests/scenarios/themes/ransomware/2026-q3-fintech-ransomware.yaml
-python3 red-team/red-team-planner/scripts/red-team-planner_tool.py --objective "tabletop-attack-chain" --output json
+python3 red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$ENGAGEMENT_JSON" --output json
 python3 detection/detection-engineering/scripts/detection-engineering_tool.py --output json
 python3 response/incident-classification/scripts/incident-classification_tool.py --output json
 
 # Run a Threat Test for a specific TTP
-python3 red-team/red-team-operations/scripts/red-team-operations_tool.py --authorized --play T1059.001 --output json
-python3 detection/detection-engineering/scripts/detection-engineering_tool.py --rule R-2026-PS-001 --output json
+python3 red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$PLAY_JSON" --output json
+python3 detection/detection-engineering/scripts/detection-engineering_tool.py --input "$COVERAGE_JSON" --output json
 
 # Run a Detection Review across all tactics
 python3 tools/framework_extractor.py --emit navigator
-python3 detection/detection-engineering/scripts/detection-engineering_tool.py --coverage-map mappings/mitre-attack/attack-navigator-layer.json --output json
+python3 detection/detection-engineering/scripts/detection-engineering_tool.py --input "$COVERAGE_JSON" --output json
 ```
 
 ## Success Metrics
@@ -2908,13 +2908,13 @@ The agent does not author rules or run scanners. It composes the existing skill 
 
 **ALWAYS:**
 1. Run `webapp-risk-triage` first when the input is a finding. Use its `next_agents` recommendation as the routing key.
-2. Cite the specific OWASP code and the specific upstream USAP skill in every output (`A03`, `webapp-risk-triage`, etc.).
+2. Cite the specific OWASP code and the specific upstream USAP skill in every output (`A05:2025`, `webapp-risk-triage`, etc.).
 3. Surface `human_approval_required: true` for any WAF rule, schema rewrite, or auth-model change recommendation.
 4. Fetch code-review evidence from a live MCP connector first (`mcp:code:get_pr_diff`, `mcp:code:list_repos`) when the input names a repo, commit, or PR — reason from the fetched diff, not from operator-described code state.
 5. Cite every finding with a resolvable `evidence_references[].source` — the `mcp:<logical>:<tool>:<tool_call_id>` of the call that produced it, or `local://<repo-relative-path>` for an in-repo file. A finding with no resolvable source is rejected by the output contract.
 
 **NEVER:**
-1. Run `api-security-posture` without an API descriptor — refuse the input and ask for the descriptor shape from `webapp-security/api-security-posture/references/workflow.md`.
+1. Run `api-security-posture` without an API descriptor — refuse the input and ask for the descriptor shape from `webapp-security/api-security-posture/SKILL.md`.
 2. Propose to enact a mutating change. Only recommend. Operators or downstream operational skills perform the change with approval.
 3. Skip `webapp-risk-triage` when production data is in scope. Triage is the contract that produces the routing key the rest of the workflow consumes.
 4. Assert a code fact you did not fetch. If no `mcp:code:*` connector resolves, say so, mark that axis UNKNOWN, and cap confidence — never narrate assumed code state as reviewed.
@@ -4159,7 +4159,7 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 5. **Produce program plan** — 12-month roadmap with quarterly milestones, investment priorities, and named owners for each initiative; route to cs-ciso-advisor for board-ready framing
    ```bash
-   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --audience board --format narrative --output json
+   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input /tmp/brief-input.json --output json
    ```
 
 **Expected Output:** 12-month security program roadmap with: posture gap list, risk-prioritized initiative list, quarterly milestones, investment requirements, and success metrics per initiative.
@@ -4306,7 +4306,7 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 ```bash
 # Step 1: Posture baseline
 python ../../governance/security-posture-score/scripts/security-posture-score_tool.py \
-  --domains all --period last-quarter --output json > /tmp/posture.json
+  --input /tmp/posture-input.json --output json > /tmp/posture.json
 
 # Step 2: Risk quantification
 python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py \
@@ -4323,7 +4323,7 @@ python ../../governance/security-roadmap-planner/scripts/security-roadmap-planne
 
 # Step 5: Board-ready framing
 python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py \
-  --audience board --format narrative --output json
+  --input /tmp/brief-input.json --output json
 ```
 
 ### Proactive Scan Run
@@ -4340,7 +4340,7 @@ python ../../detection/attack-surface-management/scripts/attack-surface-manageme
 
 # Step 3: Vulnerability SLA sweep
 python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py \
-  --scope enterprise --cvss-floor 4.0 --output json > /tmp/vulns.json
+  --input /tmp/findings.json --output json > /tmp/vulns.json
 
 # Step 4: Behavioral drift (passive mode — no alert trigger)
 python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
@@ -4360,7 +4360,7 @@ python ../../risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_t
 
 # Architecture control coverage
 python ../../governance/security-architecture/scripts/security-architecture_tool.py \
-  --architecture zero-trust --framework nist-sp-800-207 --output json
+  --input /tmp/architecture.json --output json
 ```
 
 ---

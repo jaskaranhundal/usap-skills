@@ -137,8 +137,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/kpi_definitions.md` — Complete KPI definitions and targets
-- `references/board_report_template.md` — Board report structure and language standards
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/metrics-reporting.yaml

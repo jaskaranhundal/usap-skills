@@ -4,7 +4,7 @@
   "hubId": "usap-tool-execution-broker",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Tool Execution Broker",
+  "description": "USAP agent skill for Tool Execution Authorization and Brokering. Use for authorizing, logging, and gating all mutating tool calls from USAP agents — enforces scope validation, approval gates, and tamper-evident audit trails for every automated security action before execution.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {

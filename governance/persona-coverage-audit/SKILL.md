@@ -89,7 +89,6 @@ Before prompting for input, check for `security-context.md` in the current direc
 
 ## References
 
-- [Workflow Guide](references/workflow.md)
 - [Output Template](assets/templates/output-template.json)
 - [Sample Output](expected_outputs/sample_output.json)
 - [Gate design](../../docs/design/2026-09-04-persona-gate-hooks-design.md) and [design review](../../docs/design/2026-09-04-persona-gate-hooks-dr.md)

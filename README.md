@@ -38,7 +38,7 @@ If you have [Claude Code](https://claude.ai/code) installed, type these two slas
 /plugin install usap@usap
 ```
 
-That activates 7 slash commands (`/usap:run`, `/usap:fortigate`, `/usap:orchestrate`, `/usap:challenge`, `/usap:compare`, `/usap:test`, `/usap:README`) and 6 user-invocable orchestrator skills (`@usap-alex`, `@usap-ciso`, `@usap-devsecops`, `@usap-incident-responder`, `@usap-program-manager`, `@usap-red-teamer`).
+That activates 6 slash commands (`/usap:run`, `/usap:fortigate`, `/usap:orchestrate`, `/usap:challenge`, `/usap:compare`, `/usap:test`) and 6 user-invocable orchestrator skills (`@usap-alex`, `@usap-ciso`, `@usap-devsecops`, `@usap-incident-responder`, `@usap-program-manager`, `@usap-red-teamer`).
 
 Smoke test it:
 

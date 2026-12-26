@@ -1035,7 +1035,18 @@
       "category": "usap-webapp",
       "version": "1.0.0",
       "agent_slug": "owasp-top10-classifier",
-      "frameworks": {}
+      "frameworks": {
+        "owasp_top10": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08"
+        ]
+      }
     },
     {
       "name": "webapp-risk-triage",
