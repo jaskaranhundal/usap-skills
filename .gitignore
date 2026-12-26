@@ -13,9 +13,10 @@ __pycache__/
 # One-off bootstrap pusher (pushes directly to main via PAT — keep local only)
 push_usap.py
 
-# references/ is a local-only scratch space for inspecting upstream skill repos.
-# Do not check anything under references/ into git.
-references/
+# The top-level references/ is a local-only scratch space for inspecting upstream
+# skill repos. The leading slash matters: without it the rule also hides every
+# skill's own references/ folder, and git leaves those files out without a word.
+/references/
 
 # Local-only handover planning doc, never publish
 USAP_ClaudeCode_Handover.md

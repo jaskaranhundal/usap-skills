@@ -80,6 +80,15 @@ class Payload(unittest.TestCase):
             return {f"{d}/{p.parent.name}" for d in sync_plugin.DOMAINS for p in (base / d).glob("*/SKILL.md")}
         self.assertEqual(slugs(ROOT), slugs(sync_plugin.PLUGIN))
 
+    def test_git_ignores_no_shipped_file(self):
+        """A file that .gitignore matches exists here but never reaches the user."""
+        names = "\n".join(f"plugins/usap/{r}" for r in sync_plugin.planned())
+        r = subprocess.run(["git", "check-ignore", "--no-index", "--stdin"], cwd=ROOT, input=names,
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode == 128:
+            self.skipTest("not a git checkout")
+        self.assertEqual(r.stdout.split(), [])
+
     def test_entry_points_say_where_the_plugin_is(self):
         for f in files("commands", "skills", "agents"):
             self.assertIn("${CLAUDE_PLUGIN_ROOT}", f.read_text(encoding="utf-8"), f.name)
