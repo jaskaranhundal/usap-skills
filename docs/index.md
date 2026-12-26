@@ -72,7 +72,7 @@ git clone https://github.com/jaskaranhundal/usap-skills
 cd usap-skills
 
 # Run any skill tool — stdlib only, no pip install required
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --demo --output json
 
 # Validate every skill
 python3 tools/validate_skill.py --all --summary

@@ -1,0 +1,36 @@
+{
+  "name": "SimpleStoreAPI",
+  "endpoints": [
+    {
+      "path": "/api/v1/orders/{id}",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "auth_required": true,
+      "accepts_object_id": true,
+      "object_authz_check": "owner-only"
+    },
+    {
+      "path": "/api/v1/users/{id}",
+      "methods": [
+        "GET"
+      ],
+      "auth_required": true,
+      "accepts_object_id": true,
+      "object_authz_check": "owner-only"
+    }
+  ],
+  "auth_scheme": "oauth2",
+  "rate_limit_policy": {
+    "per_user": "no",
+    "per_ip": "no",
+    "per_route": "yes"
+  },
+  "mass_assignment_guard": "none",
+  "audit_logging": {
+    "structured": "yes",
+    "correlated": "no",
+    "retention_days": 30
+  }
+}

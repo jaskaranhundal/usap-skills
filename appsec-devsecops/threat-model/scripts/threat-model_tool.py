@@ -221,6 +221,7 @@ def model(target: dict) -> dict:
         "severity": severity,
         "key_findings": key_findings,
         "evidence_references": [
+            {"source": "local://appsec-devsecops/threat-model/SKILL.md", "ref": "decision tables"},
             {"source": "spec", "ref": str(target.get("target_path") or target.get("target_description","")), "quote": f"auth_scheme: {target.get('auth_scheme','unknown')}"}
         ],
         "next_agents": ["vuln-scan"],
@@ -245,10 +246,30 @@ def _render_human(payload: dict) -> str:
     return "\n".join(lines)
 
 
+def _no_input() -> dict:
+    """Nothing was supplied: say so, and never report on invented data."""
+    return {
+        "agent_slug": SLUG,
+        "intent_type": "analyze",
+        "action": "Supply a target descriptor (assets, boundaries, auth scheme) with --input; nothing was provided.",
+        "rationale": "No input was supplied, so nothing was analysed. This is not a clean result.",
+        "confidence": 0.3,
+        "severity": "informational",
+        "key_findings": ["No input supplied"],
+        "evidence_references": [
+            {"source": "local://appsec-devsecops/threat-model/SKILL.md", "ref": "decision tables (not applied)"}
+        ],
+        "next_agents": [],
+        "human_approval_required": False,
+        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--input", help="Path to a target descriptor JSON.")
     parser.add_argument("--output", choices=("json", "human"), default="json")
+    parser.add_argument("--demo", action="store_true", help="Run on built-in fictional data.")
     args = parser.parse_args()
     if args.input:
         try:
@@ -256,9 +277,11 @@ def main() -> int:
         except (FileNotFoundError, json.JSONDecodeError) as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
-    else:
+    elif args.demo:
         target = DEFAULT_TARGET
-    payload = model(target)
+    else:
+        target = None
+    payload = _no_input() if target is None else model(target)
     if args.output == "json":
         print(json.dumps(payload, indent=2))
     else:

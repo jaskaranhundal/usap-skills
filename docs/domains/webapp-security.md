@@ -29,13 +29,13 @@ Webapp and API security skills for runtime triage and OWASP Top 10 / OWASP API T
 
 ```bash
 # Triage the bundled sample finding
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --demo --output json
 
 # Classify a description into OWASP Top 10
-python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --output json
+python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --demo --output json
 
 # Score an API descriptor against the OWASP API Top 10
-python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --output json
+python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --demo --output json
 ```
 
 All three tools are stdlib only — no `pip install` required. Each emits a USAP 11-field contract payload.

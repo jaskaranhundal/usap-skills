@@ -92,4 +92,4 @@ Output payload conforms to `standards/output-contract.md`. Required fields popul
 
 ## Tool
 
-`scripts/owasp-top10-classifier_tool.py` is the classifier. Default sample is a CSRF-shaped finding; the tool returns `A01` at 0.78.
+`scripts/owasp-top10-classifier_tool.py` is the classifier. With `--demo` it runs on a CSRF-shaped finding and returns `A01` at 0.78.

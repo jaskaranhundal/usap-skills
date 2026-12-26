@@ -414,6 +414,36 @@
       "input": "tests/fixtures/risk-threat-modeling-input.json",
       "expect_exit": 2,
       "note": "risk-threat-modeling real-tool fixture"
+    },
+    {
+      "tool": "appsec-devsecops/appsec-customize/scripts/appsec-customize_tool.py",
+      "input": "tests/fixtures/appsec-customize-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
+    },
+    {
+      "tool": "appsec-devsecops/threat-model/scripts/threat-model_tool.py",
+      "input": "tests/fixtures/threat-model-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
+    },
+    {
+      "tool": "webapp-security/api-security-posture/scripts/api-security-posture_tool.py",
+      "input": "tests/fixtures/api-security-posture-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
+    },
+    {
+      "tool": "webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py",
+      "input": "tests/fixtures/owasp-top10-classifier-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
+    },
+    {
+      "tool": "webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py",
+      "input": "tests/fixtures/webapp-risk-triage-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
     }
   ]
 }

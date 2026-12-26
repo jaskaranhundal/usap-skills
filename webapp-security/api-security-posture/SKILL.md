@@ -95,4 +95,4 @@ Optional: `mitre_ttps: [T1078, T1190]` populated when posture < 61.
 
 ## Tool
 
-`scripts/api-security-posture_tool.py` accepts an API descriptor via `--input` and emits the scorecard. Default sample is a small e-commerce API with BOLA gaps; the tool returns posture 52 / `high` severity routed to `appsec-devsecops/secure-sdlc`.
+`scripts/api-security-posture_tool.py` accepts an API descriptor via `--input` and emits the scorecard. With `--demo` it runs on a small e-commerce API with BOLA gaps; the tool returns posture 52 / `high` severity routed to `appsec-devsecops/secure-sdlc`.

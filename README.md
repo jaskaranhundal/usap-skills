@@ -241,7 +241,7 @@ $ python3 appsec-devsecops/vuln-scan/scripts/vuln-scan_tool.py \
 Try it yourself:
 
 ```bash
-python3 appsec-devsecops/vuln-scan/scripts/vuln-scan_tool.py --output json | jq .
+python3 appsec-devsecops/vuln-scan/scripts/vuln-scan_tool.py --demo --output json | jq .
 python3 tools/output_contract.py appsec-devsecops/vuln-scan/expected_outputs/sample_output.json
 ```
 
