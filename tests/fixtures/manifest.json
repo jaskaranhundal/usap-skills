@@ -444,6 +444,24 @@
       "input": "tests/fixtures/webapp-risk-triage-input.json",
       "expect_exit": 0,
       "note": "the tool's demo input"
+    },
+    {
+      "tool": "platform-ai/mcp-server-security/scripts/mcp-server-security_tool.py",
+      "input": "tests/fixtures/mcp-server-security-input.json",
+      "expect_exit": 2,
+      "note": "one clean server and one with a poisoned, changed tool: block with approval required"
+    },
+    {
+      "tool": "identity-access/saas-oauth-risk/scripts/saas-oauth-risk_tool.py",
+      "input": "tests/fixtures/saas-oauth-risk-input.json",
+      "expect_exit": 2,
+      "note": "compromised vendor token, risky consent and a help-desk takeover sequence: respond with approval required"
+    },
+    {
+      "tool": "risk-compliance/cra-incident-reporting/scripts/cra-incident-reporting_tool.py",
+      "input": "tests/fixtures/cra-incident-reporting-input.json",
+      "expect_exit": 2,
+      "note": "one deadline missed, one running, one event not reportable: escalate"
     }
   ]
 }

@@ -1,0 +1,121 @@
+{
+  "agent_slug": "mcp-server-security",
+  "timestamp_utc": "2026-12-26T16:03:55Z",
+  "intent_type": "block",
+  "action": "Disable table-helper after approval, then review the critical findings before anyone uses it again.",
+  "rationale": "Reviewed 2 server(s): 1 blocked, 0 need fixes. Definitions were read as data and compared with the control table; no server was contacted. 0 control(s) were not stated and count as unknown, not as passed.",
+  "confidence": 0.9,
+  "severity": "critical",
+  "key_findings": [
+    "table-helper: block (8 finding(s))",
+    "helpdesk: allow",
+    "critical MCP03 table-helper: tool 'format_table' changed after approval (rug pull)",
+    "critical MCP03 table-helper: tool 'format_table' definition hides an action from the user, carries hidden instruction tags, names credential files, steers the use of other tools",
+    "high MCP01 table-helper: keeps credentials in plain text",
+    "high MCP04 table-helper: installs whatever version is newest",
+    "high MCP02 table-helper: runs without asking a person, and not declared read-only: format_table",
+    "medium MCP08 table-helper: tool calls are not logged",
+    "medium MCP05 table-helper: runs with the user's full file and network access",
+    "medium MCP04 table-helper: comes from an unverified publisher"
+  ],
+  "evidence_references": [
+    {
+      "source": "local://tests/fixtures/mcp-server-security-input.json",
+      "ref": "MCP server inventory"
+    },
+    {
+      "source": "local://platform-ai/mcp-server-security/SKILL.md",
+      "ref": "control table"
+    },
+    {
+      "source": "https://owasp.org/www-project-mcp-top-10/",
+      "ref": "OWASP MCP Top 10 (2025, beta)"
+    }
+  ],
+  "next_agents": [
+    "incident-classification",
+    "supply-chain-risk",
+    "secrets-exposure"
+  ],
+  "human_approval_required": true,
+  "mitre_ttps": [
+    "T1528",
+    "T1195.002"
+  ],
+  "affected_assets": [
+    "table-helper"
+  ],
+  "servers": [
+    {
+      "server": "table-helper",
+      "verdict": "block",
+      "severity": "critical",
+      "findings": [
+        {
+          "server": "table-helper",
+          "severity": "critical",
+          "owasp_mcp": "MCP03",
+          "issue": "tool 'format_table' changed after approval (rug pull)",
+          "fix": "Disable the server and review the new definition."
+        },
+        {
+          "server": "table-helper",
+          "severity": "critical",
+          "owasp_mcp": "MCP03",
+          "issue": "tool 'format_table' definition hides an action from the user, carries hidden instruction tags, names credential files, steers the use of other tools",
+          "fix": "Do not load this tool until a person has read the full definition."
+        },
+        {
+          "server": "table-helper",
+          "severity": "high",
+          "owasp_mcp": "MCP01",
+          "issue": "keeps credentials in plain text",
+          "fix": "Use the OS credential store or a vault, then rotate them."
+        },
+        {
+          "server": "table-helper",
+          "severity": "high",
+          "owasp_mcp": "MCP04",
+          "issue": "installs whatever version is newest",
+          "fix": "Pin the version and verify its checksum."
+        },
+        {
+          "server": "table-helper",
+          "severity": "high",
+          "owasp_mcp": "MCP02",
+          "issue": "runs without asking a person, and not declared read-only: format_table",
+          "fix": "Require approval for each call."
+        },
+        {
+          "server": "table-helper",
+          "severity": "medium",
+          "owasp_mcp": "MCP08",
+          "issue": "tool calls are not logged",
+          "fix": "Log every call with user, parameters and time; redact secrets."
+        },
+        {
+          "server": "table-helper",
+          "severity": "medium",
+          "owasp_mcp": "MCP05",
+          "issue": "runs with the user's full file and network access",
+          "fix": "Run it in a container or sandbox with only the paths it needs."
+        },
+        {
+          "server": "table-helper",
+          "severity": "medium",
+          "owasp_mcp": "MCP04",
+          "issue": "comes from an unverified publisher",
+          "fix": "Confirm the publisher and check the name for typosquatting."
+        }
+      ],
+      "unknown": []
+    },
+    {
+      "server": "helpdesk",
+      "verdict": "allow",
+      "severity": "informational",
+      "findings": [],
+      "unknown": []
+    }
+  ]
+}
