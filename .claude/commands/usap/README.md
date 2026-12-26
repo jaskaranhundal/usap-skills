@@ -64,13 +64,13 @@ Skills are organized by domain. Use the slug (directory name) with `/usap:run`:
 
 **Cloud/Infra:** `cloud-security-posture`, `iac-security`, `cloud-workload-protection`, `endpoint-os-security`, `ot-iot-device-security`
 
-**Identity/Access:** `identity-access-risk`, `data-security-classification`, `cryptography-key-management`, `insider-physical-risk`
+**Identity/Access:** `identity-access-risk`, `data-security-classification`, `cryptography-key-management`, `insider-physical-risk`, `saas-oauth-risk`
 
-**Platform/AI:** `orchestrator`, `tool-execution-broker`, `guardrail`, `ai-agent-security`, `ai-ethics-governance`, `agent-integrity-monitor`, `third-party-vendor-risk`
+**Platform/AI:** `orchestrator`, `tool-execution-broker`, `guardrail`, `ai-agent-security`, `mcp-server-security`, `ai-ethics-governance`, `agent-integrity-monitor`, `third-party-vendor-risk`
 
 **Red Team:** `red-team-planner`, `red-team-operations`, `safe-exploitation`, `attack-path-analysis`, `ai-red-teaming`, `security-research`
 
-**Risk/Compliance:** `enterprise-risk-assessment`, `risk-threat-modeling`, `compliance-mapping`, `privacy-dpia`, `quantum-security-readiness`, `regulatory-horizon`, `cyber-insurance`, `internal-audit-assurance`
+**Risk/Compliance:** `enterprise-risk-assessment`, `risk-threat-modeling`, `compliance-mapping`, `privacy-dpia`, `quantum-security-readiness`, `cra-incident-reporting`, `regulatory-horizon`, `cyber-insurance`, `internal-audit-assurance`
 
 ---
 

@@ -114,9 +114,9 @@ webapp-security/<slug>/
 Invoke any tool from the repo root:
 
 ```bash
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
-python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --output json
-python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --demo --output json
+python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --demo --output json
+python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --demo --output json
 ```
 
 Each tool emits a USAP 11-field contract payload by default. Pass `--input <finding.json>` to drive the analysis from real data.

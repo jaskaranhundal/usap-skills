@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "generated_at_utc": "2026-12-26T15:53:55Z",
+  "generated_at_utc": "2026-12-26T16:06:07Z",
   "repository": "github.com/jaskaranhundal/usap-skills",
   "usap_version": "1.15.0",
-  "total_skills": 81,
+  "total_skills": 84,
   "total_agents": 13,
   "total_domains": 12,
   "domains": [
@@ -382,6 +382,14 @@
       "frontmatter_path": "identity-access/insider-physical-risk/SKILL.md"
     },
     {
+      "name": "saas-oauth-risk",
+      "domain": "identity-access",
+      "description": "USAP agent skill for SaaS and OAuth Access Risk. Use for reviewing third-party app grants and integration tokens, vendor token theft, or takeover through help-desk resets and device codes.",
+      "level": null,
+      "category": "usap-identity-access",
+      "frontmatter_path": "identity-access/saas-oauth-risk/SKILL.md"
+    },
+    {
       "name": "pentest-reporting",
       "domain": "pentest",
       "description": "USAP agent skill for Penetration Test Report Generation. Use for compiling pentest findings into executive and technical reports following PTES and OWASP reporting standards.",
@@ -428,6 +436,14 @@
       "level": null,
       "category": "usap-control-plane",
       "frontmatter_path": "platform-ai/guardrail/SKILL.md"
+    },
+    {
+      "name": "mcp-server-security",
+      "domain": "platform-ai",
+      "description": "USAP agent skill for MCP Server Security. Use for reviewing MCP servers and tool definitions before or after installation: poisoned or changed tools, missing auth, broad scopes, unapproved servers.",
+      "level": null,
+      "category": "usap-platform-ai",
+      "frontmatter_path": "platform-ai/mcp-server-security/SKILL.md"
     },
     {
       "name": "orchestrator",
@@ -580,6 +596,14 @@
       "level": null,
       "category": "usap-risk-compliance",
       "frontmatter_path": "risk-compliance/compliance-mapping/SKILL.md"
+    },
+    {
+      "name": "cra-incident-reporting",
+      "domain": "risk-compliance",
+      "description": "USAP agent skill for EU Cyber Resilience Act reporting. Use for deciding whether an exploited vulnerability or severe incident in a product must be reported, and by when (24 h, 72 h, final).",
+      "level": null,
+      "category": "usap-risk-compliance",
+      "frontmatter_path": "risk-compliance/cra-incident-reporting/SKILL.md"
     },
     {
       "name": "cyber-insurance",

@@ -2,7 +2,7 @@
 """Container Image Scan — classifies Trivy/Grype/Snyk findings into the USAP 11-field contract.
 
 Reads a normalized scanner-finding descriptor (a compact JSON shape shared by
-Trivy/Grype/Snyk-derived finding lists, or the built-in demo target),
+Trivy/Grype/Snyk-derived finding lists),
 classifies each finding by component type (base-image OS package /
 application dependency / unexpected layer), applies the severity-to-action
 table and the component-to-remediation table together, and emits the
@@ -52,7 +52,7 @@ REMEDIATION_BY_COMPONENT = {
     "unexpected_layer": "Treat as a possible supply-chain implant (T1525); halt the deploy and escalate.",
 }
 
-# Built-in demo target — lets the tool run zero-config (`--output json` with
+# Built-in demo target — used only with `--demo` (`--output json` with
 # no flags) while still exercising all three component-classification paths.
 DEFAULT_TARGET = {
     "image": "registry.example.com/acme/payments-api@sha256:8f3e1c2b9a4d5e6f7c8d9e0f1a2b3c4d5e6f7089abcdef0123456789fedcba98",
@@ -128,7 +128,7 @@ def _input_rel(input_path: str | None) -> str | None:
 
 
 def scan(target: dict, input_path: str | None = None) -> dict:
-    image = target.get("image", DEFAULT_TARGET["image"])
+    image = target.get("image") or "unnamed image"
     scanner = target.get("scanner", "trivy")
     internet_facing = bool(target.get("internet_facing", False))
     findings = _classify(target.get("findings", []))
@@ -216,12 +216,32 @@ def _render_table(payload: dict) -> str:
     return "\n".join(lines)
 
 
+def _no_input() -> dict:
+    """Nothing was supplied: say so, and never report on invented data."""
+    return {
+        "agent_slug": SLUG,
+        "intent_type": "detect",
+        "action": "Supply scanner findings for the image (for example the converted output of `trivy image`) with --input; nothing was provided.",
+        "rationale": "No input was supplied, so nothing was analysed. This is not a clean result.",
+        "confidence": 0.3,
+        "severity": "informational",
+        "key_findings": ["No input supplied"],
+        "evidence_references": [
+            {"source": "local://cloud-infra/container-image-scan/SKILL.md", "ref": "decision tables (not applied)"}
+        ],
+        "next_agents": [],
+        "human_approval_required": False,
+        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Container Image Scan helper")
     parser.add_argument("--input", type=str, help="Path to a JSON target descriptor (image/scanner/findings).")
-    parser.add_argument("--image", type=str, help="Image reference to scan (used when --input is omitted).")
+    parser.add_argument("--image", type=str, help="Image reference to scan to name in the request for findings when --input is omitted.")
     parser.add_argument("--scanner", choices=["trivy", "grype", "snyk"], default="trivy")
     parser.add_argument("--output", choices=["json", "table"], default="json")
+    parser.add_argument("--demo", action="store_true", help="Run on built-in fictional data.")
     args = parser.parse_args()
 
     if args.input:
@@ -230,11 +250,16 @@ def main() -> int:
         except (FileNotFoundError, json.JSONDecodeError) as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
-    else:
+    elif args.demo:
         target = dict(DEFAULT_TARGET)
+    else:
+        payload = _no_input()
         if args.image:
-            target["image"] = args.image
-        target["scanner"] = args.scanner
+            payload["action"] = (f"Scan {args.image} with {args.scanner} and pass the findings with --input; "
+                                 "this tool classifies findings, it does not pull or scan images.")
+            payload["affected_assets"] = [args.image]
+        print(json.dumps(payload, indent=2) if args.output == "json" else _render_table(payload))
+        return 0
 
     payload = scan(target, args.input)
 

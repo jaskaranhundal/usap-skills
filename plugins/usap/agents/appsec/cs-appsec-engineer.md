@@ -30,7 +30,7 @@ state:
 >
 > USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
 >
-> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they just report that nothing was provided. `tests/fixtures/manifest.json` names an example input for each tool: follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they report that nothing was provided. `tests/fixtures/manifest.json` names an example input for most tools (for the others, read the top of the script): follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
 >
 > If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
 
@@ -288,11 +288,11 @@ python3 tools/mcp_router.py --resolve mcp:code:get_pr_diff   # -> mcp__github__g
 python3 tools/mcp_router.py --resolve mcp:code:list_repos    # -> mcp__github__list_repos (or None)
 
 # End-to-end runtime triage
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
-python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --input "$INPUT_JSON" --output json
+python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --input "$INPUT_JSON" --output json
 
 # API posture review
-python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --output json
+python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --input "$INPUT_JSON" --output json
 
 # Build-time bridge (route a runtime finding back to build-time AppSec)
 python3 appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --help

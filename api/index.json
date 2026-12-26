@@ -4,7 +4,7 @@
   "spec": "agentskills.io 1.0",
   "repository": "https://github.com/jaskaranhundal/usap-skills",
   "counts": {
-    "skills": 81,
+    "skills": 84,
     "agents": 13,
     "domains": 12
   },
@@ -27,7 +27,7 @@
     },
     {
       "slug": "identity-access",
-      "skill_count": 4
+      "skill_count": 5
     },
     {
       "slug": "pentest",
@@ -35,7 +35,7 @@
     },
     {
       "slug": "platform-ai",
-      "skill_count": 7
+      "skill_count": 8
     },
     {
       "slug": "red-team",
@@ -47,7 +47,7 @@
     },
     {
       "slug": "risk-compliance",
-      "skill_count": 8
+      "skill_count": 9
     },
     {
       "slug": "system-security",
@@ -652,6 +652,26 @@
       "agent_slug": "insider-physical-risk"
     },
     {
+      "name": "saas-oauth-risk",
+      "domain": "identity-access",
+      "path": "identity-access/saas-oauth-risk",
+      "description": "USAP agent skill for SaaS and OAuth Access Risk. Use for reviewing third-party app grants and integration tokens, vendor token theft, or takeover through help-desk resets and device codes.",
+      "license": "MIT",
+      "category": "usap-identity-access",
+      "version": "1.0.0",
+      "agent_slug": "saas-oauth-risk",
+      "frameworks": {
+        "mitre_attack": [
+          "T1528",
+          "T1550.001",
+          "T1566.004",
+          "T1671",
+          "T1098.005"
+        ]
+      },
+      "allowed-tools": "Read Grep Glob"
+    },
+    {
       "name": "pentest-reporting",
       "domain": "pentest",
       "path": "pentest/pentest-reporting",
@@ -714,6 +734,24 @@
       "version": "2.0.0",
       "agent_slug": "guardrail",
       "allowed-tools": "Read Grep Glob Bash(git diff:*)"
+    },
+    {
+      "name": "mcp-server-security",
+      "domain": "platform-ai",
+      "path": "platform-ai/mcp-server-security",
+      "description": "USAP agent skill for MCP Server Security. Use for reviewing MCP servers and tool definitions before or after installation: poisoned or changed tools, missing auth, broad scopes, unapproved servers.",
+      "license": "MIT",
+      "category": "usap-platform-ai",
+      "version": "1.0.0",
+      "agent_slug": "mcp-server-security",
+      "frameworks": {
+        "mitre_attack": [
+          "T1190",
+          "T1195.002",
+          "T1528"
+        ]
+      },
+      "allowed-tools": "Read Grep Glob"
     },
     {
       "name": "orchestrator",
@@ -922,6 +960,17 @@
       "category": "usap-risk-compliance",
       "version": "1.0.0",
       "agent_slug": "compliance-mapping"
+    },
+    {
+      "name": "cra-incident-reporting",
+      "domain": "risk-compliance",
+      "path": "risk-compliance/cra-incident-reporting",
+      "description": "USAP agent skill for EU Cyber Resilience Act reporting. Use for deciding whether an exploited vulnerability or severe incident in a product must be reported, and by when (24 h, 72 h, final).",
+      "license": "MIT",
+      "category": "usap-risk-compliance",
+      "version": "1.0.0",
+      "agent_slug": "cra-incident-reporting",
+      "allowed-tools": "Read Grep Glob"
     },
     {
       "name": "cyber-insurance",

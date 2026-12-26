@@ -14,6 +14,7 @@ Skills in this domain handle enterprise risk quantification, regulatory mapping,
 | `cyber-insurance` | L2 | Evaluates cyber insurance coverage adequacy against incident scenarios and risk profile |
 | `internal-audit-assurance` | L2 | Internal audit evidence collection: SOC 2, ISO 27001, SOX IT general controls |
 | `security-posture-score` | L3 | Cross-domain security posture scoring: aggregates findings into an executive scorecard |
+| `cra-incident-reporting` | L2 | EU Cyber Resilience Act: whether an event must be reported, and the 24-hour, 72-hour and final deadlines |
 
 ## Workflow: Risk Assessment Pipeline
 

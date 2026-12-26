@@ -413,6 +413,16 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1098.005",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/saas-oauth-risk",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
       "techniqueID": "T1110",
       "score": 6,
       "color": "",
@@ -494,9 +504,9 @@
     },
     {
       "techniqueID": "T1190",
-      "score": 14,
+      "score": 15,
       "color": "",
-      "comment": "USAP skills covering: appsec-devsecops/finding-triage, appsec-devsecops/patch-candidate, appsec-devsecops/security-requirements-review, appsec-devsecops/threat-model, appsec-devsecops/vuln-scan, cloud-infra/container-image-scan, detection/threat-intelligence, governance/vulnerability-management, pentest/web-app-pentest, red-team/continuous-pentesting, response/containment-advisor, response/zero-day-response, webapp-security/api-security-posture, webapp-security/webapp-risk-triage",
+      "comment": "USAP skills covering: appsec-devsecops/finding-triage, appsec-devsecops/patch-candidate, appsec-devsecops/security-requirements-review, appsec-devsecops/threat-model, appsec-devsecops/vuln-scan, cloud-infra/container-image-scan, detection/threat-intelligence, governance/vulnerability-management, pentest/web-app-pentest, platform-ai/mcp-server-security, red-team/continuous-pentesting, response/containment-advisor, response/zero-day-response, webapp-security/api-security-posture, webapp-security/webapp-risk-triage",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -524,9 +534,9 @@
     },
     {
       "techniqueID": "T1195.002",
-      "score": 3,
+      "score": 4,
       "color": "",
-      "comment": "USAP skills covering: appsec-devsecops/pipeline-security-scan, appsec-devsecops/supply-chain-risk, appsec-devsecops/supply-chain-simulation",
+      "comment": "USAP skills covering: appsec-devsecops/pipeline-security-scan, appsec-devsecops/supply-chain-risk, appsec-devsecops/supply-chain-simulation, platform-ai/mcp-server-security",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -603,6 +613,16 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1528",
+      "score": 2,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/saas-oauth-risk, platform-ai/mcp-server-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
       "techniqueID": "T1530",
       "score": 4,
       "color": "",
@@ -664,9 +684,9 @@
     },
     {
       "techniqueID": "T1550.001",
-      "score": 1,
+      "score": 2,
       "color": "",
-      "comment": "USAP skills covering: identity-access/identity-access-risk",
+      "comment": "USAP skills covering: identity-access/identity-access-risk, identity-access/saas-oauth-risk",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -767,6 +787,16 @@
       "score": 1,
       "color": "",
       "comment": "USAP skills covering: red-team/red-team-planner",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566.004",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/saas-oauth-risk",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -883,6 +913,16 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1671",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/saas-oauth-risk",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
       "techniqueID": "T1685",
       "score": 5,
       "color": "",
@@ -920,7 +960,7 @@
       "#8ec843ff"
     ],
     "minValue": 1,
-    "maxValue": 14
+    "maxValue": 15
   },
   "legendItems": [],
   "metadata": [],

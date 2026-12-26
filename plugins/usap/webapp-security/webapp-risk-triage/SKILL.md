@@ -98,7 +98,7 @@ Optional fields populated when applicable: `mitre_ttps` (`T1190` for exploit cas
 `scripts/webapp-risk-triage_tool.py` is the runnable triage. It accepts a JSON finding via `--input`, prints a 11-field payload to stdout. Run with no input for a sample finding:
 
 ```bash
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --demo --output json
 ```
 
 The default sample finding is a high-severity SQL-injection in an authenticated API route. The tool routes it to `response/incident-classification` with a confidence of 0.92.

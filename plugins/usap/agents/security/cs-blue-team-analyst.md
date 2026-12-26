@@ -30,7 +30,7 @@ state:
 >
 > USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
 >
-> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they just report that nothing was provided. `tests/fixtures/manifest.json` names an example input for each tool: follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they report that nothing was provided. `tests/fixtures/manifest.json` names an example input for most tools (for the others, read the top of the script): follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
 >
 > If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
 
@@ -129,11 +129,11 @@ Skills are referenced via relative paths from `agents/security/` using `../../<d
 
 **Python tools** (run from repository root):
 ```bash
-python detection/threat-hunting/scripts/threat-hunting_tool.py --output json
-python detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
-python detection/threat-intelligence/scripts/threat-intelligence_tool.py --output json
-python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
-python detection/detection-engineering/scripts/detection-engineering_tool.py --output json
+python detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
+python detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
+python detection/threat-intelligence/scripts/threat-intelligence_tool.py --input "$INPUT_JSON" --output json
+python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
+python detection/detection-engineering/scripts/detection-engineering_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ---
@@ -291,14 +291,14 @@ python tools/output_contract.py blue-team-verdict.json
 
 # AT — start triage from an exported alert
 python response/incident-classification/scripts/incident-classification_tool.py --input alert.json --output json
-python detection/threat-intelligence/scripts/threat-intelligence_tool.py --output json
+python detection/threat-intelligence/scripts/threat-intelligence_tool.py --input "$INPUT_JSON" --output json
 
 # TH — telemetry gate before a hunt, then hunt
-python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
-python detection/threat-hunting/scripts/threat-hunting_tool.py --output json
+python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
+python detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
 
 # DE — author a detection to close a confirmed gap
-python detection/detection-engineering/scripts/detection-engineering_tool.py --output json
+python detection/detection-engineering/scripts/detection-engineering_tool.py --input "$INPUT_JSON" --output json
 ```
 
 Register as `/usap-blue-team` in `.claude/commands/usap-blue-team.md`:

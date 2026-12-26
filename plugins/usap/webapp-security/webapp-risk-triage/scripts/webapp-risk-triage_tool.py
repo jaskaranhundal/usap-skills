@@ -6,7 +6,7 @@ Reads a finding JSON, applies the severity matrix and routing rules from
 
 Usage::
 
-    python3 webapp-risk-triage_tool.py                     # bundled sample
+    python3 webapp-risk-triage_tool.py --demo              # fictional sample
     python3 webapp-risk-triage_tool.py --input finding.json
     python3 webapp-risk-triage_tool.py --output human
 
@@ -159,7 +159,9 @@ def triage(finding: dict) -> dict:
         "confidence": round(confidence, 2),
         "severity": severity,
         "key_findings": key_findings,
-        "evidence_references": evidence_refs,
+        "evidence_references": evidence_refs + [
+            {"source": "local://webapp-security/webapp-risk-triage/SKILL.md", "ref": "decision tables"}
+        ],
         "next_agents": next_agents,
         "human_approval_required": False,
         "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -184,17 +186,37 @@ def _render_human(payload: dict) -> str:
     return "\n".join(lines)
 
 
+def _no_input() -> dict:
+    """Nothing was supplied: say so, and never report on invented data."""
+    return {
+        "agent_slug": SLUG,
+        "intent_type": "report",
+        "action": "Supply a finding with --input; nothing was provided.",
+        "rationale": "No input was supplied, so nothing was analysed. This is not a clean result.",
+        "confidence": 0.3,
+        "severity": "informational",
+        "key_findings": ["No input supplied"],
+        "evidence_references": [
+            {"source": "local://webapp-security/webapp-risk-triage/SKILL.md", "ref": "decision tables (not applied)"}
+        ],
+        "next_agents": [],
+        "human_approval_required": False,
+        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--input",
-        help="JSON file with a finding payload. If omitted, the bundled sample is used.",
+        help="JSON file with a finding payload.",
     )
     parser.add_argument(
         "--output",
         choices=("json", "human"),
         default="json",
     )
+    parser.add_argument("--demo", action="store_true", help="Run on built-in fictional data.")
     args = parser.parse_args()
 
     if args.input:
@@ -203,10 +225,12 @@ def main() -> int:
         except (FileNotFoundError, json.JSONDecodeError) as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
-    else:
+    elif args.demo:
         finding = DEFAULT_FINDING
+    else:
+        finding = None
 
-    payload = triage(finding)
+    payload = _no_input() if finding is None else triage(finding)
     if args.output == "json":
         print(json.dumps(payload, indent=2))
     else:

@@ -1,0 +1,22 @@
+{
+  "agent_slug": "cra-incident-reporting",
+  "intent_type": "escalate",
+  "action": "<one recommended next step>",
+  "rationale": "<what was compared, and why this follows>",
+  "confidence": 0.85,
+  "severity": "critical",
+  "key_findings": [
+    "<severity> <subject>: <finding>"
+  ],
+  "evidence_references": [
+    {
+      "source": "<mcp: | https: | local:// URI>",
+      "ref": "<what it shows>"
+    }
+  ],
+  "next_agents": [
+    "<skill-slug>"
+  ],
+  "human_approval_required": true,
+  "timestamp_utc": "<ISO 8601 UTC>"
+}

@@ -29,7 +29,7 @@ state:
 >
 > USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
 >
-> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they just report that nothing was provided. `tests/fixtures/manifest.json` names an example input for each tool: follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they report that nothing was provided. `tests/fixtures/manifest.json` names an example input for most tools (for the others, read the top of the script): follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
 >
 > If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
 
@@ -266,8 +266,8 @@ python3 tools/mcp_router.py --resolve mcp:code:get_pr_diff   # -> None if no cod
 python3 tools/output_contract.py defender-verdict.json       # rejects verdicts with no resolvable source
 
 # Triage an npm SBOM with one malicious finding
-python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
-python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
+python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
 
 # Quarterly supply chain simulation
 python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py --input malicious-typo.json --output json

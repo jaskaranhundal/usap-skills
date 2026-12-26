@@ -11,6 +11,7 @@ Skills in this domain govern the USAP platform itself, agent orchestration, and 
 | `guardrail` | L3 | Enforces USAP output contracts and intent classification guardrails on agent outputs |
 | `agent-integrity-monitor` | L3 | Monitors AI agent outputs for integrity violations, prompt injection, and manipulation |
 | `ai-agent-security` | L3 | Security assessment of AI/LLM agents: input validation, output sanitization, trust boundaries |
+| `mcp-server-security` | L3 | Reviews MCP servers and tool definitions: poisoned or changed tools, missing auth, broad scopes, unapproved servers |
 | `ai-ethics-governance` | L2 | AI ethics review, bias assessment, and responsible AI governance for AI system deployments |
 | `ai-red-teaming` | L4 | Adversarial testing of AI/ML systems: prompt injection, model inversion, jailbreaks |
 

@@ -31,7 +31,7 @@ state:
 >
 > USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
 >
-> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they just report that nothing was provided. `tests/fixtures/manifest.json` names an example input for each tool: follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they report that nothing was provided. `tests/fixtures/manifest.json` names an example input for most tools (for the others, read the top of the script): follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
 >
 > If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
 
@@ -321,8 +321,8 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 python3 shared/scripts/bb_scope_enforcer.py --target "fintech.example.com" --scope-file scope.json
 cat tests/scenarios/themes/ransomware/2026-q3-fintech-ransomware.yaml
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$ENGAGEMENT_JSON" --output json
-python3 detection/detection-engineering/scripts/detection-engineering_tool.py --output json
-python3 response/incident-classification/scripts/incident-classification_tool.py --output json
+python3 detection/detection-engineering/scripts/detection-engineering_tool.py --input "$INPUT_JSON" --output json
+python3 response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
 
 # Run a Threat Test for a specific TTP
 python3 red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$PLAY_JSON" --output json

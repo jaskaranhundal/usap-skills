@@ -10,6 +10,7 @@ Skills in this domain detect IAM anomalies, assess privilege escalation risk, an
 | `data-security-classification` | L3 | Classifies data assets by sensitivity, maps to regulatory requirements, recommends controls |
 | `cryptography-key-management` | L3 | Assesses cryptographic key lifecycle risk: weak algorithms, key rotation gaps, HSM gaps |
 | `insider-physical-risk` | L3 | Insider threat and physical security risk assessment combining behavioral and physical indicators |
+| `saas-oauth-risk` | L3 | Third-party app grants and integration tokens in SaaS tenants; takeover through help-desk resets and device codes |
 
 ## Workflow: Identity Risk Assessment
 

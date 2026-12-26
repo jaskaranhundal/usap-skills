@@ -31,6 +31,7 @@ Subdomains covered by this domain:
 | cyber-insurance | risk-compliance/cyber-insurance | cyber-insurance_tool.py | Coverage adequacy |
 | internal-audit-assurance | risk-compliance/internal-audit-assurance | internal-audit-assurance_tool.py | Audit evidence, controls testing |
 | quantum-security-readiness | risk-compliance/quantum-security-readiness | quantum-security-readiness_tool.py | PQC readiness, NIST PQC standards |
+| cra-incident-reporting | risk-compliance/cra-incident-reporting | cra-incident-reporting_tool.py | CRA Article 14 |
 
 All skill paths are relative from the repository root as `risk-compliance/<slug>/`. For example, the compliance-mapping skill lives at `risk-compliance/compliance-mapping/`.
 
@@ -40,14 +41,15 @@ All skill paths are relative from the repository root as `risk-compliance/<slug>
 
 | Tool | Path | Purpose | Key Args |
 |---|---|---|---|
-| enterprise-risk-assessment_tool.py | risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py | Aggregates risk scenarios into board-level heat maps; scores by Likelihood × Impact; aligns to risk appetite | `--scope`, `--risk-appetite`, `--output` |
-| risk-threat-modeling_tool.py | risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py | Runs STRIDE, PASTA, or LINDDUN threat modeling on DFDs; scores threat scenarios; maps to MITRE ATT&CK | `--model`, `--methodology`, `--output` |
-| compliance-mapping_tool.py | risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py | Maps implemented controls to multiple regulatory frameworks; identifies gaps; produces cross-walk tables | `--frameworks`, `--control-inventory`, `--output` |
-| regulatory-horizon_tool.py | risk-compliance/regulatory-horizon/scripts/regulatory-horizon_tool.py | Tracks emerging and enacted regulations; maps new requirements to existing control gaps; produces deadline register | `--region`, `--sector`, `--lookahead-days`, `--output` |
-| privacy-dpia_tool.py | risk-compliance/privacy-dpia/scripts/privacy-dpia_tool.py | Conducts GDPR-aligned DPIA and PIA for data processing activities; scores residual risk; identifies consultation triggers | `--processing-activity`, `--data-categories`, `--output` |
-| cyber-insurance_tool.py | risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py | Evaluates insurance coverage adequacy against incident scenario library; identifies coverage gaps and sublimit risks | `--policy`, `--scenario-set`, `--output` |
-| internal-audit-assurance_tool.py | risk-compliance/internal-audit-assurance/scripts/internal-audit-assurance_tool.py | Collects and organizes controls evidence for audit; tests control operating effectiveness; identifies exceptions | `--framework`, `--control-domain`, `--period`, `--output` |
-| quantum-security-readiness_tool.py | risk-compliance/quantum-security-readiness/scripts/quantum-security-readiness_tool.py | Assesses current cryptographic asset inventory against NIST PQC standards; scores migration readiness; prioritizes migration paths | `--scope`, `--nist-pqc-set`, `--output` |
+| enterprise-risk-assessment_tool.py | risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py | Aggregates risk scenarios into board-level heat maps; scores by Likelihood × Impact; aligns to risk appetite | `--input`, `--output json` |
+| risk-threat-modeling_tool.py | risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py | Runs STRIDE, PASTA, or LINDDUN threat modeling on DFDs; scores threat scenarios; maps to MITRE ATT&CK | `--input`, `--output json` |
+| compliance-mapping_tool.py | risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py | Maps implemented controls to multiple regulatory frameworks; identifies gaps; produces cross-walk tables | `--input`, `--output json` |
+| regulatory-horizon_tool.py | risk-compliance/regulatory-horizon/scripts/regulatory-horizon_tool.py | Tracks emerging and enacted regulations; maps new requirements to existing control gaps; produces deadline register | `--input`, `--output json` |
+| privacy-dpia_tool.py | risk-compliance/privacy-dpia/scripts/privacy-dpia_tool.py | Conducts GDPR-aligned DPIA and PIA for data processing activities; scores residual risk; identifies consultation triggers | `--input`, `--output json` |
+| cyber-insurance_tool.py | risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py | Evaluates insurance coverage adequacy against incident scenario library; identifies coverage gaps and sublimit risks | `--input`, `--output json` |
+| internal-audit-assurance_tool.py | risk-compliance/internal-audit-assurance/scripts/internal-audit-assurance_tool.py | Collects and organizes controls evidence for audit; tests control operating effectiveness; identifies exceptions | `--input`, `--output json` |
+| quantum-security-readiness_tool.py | risk-compliance/quantum-security-readiness/scripts/quantum-security-readiness_tool.py | Assesses current cryptographic asset inventory against NIST PQC standards; scores migration readiness; prioritizes migration paths | `--input`, `--output json` |
+| `cra-incident-reporting_tool.py` | `risk-compliance/cra-incident-reporting/scripts/cra-incident-reporting_tool.py` | EU Cyber Resilience Act: whether an event must be reported, and the 24-hour, 72-hour and final deadlines | `--input`, `--output json` |
 
 ---
 
@@ -273,13 +275,13 @@ python risk-compliance/<slug>/scripts/<tool>.py --help
 Example invocations:
 
 ```bash
-python risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --scope enterprise --risk-appetite board-approved-2024 --output json
-python risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --frameworks gdpr,pci-dss,iso27001 --control-inventory current --output json
-python risk-compliance/regulatory-horizon/scripts/regulatory-horizon_tool.py --region eu,us --sector financial --lookahead-days 180 --output json
-python risk-compliance/privacy-dpia/scripts/privacy-dpia_tool.py --processing-activity customer-analytics --data-categories personal,behavioral --output json
-python risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --policy current --scenario-set ransomware,data-breach,cloud-outage --output json
-python risk-compliance/quantum-security-readiness/scripts/quantum-security-readiness_tool.py --scope enterprise --nist-pqc-set fips203,fips204,fips205 --output json
-python risk-compliance/internal-audit-assurance/scripts/internal-audit-assurance_tool.py --framework soc2 --control-domain security --period 2024-q4 --output json
-python risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py --model payment-service-dfd-v3 --methodology stride --output json
-python risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --scope enterprise --method semi-quantitative --risk-appetite board-approved-2024 --output json
+python risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input input.json --output json
+python risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input input.json --output json
+python risk-compliance/regulatory-horizon/scripts/regulatory-horizon_tool.py --input input.json --output json
+python risk-compliance/privacy-dpia/scripts/privacy-dpia_tool.py --input input.json --output json
+python risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --input input.json --output json
+python risk-compliance/quantum-security-readiness/scripts/quantum-security-readiness_tool.py --input input.json --output json
+python risk-compliance/internal-audit-assurance/scripts/internal-audit-assurance_tool.py --input input.json --output json
+python risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py --input input.json --output json
+python risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input input.json --output json
 ```

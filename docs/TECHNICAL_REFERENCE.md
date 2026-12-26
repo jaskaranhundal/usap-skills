@@ -1,7 +1,7 @@
 # USAP — Unified Security Agent Platform
 # Complete Technical Reference
 
-> **Version:** 2.1 | **Updated:** 2026-06-20 | **Scope:** All 81 skills · 13 cs-* agents · AnythingLLM integration
+> **Version:** 2.1 | **Updated:** 2026-06-20 | **Scope:** All 84 skills · 13 cs-* agents · AnythingLLM integration
 
 ---
 
@@ -26,7 +26,7 @@
 
 ## 1. Platform Overview
 
-USAP is a collection of **81 standalone LLM skill packages** and **13 cs-* orchestrator agents** for running structured security operations workflows. Each `SKILL.md` is a complete, self-contained LLM system prompt. Skills are usable standalone (paste into any LLM) or deployed as USAP git submodule or AnythingLLM plugins.
+USAP is a collection of **84 standalone LLM skill packages** and **13 cs-* orchestrator agents** for running structured security operations workflows. Each `SKILL.md` is a complete, self-contained LLM system prompt. Skills are usable standalone (paste into any LLM) or deployed as USAP git submodule or AnythingLLM plugins.
 
 ### Core Design Principles
 
@@ -63,7 +63,7 @@ graph TB
     DE --> A[appsec-devsecops/ skills]
     CA --> RC[risk-compliance/ skills]
 
-    G & D & R & T & A & RC --> TOOLS[Python _tool.py scripts<br/>78 total across 81 skills]
+    G & D & R & T & A & RC --> TOOLS[Python _tool.py scripts<br/>78 total across 84 skills]
     TOOLS --> OUTPUT[JSON Output Contract]
 ```
 
@@ -88,17 +88,17 @@ usap-skills/
 │       ├── cs-red-teamer.md
 │       └── cs-security-analyst.md
 │
-├── appsec-devsecops/               # 9 skills — SDLC, SAST/DAST, supply chain
-├── cloud-infra/                    # 5 skills — CSPM, IaC, OT/IoT, endpoints
+├── appsec-devsecops/               # 14 skills — SDLC, SAST/DAST, supply chain
+├── cloud-infra/                    # 6 skills — CSPM, IaC, OT/IoT, endpoints
 ├── detection/                      # 9 skills — hunting, analytics, ASM
 ├── engineering/                    # 2 skills — code review, architecture
-├── governance/                     # 11 skills — posture, roadmap, debt, metrics
-├── identity-access/                # 4 skills — IAM, crypto, insider threat
+├── governance/                     # 12 skills — posture, roadmap, debt, metrics
+├── identity-access/                # 5 skills — IAM, crypto, insider threat
 ├── platform/                       # 1 skill — SRE runbook
-├── platform-ai/                    # 7 skills — AI security, guardrails, orchestration
-├── red-team/                       # 7 skills — red team ops, exploitation, attack paths
+├── platform-ai/                    # 8 skills — AI security, guardrails, orchestration
+├── red-team/                       # 9 skills — red team ops, exploitation, attack paths
 ├── response/                       # 6 skills — incident, containment, forensics
-├── risk-compliance/                # 8 skills — risk, compliance, privacy, quantum
+├── risk-compliance/                # 9 skills — risk, compliance, privacy, quantum
 │
 ├── anythingllm-package/            # Auto-generated AnythingLLM plugin package
 │   ├── README.md
@@ -238,7 +238,7 @@ pie title Skill Distribution by Domain
 | security-roadmap-planner | L2 | 12-month investment-prioritized roadmap |
 | vulnerability-management | L3 | Vulnerability lifecycle: ingest → prioritize → remediate |
 
-#### identity-access/ — 4 skills
+#### identity-access/ — 5 skills
 
 | Slug | Level | Purpose |
 |---|---|---|
@@ -246,13 +246,15 @@ pie title Skill Distribution by Domain
 | data-security-classification | L2 | Data inventory, classification, DLP gap analysis |
 | identity-access-risk | L3 | IAM risk scoring, privilege analysis |
 | insider-physical-risk | L3 | Insider threat indicators, physical access risk |
+| saas-oauth-risk | L3 | Third-party app grants and integration tokens in SaaS tenants; takeover through help-desk resets and device codes |
 
-#### platform-ai/ — 7 skills
+#### platform-ai/ — 8 skills
 
 | Slug | Level | Purpose |
 |---|---|---|
 | agent-integrity-monitor | L3 | AI agent behavior monitoring, integrity checks |
 | ai-agent-security | L2 | AI agent security review, prompt injection defense |
+| mcp-server-security | L3 | Reviews MCP servers and tool definitions: poisoned or changed tools, missing auth, broad scopes, unapproved servers |
 | ai-ethics-governance | L2 | AI ethics review, bias and fairness assessment |
 | guardrail | L3 | LLM output guardrail enforcement |
 | orchestrator | L3 | Multi-agent orchestration coordination |
@@ -282,7 +284,7 @@ pie title Skill Distribution by Domain
 | zero-day-response | L4 | Zero-day response with vendor coordination |
 | zero-day-response-governance | L2 | Zero-day governance, disclosure decision |
 
-#### risk-compliance/ — 8 skills
+#### risk-compliance/ — 9 skills
 
 | Slug | Level | Purpose |
 |---|---|---|
@@ -292,6 +294,7 @@ pie title Skill Distribution by Domain
 | internal-audit-assurance | L2 | Internal audit coordination, control testing |
 | privacy-dpia | L2 | DPIA/PIA for GDPR/CCPA compliance |
 | quantum-security-readiness | L2 | PQC readiness assessment, crypto migration |
+| cra-incident-reporting | L2 | EU Cyber Resilience Act: whether an event must be reported, and the 24-hour, 72-hour and final deadlines |
 | regulatory-horizon | L2 | Emerging regulation monitoring and gap analysis |
 | risk-threat-modeling | L2 | STRIDE/PASTA threat modeling, risk scoring |
 

@@ -104,7 +104,7 @@ Output payload conforms to `standards/output-contract.md`. Required fields popul
 `scripts/vuln-scan_tool.py` accepts a target path JSON via `--input`, reads the threat model at `<target_path>/THREAT_MODEL.md`, emits findings.
 
 ```bash
-python3 appsec-devsecops/vuln-scan/scripts/vuln-scan_tool.py --output json
+python3 appsec-devsecops/vuln-scan/scripts/vuln-scan_tool.py --demo --output json
 ```
 
 ## References

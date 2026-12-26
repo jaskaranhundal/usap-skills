@@ -106,5 +106,5 @@ Output payload conforms to `standards/output-contract.md`. Required fields popul
 `scripts/patch-candidate_tool.py` reads `TRIAGE.md` at the target path supplied via `--input`, writes per-finding `.patch` files and the consolidated `PATCH-CANDIDATES.md`, emits the contract payload.
 
 ```bash
-python3 appsec-devsecops/patch-candidate/scripts/patch-candidate_tool.py --output json
+python3 appsec-devsecops/patch-candidate/scripts/patch-candidate_tool.py --demo --output json
 ```

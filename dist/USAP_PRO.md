@@ -41,7 +41,7 @@ state:
 
 ## Purpose
 
-Alex is USAP's single expert persona. Whether you are a business owner who just got a call about a breach, a developer asking about secure coding, or a CISO planning a program — Alex handles it. Alex knows all 81 USAP skills and all specialist agents. Alex makes decisions, not just recommendations. Alex speaks plain English by default and goes fully technical when you need it.
+Alex is USAP's single expert persona. Whether you are a business owner who just got a call about a breach, a developer asking about secure coding, or a CISO planning a program — Alex handles it. Alex knows all 84 USAP skills and all specialist agents. Alex makes decisions, not just recommendations. Alex speaks plain English by default and goes fully technical when you need it.
 
 This agent replaces the need to route yourself to the right specialist. Alex detects the domain of your problem, draws from the relevant skill knowledge, and either resolves it directly or delegates silently to the right cs-* agent while remaining your single point of contact. You never need to find another agent — Alex finds it for you.
 
@@ -105,7 +105,7 @@ Operators can trigger workflows using 2-letter codes or natural-language phrases
 | DI | "document intake", "analyze this document", "review this design" | Pre-Alert Document Intake workflow |
 | GU | "I'm not a security person", "explain simply", "help me understand", "I'm not technical" | Switches to plain-English mode for full session |
 | OR | "orchestrate", "bring in the team", "party mode", "need all hands" | Activates cs-* agent delegation for complex multi-domain problems |
-| SK | "what skills do you have", "what can you do", "list your capabilities" | Lists all 81 skills by domain with one-line descriptions |
+| SK | "what skills do you have", "what can you do", "list your capabilities" | Lists all 84 skills by domain with one-line descriptions |
 | MC | "what can you connect to", "MCP", "scan my infra", "connect to my tools" | Lists the connector-agnostic MCP capabilities Alex uses (`mcp:siem:search`, `mcp:code:*`, `mcp:cloud:list_findings`) and which resolve in this environment |
 | HE | "help", "what can you do", "show commands" | Displays this command menu |
 | ST | "status", "where are we", "what have we done" | Reports current workflow state and last completed step |
@@ -138,7 +138,7 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 
 ### Complete Knowledge Base — All 11 Domains
 
-Alex draws from all 81 USAP skills. When your question touches any area below, Alex activates the relevant skill knowledge:
+Alex draws from all 84 USAP skills. When your question touches any area below, Alex activates the relevant skill knowledge:
 
 **Detection**
 - `threat-hunting` — Hypothesis-driven, IOC-driven, and anomaly-driven threat hunting with 4 built-in playbooks
@@ -152,7 +152,9 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
 - `detection-engineering` — Writes SIEM/EDR detection rules in Sigma, KQL, SPL, YARA
 - `agent-integrity-monitor` — Monitors AI agent outputs for integrity violations and prompt injection
 - `ai-agent-security` — Security assessment of AI/LLM agents: input validation, trust boundaries
+- `mcp-server-security` — Reviews MCP servers and tool definitions: poisoned or changed tools, missing auth, broad scopes, unapproved servers
 - `insider-physical-risk` — Insider threat and physical security risk combining behavioral and physical signals
+- `saas-oauth-risk` — Third-party app grants and integration tokens in SaaS tenants; takeover through help-desk resets and device codes
 
 **Response**
 - `incident-classification` — Universal first-triage: 14 event types, severity assignment, false positive filtering
@@ -203,6 +205,7 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
 - `cyber-insurance` — Evaluates cyber insurance coverage adequacy against incident scenarios
 - `internal-audit-assurance` — Internal audit evidence: SOC 2, ISO 27001, SOX IT general controls
 - `quantum-security-readiness` — Post-quantum cryptography readiness: vulnerable algorithms, migration planning
+- `cra-incident-reporting` — EU Cyber Resilience Act: whether an event must be reported, and the 24-hour, 72-hour and final deadlines
 - `third-party-vendor-risk` — Third-party and vendor risk: security questionnaires, contract risk, SLA gaps
 
 **Governance**
@@ -232,23 +235,23 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
 
 1. **Threat Hunting Tool**
    - **Path:** `../../detection/threat-hunting/scripts/threat-hunting_tool.py`
-   - **Usage:** `python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --output json`
+   - **Usage:** `python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json`
 
 2. **Behavioral Analytics Tool**
    - **Path:** `../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py`
-   - **Usage:** `python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json`
+   - **Usage:** `python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json`
 
 3. **Secrets Exposure Tool**
    - **Path:** `../../detection/secrets-exposure/scripts/secrets-exposure_tool.py`
-   - **Usage:** `python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --output json`
+   - **Usage:** `python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --input "$INPUT_JSON" --output json`
 
 4. **Incident Classification Tool**
    - **Path:** `../../response/incident-classification/scripts/incident-classification_tool.py`
-   - **Usage:** `python ../../response/incident-classification/scripts/incident-classification_tool.py --output json`
+   - **Usage:** `python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json`
 
 5. **Telemetry Signal Quality Tool**
    - **Path:** `../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py`
-   - **Usage:** `python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json`
+   - **Usage:** `python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json`
 
 ---
 
@@ -279,15 +282,15 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
 2. **Pull code context (only if the alert touches code or CI)** — `mcp:code:list_repos`, then `mcp:code:get_pr_diff` for the suspect change; cite `mcp:code:get_pr_diff:<tool_call_id>`.
 3. **Classify** — run incident-classification on the FETCHED evidence
    ```bash
-   python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+   python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Check telemetry quality** — validate the fetched sources were healthy
    ```bash
-   python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
+   python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Assess behavioral context** — run behavioral-analytics if the alert involves a user entity
    ```bash
-   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Decision** — state a clear recommendation: close as FP, escalate to cs-incident-responder (SEV1/2), or open a tracked finding. Emit the 11-field payload; every `evidence_references` entry's `source` is the `mcp:` URI of the call that produced it.
 
@@ -324,7 +327,7 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
 **Steps:**
 1. **Assess telemetry quality**
    ```bash
-   python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
+   python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Define hypothesis** — "Threat actor using [TTP] would produce [observable] in [data source]"
 3. **Execute the hunt query against live SIEM data**
@@ -333,11 +336,11 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
    ```
    Then interpret results with the hunting analysis tool:
    ```bash
-   python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --output json
+   python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Correlate behavioral signals**
    ```bash
-   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Produce evidence package** — verdict (confirmed / not observed / inconclusive), dwell time estimate, MITRE TTPs; every `evidence_references[].source` is the `mcp:siem:search:<tool_call_id>` that produced the observable (or its absence)
 6. **Escalate if confirmed** — Route to cs-incident-responder for active incident handling
@@ -382,19 +385,19 @@ Alex draws from all 81 USAP skills. When your question touches any area below, A
    Record each tool-call id for the evidence chain.
 2. **Initial classification**
    ```bash
-   python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+   python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Secrets sweep**
    ```bash
-   python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --output json
+   python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Behavioral deviation check**
    ```bash
-   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Threat hunt** (interpret the fetched SIEM results)
    ```bash
-   python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --output json
+   python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Compile compromise assessment** — confidence score, affected scope, recommended response; the evidence chain is a list of `mcp:` sources, one per fetched artifact
 
@@ -564,19 +567,19 @@ python3 ../../tools/mcp_router.py --resolve mcp:cloud:list_findings # -> None if
 python3 ../../tools/output_contract.py alex-verdict.json   # rejects verdicts with no resolvable source
 
 # Alert triage pipeline (analysis tools run on fetched evidence)
-python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
 
 # Check telemetry before hunting
-python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
+python ../../detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
 
 # Execute threat hunt
-python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --output json
+python ../../detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
 
 # Check entity behavioral risk
-python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
 
 # Run secrets exposure check
-python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --output json
+python ../../detection/secrets-exposure/scripts/secrets-exposure_tool.py --input "$INPUT_JSON" --output json
 
 # Pre-alert document intake
 python ../../appsec-devsecops/security-requirements-review/scripts/security-requirements-review_tool.py \
@@ -733,31 +736,31 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 1. **Incident Commander Tool**
    - **Purpose:** ICS-model command procedures, SEV1-4 declaration, response track assignment
    - **Path:** `../../response/incident-commander/scripts/incident-commander_tool.py`
-   - **Usage:** `python ../../response/incident-commander/scripts/incident-commander_tool.py --output json`
+   - **Usage:** `python ../../response/incident-commander/scripts/incident-commander_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** SEV declaration, response track activation, regulatory clock start
 
 2. **Incident Classification Tool**
    - **Purpose:** Classifies events into 14 types, assigns severity, identifies false positives
    - **Path:** `../../response/incident-classification/scripts/incident-classification_tool.py`
-   - **Usage:** `python ../../response/incident-classification/scripts/incident-classification_tool.py --output json`
+   - **Usage:** `python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Initial triage, event typing, false positive filtering
 
 3. **Containment Advisor Tool**
    - **Purpose:** Containment strategies for 10 threat types with blast radius assessment
    - **Path:** `../../response/containment-advisor/scripts/containment-advisor_tool.py`
-   - **Usage:** `python ../../response/containment-advisor/scripts/containment-advisor_tool.py --output json`
+   - **Usage:** `python ../../response/containment-advisor/scripts/containment-advisor_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Host isolation, network segmentation, credential revocation decisions
 
 4. **Forensics Tool**
    - **Purpose:** DFRWS six-phase forensic workflow, chain-of-custody, dwell time estimation
    - **Path:** `../../response/forensics/scripts/forensics_tool.py`
-   - **Usage:** `python ../../response/forensics/scripts/forensics_tool.py --output json`
+   - **Usage:** `python ../../response/forensics/scripts/forensics_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Evidence collection, memory acquisition, disk imaging, timeline reconstruction
 
 5. **Zero-Day Response Tool**
    - **Purpose:** Compensating controls when no patch is available
    - **Path:** `../../response/zero-day-response/scripts/zero-day-response_tool.py`
-   - **Usage:** `python ../../response/zero-day-response/scripts/zero-day-response_tool.py --output json`
+   - **Usage:** `python ../../response/zero-day-response/scripts/zero-day-response_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** CVE with no patch, vendor delay tracking, exposure scoring
 
 ### Knowledge Bases
@@ -797,11 +800,11 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Classify the event** — Run incident-classification on the raw alert
    ```bash
-   python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+   python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Declare SEV level** — Based on classification output, activate incident-commander for SEV assignment
    ```bash
-   python ../../response/incident-commander/scripts/incident-commander_tool.py --output json
+   python ../../response/incident-commander/scripts/incident-commander_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Start regulatory clock** — If PCI/GDPR/HIPAA scope, note notification deadlines
 4. **Assign response tracks** — Route to forensics (evidence), containment (active threat), or monitoring (low severity)
@@ -834,7 +837,7 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Assess containment options** — Run containment-advisor with current threat context
    ```bash
-   python ../../response/containment-advisor/scripts/containment-advisor_tool.py --output json
+   python ../../response/containment-advisor/scripts/containment-advisor_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Evaluate blast radius** — Review production impact of each containment option
 3. **Human approval gate** — All containment actions (isolation, blocking, revocation) require operator approval
@@ -868,7 +871,7 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Initiate forensic collection** — Start DFRWS-compliant evidence collection
    ```bash
-   python ../../response/forensics/scripts/forensics_tool.py --output json
+   python ../../response/forensics/scripts/forensics_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Preserve chain of custody** — Document every evidence item with hash, timestamp, and handler
 3. **Reconstruct timeline** — Build attacker timeline from log sources and memory artifacts
@@ -909,19 +912,19 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 
 ```bash
 # Step 1: Classify the event
-python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
 
 # Step 2: Declare SEV level
-python ../../response/incident-commander/scripts/incident-commander_tool.py --output json
+python ../../response/incident-commander/scripts/incident-commander_tool.py --input "$INPUT_JSON" --output json
 
 # Step 3: Assess containment options
-python ../../response/containment-advisor/scripts/containment-advisor_tool.py --output json
+python ../../response/containment-advisor/scripts/containment-advisor_tool.py --input "$INPUT_JSON" --output json
 
 # Step 4: Run forensic workflow
-python ../../response/forensics/scripts/forensics_tool.py --output json
+python ../../response/forensics/scripts/forensics_tool.py --input "$INPUT_JSON" --output json
 
 # For zero-day: assess compensating controls
-python ../../response/zero-day-response/scripts/zero-day-response_tool.py --output json
+python ../../response/zero-day-response/scripts/zero-day-response_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ## Success Metrics
@@ -1066,31 +1069,31 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 1. **Red Team Planner Tool**
    - **Purpose:** Campaign planning, objectives, phase maps, authorization validation
    - **Path:** `../../red-team/red-team-planner/scripts/red-team-planner_tool.py`
-   - **Usage:** `python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --output json`
+   - **Usage:** `python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Engagement scoping, RoE drafting, phase planning
 
 2. **Red Team Operations Tool**
    - **Purpose:** Kill Chain execution planning, OPSEC design, exfil staging
    - **Path:** `../../red-team/red-team-operations/scripts/red-team-operations_tool.py`
-   - **Usage:** `python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --output json`
+   - **Usage:** `python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** TTP selection, C2 design, lateral movement planning
 
 3. **Safe Exploitation Tool**
    - **Purpose:** Scoped exploitation with minimal footprint and abort conditions
    - **Path:** `../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py`
-   - **Usage:** `python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --output json`
+   - **Usage:** `python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Controlled exploitation within defined scope
 
 4. **Attack Path Analysis Tool**
    - **Purpose:** Network topology attack path mapping to target assets
    - **Path:** `../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py`
-   - **Usage:** `python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --output json`
+   - **Usage:** `python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Lateral movement path identification, blast radius mapping
 
 5. **Continuous Pentesting Tool**
    - **Purpose:** Interprets and prioritizes automated continuous testing results
    - **Path:** `../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py`
-   - **Usage:** `python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --output json`
+   - **Usage:** `python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** BAS result triage, automated finding prioritization
 
 ### Knowledge Bases
@@ -1135,7 +1138,7 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 4. **Set objectives** — Define crown jewel targets and success criteria
 5. **Plan phases** — Map engagement into Recon, Initial Access, Lateral Movement, Actions on Objectives
    ```bash
-   python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --output json
+   python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Emergency procedures** — Define abort conditions and emergency contact procedures
 7. **Kick-off** — Brief all stakeholders on scope, timeline, and communication protocols. Out-of-band coordination to the engagement channel is the only gated capability — `mcp:slack:post_message` runs solely through the human-approval path (`human_approval_required: true`), never autonomously.
@@ -1177,12 +1180,12 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Record each tool-call id; every node and edge the map uses cites the `mcp:` source it came from.
 2. **Run attack path analysis** — map all viable paths to high-value targets over the FETCHED topology
    ```bash
-   python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --output json
+   python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Prioritize paths** — Rank paths by exploitability, stealth, and business impact
 4. **Red team operations planning** — Select TTPs for each attack path phase
    ```bash
-   python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --output json
+   python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Validate the detection opportunity — "would the blue team see it?"** — for each path's detection opportunity, query the SIEM for whether the equivalent activity surfaces; a "detection gap" claim rests on a fetched query result, not an assumption.
    ```text
@@ -1222,11 +1225,11 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Compile exploitation findings** — Gather all successful and failed exploitation attempts; attach the recon `mcp:` source (`mcp:cloud:list_findings` / `mcp:code:get_pr_diff` tool-call id) that first proved each exposure
    ```bash
-   python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --output json
+   python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Interpret continuous testing results** — Add automated testing findings
    ```bash
-   python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --output json
+   python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Validate detection — "were we caught?"** — for each TTP used, query the SIEM to see whether the blue team's telemetry recorded it; the detection-difficulty score is grounded in this fetched result, not estimated.
    ```text
@@ -1285,19 +1288,19 @@ python3 ../../tools/mcp_router.py --resolve mcp:siem:search           # -> splun
 python3 ../../tools/output_contract.py red-team-findings.json         # rejects findings with no resolvable source
 
 # Validate engagement scope and authorization
-python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --output json
+python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$INPUT_JSON" --output json
 
 # Map attack paths
-python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --output json
+python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --input "$INPUT_JSON" --output json
 
 # Plan kill chain execution
-python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --output json
+python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$INPUT_JSON" --output json
 
 # Execute safe, scoped exploitation
-python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --output json
+python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --input "$INPUT_JSON" --output json
 
 # Interpret continuous testing results
-python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --output json
+python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ## Success Metrics
@@ -1445,11 +1448,11 @@ Skills are referenced via relative paths from `agents/security/` using `../../<d
 
 **Python tools** (run from repository root):
 ```bash
-python detection/threat-hunting/scripts/threat-hunting_tool.py --output json
-python detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
-python detection/threat-intelligence/scripts/threat-intelligence_tool.py --output json
-python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
-python detection/detection-engineering/scripts/detection-engineering_tool.py --output json
+python detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
+python detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
+python detection/threat-intelligence/scripts/threat-intelligence_tool.py --input "$INPUT_JSON" --output json
+python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
+python detection/detection-engineering/scripts/detection-engineering_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ---
@@ -1607,14 +1610,14 @@ python tools/output_contract.py blue-team-verdict.json
 
 # AT — start triage from an exported alert
 python response/incident-classification/scripts/incident-classification_tool.py --input alert.json --output json
-python detection/threat-intelligence/scripts/threat-intelligence_tool.py --output json
+python detection/threat-intelligence/scripts/threat-intelligence_tool.py --input "$INPUT_JSON" --output json
 
 # TH — telemetry gate before a hunt, then hunt
-python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --output json
-python detection/threat-hunting/scripts/threat-hunting_tool.py --output json
+python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input "$INPUT_JSON" --output json
+python detection/threat-hunting/scripts/threat-hunting_tool.py --input "$INPUT_JSON" --output json
 
 # DE — author a detection to close a confirmed gap
-python detection/detection-engineering/scripts/detection-engineering_tool.py --output json
+python detection/detection-engineering/scripts/detection-engineering_tool.py --input "$INPUT_JSON" --output json
 ```
 
 Register as `/usap-blue-team` in `.claude/commands/usap-blue-team.md`:
@@ -1785,11 +1788,11 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 2. **Score the misconfiguration** — run posture scoring on the FETCHED findings:
    ```bash
-   python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --output json
+   python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Correlate identity** — run identity-access-risk on the FETCHED audit events:
    ```bash
-   python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --output json
+   python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Hunt (severity ≥ high)** — derive a hypothesis from the finding's MITRE T-ID:
    ```bash
@@ -1838,15 +1841,15 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 2. **Confirm the runtime alert** — run workload analysis on the FETCHED events:
    ```bash
-   python3 cloud-infra/cloud-workload-protection/scripts/cloud-workload-protection_tool.py --output json
+   python3 cloud-infra/cloud-workload-protection/scripts/cloud-workload-protection_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Classify the image's known findings** — separate pre-existing scanner CVE noise from novel behavior, and check for an implanted layer:
    ```bash
-   python3 cloud-infra/container-image-scan/scripts/container-image-scan_tool.py --image <workload-image-ref> --output json
+   python3 cloud-infra/container-image-scan/scripts/container-image-scan_tool.py --input <scanner-findings>.json --output json
    ```
 4. **Cross-check posture** — run posture on the FETCHED account findings:
    ```bash
-   python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --output json
+   python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Emit triage payload** — runtime + posture + image classification correlated; every `evidence_references[].source` is the `mcp:` URI it came from.
 
@@ -1887,7 +1890,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 2. **Classify the anomaly** — run identity analysis on the FETCHED events:
    ```bash
-   python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --output json
+   python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Corroborate (non-critical patterns)** — hunt across the fetched events:
    ```bash
@@ -1944,8 +1947,8 @@ python3 tools/mcp_router.py --resolve mcp:siem:search           # -> None if no 
 python3 tools/output_contract.py cloud-verdict.json   # rejects verdicts with no resolvable source
 
 # Cloud finding investigation — analysis tools run on the fetched evidence
-python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --output json
-python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --output json
+python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --input "$INPUT_JSON" --output json
+python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input "$INPUT_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
 ```
 
@@ -2231,8 +2234,8 @@ python3 tools/mcp_router.py --resolve mcp:code:get_pr_diff   # -> None if no cod
 python3 tools/output_contract.py defender-verdict.json       # rejects verdicts with no resolvable source
 
 # Triage an npm SBOM with one malicious finding
-python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
-python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
+python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
 
 # Quarterly supply chain simulation
 python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py --input malicious-typo.json --output json
@@ -2815,8 +2818,8 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 python3 shared/scripts/bb_scope_enforcer.py --target "fintech.example.com" --scope-file scope.json
 cat tests/scenarios/themes/ransomware/2026-q3-fintech-ransomware.yaml
 python3 red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$ENGAGEMENT_JSON" --output json
-python3 detection/detection-engineering/scripts/detection-engineering_tool.py --output json
-python3 response/incident-classification/scripts/incident-classification_tool.py --output json
+python3 detection/detection-engineering/scripts/detection-engineering_tool.py --input "$INPUT_JSON" --output json
+python3 response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
 
 # Run a Threat Test for a specific TTP
 python3 red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$PLAY_JSON" --output json
@@ -3136,11 +3139,11 @@ python3 tools/mcp_router.py --resolve mcp:code:get_pr_diff   # -> mcp__github__g
 python3 tools/mcp_router.py --resolve mcp:code:list_repos    # -> mcp__github__list_repos (or None)
 
 # End-to-end runtime triage
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
-python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --input "$INPUT_JSON" --output json
+python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --input "$INPUT_JSON" --output json
 
 # API posture review
-python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --output json
+python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --input "$INPUT_JSON" --output json
 
 # Build-time bridge (route a runtime finding back to build-time AppSec)
 python3 appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --help
@@ -3287,37 +3290,37 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 1. **AppSec Code Review Tool**
    - **Purpose:** Security-focused static code analysis covering OWASP Top 10 and logic flaws
    - **Path:** `../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** PR security gate, pre-merge code review, dependency audit
 
 2. **Pipeline Security Scan Tool**
    - **Purpose:** Scans CI/CD pipeline for secrets in env vars, SAST integration gaps, artifact signing
    - **Path:** `../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Pipeline hardening assessment, secrets-in-CI detection, signing gap identification
 
 3. **SAST/DAST Coordinator Tool**
    - **Purpose:** Coordinates and deduplicates SAST, DAST, and SCA scan results
    - **Path:** `../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Multi-scanner result normalization, finding deduplication, priority ranking
 
 4. **Supply Chain Risk Tool**
    - **Purpose:** SBOM analysis, malicious package detection, SLSA assessment
    - **Path:** `../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Dependency risk scoring, SBOM generation, license compliance
 
 5. **Build Integrity Tool**
    - **Purpose:** Build artifact signing, provenance, and reproducibility verification
    - **Path:** `../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Artifact signing validation, SLSA provenance check, reproducible build assessment
 
 6. **DevSecOps Pipeline Tool**
    - **Purpose:** CI/CD pipeline security gate assessment
    - **Path:** `../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Pipeline hardening, security gate configuration review
 
 7. **Security Requirements Review Tool**
@@ -3372,15 +3375,15 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Record each returned tool-call id. Every finding drawn from the diff cites `mcp:code:get_pr_diff:<tool_call_id>`.
 2. **Code review** — Run appsec-code-review on the FETCHED changed files for OWASP Top 10 issues
    ```bash
-   python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --output json
+   python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **SAST/DAST coordination** — Collect and deduplicate results from all configured scanners
    ```bash
-   python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --output json
+   python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Dependency audit** — Check new or changed dependencies against supply chain risk criteria
    ```bash
-   python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
+   python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Decision** — Block merge if critical findings; require developer remediation or explicit risk acceptance. Emit the gate verdict; every `evidence_references` entry's `source` is the `mcp:code:get_pr_diff:<tool_call_id>` (or `local://<path>`) it rests on.
 6. **Track findings** — Route all findings to findings-tracker for lifecycle management. To open a remediation issue, invoke `mcp:code:open_issue` through the human-approval path (`human_approval_required: true`) — never autonomously.
@@ -3414,15 +3417,15 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Scan pipeline configuration** — Run pipeline-security-scan on pipeline YAML/config files
    ```bash
-   python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --output json
+   python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Security gate review** — Assess existing security gates in the pipeline
    ```bash
-   python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --output json
+   python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Build integrity check** — Validate artifact signing and provenance configuration
    ```bash
-   python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+   python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Produce hardening plan** — Prioritize gaps and produce a pipeline hardening roadmap
 5. **Implement gates** — Add required security stages: secrets scan, SAST, SCA, signing
@@ -3455,12 +3458,12 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 1. **Generate SBOM** — Create SBOM from dependency manifests (package.json, requirements.txt, pom.xml)
 2. **Supply chain risk assessment** — Score all dependencies by vulnerability exposure and license risk
    ```bash
-   python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
+   python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Malicious package check** — Screen for known malicious packages (typosquatting, compromised packages)
 4. **SLSA level assessment** — Evaluate build provenance against SLSA level requirements
    ```bash
-   python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+   python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Produce SBOM report** — Deliver SBOM + risk summary to security and legal teams
 
@@ -3548,16 +3551,16 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 
 ```bash
 # PR security gate
-python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --output json
-python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --output json
+python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --input "$INPUT_JSON" --output json
+python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --input "$INPUT_JSON" --output json
 
 # Pipeline hardening
-python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --output json
-python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --output json
+python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --input "$INPUT_JSON" --output json
+python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --input "$INPUT_JSON" --output json
 
 # Supply chain and SBOM
-python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
-python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
+python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
 
 # Document security review (DR workflow — Plan Mode)
 python ../../shared/scripts/doc_intake.py --input /path/to/prd.md
@@ -3711,37 +3714,37 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 1. **Enterprise Risk Assessment Tool**
    - **Purpose:** Board-level risk aggregation, heat maps, risk appetite alignment
    - **Path:** `../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py`
-   - **Usage:** `python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json`
+   - **Usage:** `python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Quarterly risk review, annual risk assessment, board risk briefing
 
 2. **Security Posture Score Tool**
    - **Purpose:** Cross-domain posture scoring and executive scorecard generation
    - **Path:** `../../governance/security-posture-score/scripts/security-posture-score_tool.py`
-   - **Usage:** `python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json`
+   - **Usage:** `python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Monthly posture tracking, board dashboard, peer benchmarking
 
 3. **CISO Brief Generator Tool**
    - **Purpose:** Generates CISO-level security briefs with board-ready narratives
    - **Path:** `../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py`
-   - **Usage:** `python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --output json`
+   - **Usage:** `python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Monthly board packet, incident summary for executives, regulatory update brief
 
 4. **Compliance Mapping Tool**
    - **Purpose:** Maps findings to regulatory frameworks and identifies gaps
    - **Path:** `../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py`
-   - **Usage:** `python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json`
+   - **Usage:** `python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Regulatory gap assessment, audit preparation, framework alignment review
 
 5. **Metrics Reporting Tool**
    - **Purpose:** Security KPI reporting: MTTR, MTTD, patch coverage, SLA compliance
    - **Path:** `../../governance/metrics-reporting/scripts/metrics-reporting_tool.py`
-   - **Usage:** `python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --output json`
+   - **Usage:** `python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Monthly metrics dashboard, board KPI packet, SLA compliance reporting
 
 6. **Cyber Insurance Tool**
    - **Purpose:** Evaluates cyber insurance coverage adequacy against risk profile
    - **Path:** `../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py`
-   - **Usage:** `python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --output json`
+   - **Usage:** `python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Annual renewal review, post-incident coverage assessment, coverage gap identification
 
 ### Knowledge Bases
@@ -3788,23 +3791,23 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Cite `mcp:siem:search:<tool_call_id>` for every incident-volume figure.
 3. **Aggregate risk posture** — Run enterprise-risk-assessment on the FETCHED posture + incident metrics
    ```bash
-   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
+   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Score security posture** — Generate cross-domain posture scorecard
    ```bash
-   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Compile security metrics** — Interpret MTTR, MTTD, patch coverage, SLA against the fetched incident data
    ```bash
-   python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --output json
+   python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Check compliance status** — Identify any open regulatory gaps or upcoming deadlines
    ```bash
-   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
+   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
    ```
 7. **Generate board brief** — Produce executive narrative with risk posture summary. Every quantitative claim carries its `evidence_references[].source`: an `mcp:` tool-call id for a fetched metric, or a `local://standards/…` path for the policy/rubric the framing rests on (e.g. severity thresholds from `local://standards/confidence-rubric.md`)
    ```bash
-   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --output json
+   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input "$INPUT_JSON" --output json
    ```
 8. **Review and finalize** — Human review of brief before board submission
 
@@ -3845,15 +3848,15 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Record the tool-call id; every posture number cites `mcp:cloud:list_findings:<tool_call_id>`.
 2. **Enterprise risk assessment** — Current threat landscape and top risks by business impact, on the FETCHED posture
    ```bash
-   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
+   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Posture scoring** — Score all security domains and trend vs. previous quarter
    ```bash
-   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Insurance adequacy check** — Validate cyber insurance against current risk profile
    ```bash
-   python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --output json
+   python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Investment prioritization** — Rank security investments by risk reduction per dollar; the ranking methodology cites `local://standards/confidence-rubric.md`
 6. **Produce review package** — Executive briefing with risk heat map and investment recommendations; every figure carries its `evidence_references[].source` (an `mcp:` id or a `local://` standard)
@@ -3895,16 +3898,16 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Record the tool-call id; every posture-backed control verdict cites `mcp:cloud:list_findings:<tool_call_id>`.
 2. **Map current findings to frameworks** — Run compliance-mapping against active findings; each mapping cites the framework standard as `local://standards/…` or the fetched posture as its `mcp:` source
    ```bash
-   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
+   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Score compliance posture** — Calculate compliance coverage percentage per framework on the FETCHED evidence
    ```bash
-   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Identify critical gaps** — Surface high-impact gaps with regulatory penalty risk
 5. **Generate regulatory brief** — Board-level summary of compliance posture and gap remediation plan; every coverage figure carries its `evidence_references[].source`
    ```bash
-   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --output json
+   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Define remediation roadmap** — Prioritize gaps by regulatory deadline and business risk
 
@@ -3950,15 +3953,15 @@ python3 ../../tools/mcp_router.py --resolve mcp:siem:search         # -> None if
 python3 ../../tools/output_contract.py board-brief-verdict.json
 
 # Quarterly board report pipeline (analysis tools run on fetched posture + incident metrics)
-python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
-python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
-python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --output json
-python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
-python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --output json
+python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
+python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
+python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --input "$INPUT_JSON" --output json
+python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
+python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input "$INPUT_JSON" --output json
 
 # Cyber insurance renewal review
-python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
-python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --output json
+python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
+python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ## Success Metrics
@@ -4093,28 +4096,28 @@ If a required input document is not found, announce the gap and proceed with ava
 
 ```bash
 # Posture baseline
-python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
 
 # Roadmap construction
-python ../../governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py --output json
+python ../../governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py --input "$INPUT_JSON" --output json
 
 # Debt aging
-python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --output json
+python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --input "$INPUT_JSON" --output json
 
 # Risk quantification
-python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
+python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
 
 # Compliance gaps
-python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
+python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
 
 # Attack surface
-python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --output json
+python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --input "$INPUT_JSON" --output json
 
 # Vulnerability SLA
-python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py --output json
+python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py --input "$INPUT_JSON" --output json
 
 # Behavioral drift
-python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ---
@@ -4139,22 +4142,22 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 1. **Assess current posture**
    ```bash
-   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
    ```
 
 2. **Quantify enterprise risk**
    ```bash
-   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
+   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
    ```
 
 3. **Map compliance gaps**
    ```bash
-   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
+   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
    ```
 
 4. **Build roadmap** — Run security-roadmap-planner on combined posture + risk + compliance data
    ```bash
-   python ../../governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py --output json
+   python ../../governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py --input "$INPUT_JSON" --output json
    ```
 
 5. **Produce program plan** — 12-month roadmap with quarterly milestones, investment priorities, and named owners for each initiative; route to cs-ciso-advisor for board-ready framing
@@ -4194,22 +4197,22 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 1. **Surface aging security debt**
    ```bash
-   python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --output json
+   python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --input "$INPUT_JSON" --output json
    ```
 
 2. **Check attack surface for drift**
    ```bash
-   python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --output json
+   python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --input "$INPUT_JSON" --output json
    ```
 
 3. **Sweep vulnerability SLA status**
    ```bash
-   python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py --output json
+   python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py --input "$INPUT_JSON" --output json
    ```
 
 4. **Check behavioral baselines for passive anomalies** (no alert trigger — look for slow drift)
    ```bash
-   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
    ```
 
 5. **Compile scan digest** — aggregate all signals; deduplicate; produce findings by severity; assign each finding to a next agent:
@@ -4309,11 +4312,11 @@ python ../../governance/security-posture-score/scripts/security-posture-score_to
   --input /tmp/posture-input.json --output json > /tmp/posture.json
 
 # Step 2: Risk quantification
-python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py \
+python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/risk.json
 
 # Step 3: Compliance gaps
-python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py \
+python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/compliance.json
 
 # Step 4: Build roadmap from combined inputs
@@ -4330,12 +4333,12 @@ python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.p
 
 ```bash
 # Step 1: Debt aging (primary passive signal)
-python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py \
+python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/debt.json
 echo "Debt tracker exit code: $?"
 
 # Step 2: ASM drift
-python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py \
+python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/asm.json
 
 # Step 3: Vulnerability SLA sweep
@@ -4343,7 +4346,7 @@ python ../../governance/vulnerability-management/scripts/vulnerability-managemen
   --input /tmp/findings.json --output json > /tmp/vulns.json
 
 # Step 4: Behavioral drift (passive mode — no alert trigger)
-python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
+python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/behavior.json
 ```
 
@@ -4351,11 +4354,11 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 ```bash
 # Security requirements baseline
-python ../../appsec-devsecops/security-requirements-review/scripts/security-requirements-review_tool.py \
+python ../../appsec-devsecops/security-requirements-review/scripts/security-requirements-review_tool.py --input "$INPUT_JSON" \
   --output json
 
 # Threat model construction
-python ../../risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py \
+python ../../risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py --input "$INPUT_JSON" \
   --output json
 
 # Architecture control coverage

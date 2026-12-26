@@ -30,7 +30,7 @@ state:
 >
 > USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
 >
-> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they just report that nothing was provided. `tests/fixtures/manifest.json` names an example input for each tool: follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they report that nothing was provided. `tests/fixtures/manifest.json` names an example input for most tools (for the others, read the top of the script): follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
 >
 > If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
 
@@ -131,11 +131,11 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 2. **Score the misconfiguration** — run posture scoring on the FETCHED findings:
    ```bash
-   python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --output json
+   python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Correlate identity** — run identity-access-risk on the FETCHED audit events:
    ```bash
-   python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --output json
+   python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Hunt (severity ≥ high)** — derive a hypothesis from the finding's MITRE T-ID:
    ```bash
@@ -184,15 +184,15 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 2. **Confirm the runtime alert** — run workload analysis on the FETCHED events:
    ```bash
-   python3 cloud-infra/cloud-workload-protection/scripts/cloud-workload-protection_tool.py --output json
+   python3 cloud-infra/cloud-workload-protection/scripts/cloud-workload-protection_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Classify the image's known findings** — separate pre-existing scanner CVE noise from novel behavior, and check for an implanted layer:
    ```bash
-   python3 cloud-infra/container-image-scan/scripts/container-image-scan_tool.py --image <workload-image-ref> --output json
+   python3 cloud-infra/container-image-scan/scripts/container-image-scan_tool.py --input <scanner-findings>.json --output json
    ```
 4. **Cross-check posture** — run posture on the FETCHED account findings:
    ```bash
-   python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --output json
+   python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Emit triage payload** — runtime + posture + image classification correlated; every `evidence_references[].source` is the `mcp:` URI it came from.
 
@@ -233,7 +233,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
    ```
 2. **Classify the anomaly** — run identity analysis on the FETCHED events:
    ```bash
-   python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --output json
+   python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Corroborate (non-critical patterns)** — hunt across the fetched events:
    ```bash
@@ -290,8 +290,8 @@ python3 tools/mcp_router.py --resolve mcp:siem:search           # -> None if no 
 python3 tools/output_contract.py cloud-verdict.json   # rejects verdicts with no resolvable source
 
 # Cloud finding investigation — analysis tools run on the fetched evidence
-python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --output json
-python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --output json
+python3 cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --input "$INPUT_JSON" --output json
+python3 identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input "$INPUT_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
 ```
 

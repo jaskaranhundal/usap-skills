@@ -87,5 +87,5 @@ It does not patch. It hands off the ranked hit list to `patch-candidate`.
 `scripts/finding-triage_tool.py` reads `VULN-FINDINGS.json` at the path supplied via `--input`, optionally dedupes against an existing `TRIAGE.md`, writes the new `TRIAGE.md`, emits the contract payload.
 
 ```bash
-python3 appsec-devsecops/finding-triage/scripts/finding-triage_tool.py --output json
+python3 appsec-devsecops/finding-triage/scripts/finding-triage_tool.py --demo --output json
 ```
