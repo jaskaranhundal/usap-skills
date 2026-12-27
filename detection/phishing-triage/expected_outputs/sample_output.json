@@ -1,0 +1,47 @@
+{
+  "agent_slug": "phishing-triage",
+  "timestamp_utc": "2026-12-27T09:20:01Z",
+  "intent_type": "respond",
+  "action": "Reset the password, revoke all sessions, then check MFA methods, inbox rules and app grants; check sign-in and proxy logs for that user since the click; after approval, remove the message from every mailbox and block its sender and links.",
+  "rationale": "6 sign(s) from the table add up to 12: 5 or more with one strong sign is likely phishing, 2 to 4 is suspicious. No link or attachment was opened. A passed authentication check proves the domain, not good intent.",
+  "confidence": 0.9,
+  "severity": "critical",
+  "key_findings": [
+    "Verdict: likely-phishing (score 12, 6 sign(s))",
+    "+3 sender domain examp1e[.]com imitates example.com",
+    "+3 link host example-login[.]net imitates example.com",
+    "+2 replies go to another domain, gmail[.]com",
+    "+2 link shows portal[.]example[.]com but goes to example-login[.]net",
+    "+1 asks to verify an account",
+    "+1 applies time pressure",
+    "User action: entered credentials",
+    "User action: clicked"
+  ],
+  "evidence_references": [
+    {
+      "source": "local://tests/fixtures/phishing-triage-input.json",
+      "ref": "reported message"
+    },
+    {
+      "source": "local://detection/phishing-triage/SKILL.md",
+      "ref": "sign table"
+    }
+  ],
+  "next_agents": [
+    "incident-classification",
+    "saas-oauth-risk"
+  ],
+  "human_approval_required": true,
+  "mitre_ttps": [
+    "T1566.002",
+    "T1656"
+  ],
+  "verdict": "likely-phishing",
+  "indicators": {
+    "sender": "it-support@examp1e[.]com",
+    "hosts": [
+      "example-login[.]net"
+    ],
+    "attachments": []
+  }
+}

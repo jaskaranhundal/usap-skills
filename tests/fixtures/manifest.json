@@ -462,6 +462,36 @@
       "input": "tests/fixtures/cra-incident-reporting-input.json",
       "expect_exit": 2,
       "note": "one deadline missed, one running, one event not reportable: escalate"
+    },
+    {
+      "tool": "detection/phishing-triage/scripts/phishing-triage_tool.py",
+      "input": "tests/fixtures/phishing-triage-input.json",
+      "expect_exit": 2,
+      "note": "look-alike sender and link, user entered a password: respond with approval required"
+    },
+    {
+      "tool": "detection/malware-triage/scripts/malware-triage_tool.py",
+      "input": "tests/fixtures/malware-triage-input.json",
+      "expect_exit": 2,
+      "note": "known-bad hash with damaging behaviour that ran: respond with approval required"
+    },
+    {
+      "tool": "platform-ai/coding-agent-security/scripts/coding-agent-security_tool.py",
+      "input": "tests/fixtures/coding-agent-security-input.json",
+      "expect_exit": 2,
+      "note": "unknown repository with a start hook, a poisoned AGENTS.md and an open workflow: block"
+    },
+    {
+      "tool": "identity-access/active-directory-security/scripts/active-directory-security_tool.py",
+      "input": "tests/fixtures/active-directory-security-input.json",
+      "expect_exit": 2,
+      "note": "crackable admin service account, DCSync right and an ESC1 template"
+    },
+    {
+      "tool": "appsec-devsecops/mobile-app-security/scripts/mobile-app-security_tool.py",
+      "input": "tests/fixtures/mobile-app-security-input.json",
+      "expect_exit": 1,
+      "note": "debuggable release build with an open provider and user certificates: hold"
     }
   ]
 }

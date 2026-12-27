@@ -1,0 +1,123 @@
+{
+  "agent_slug": "active-directory-security",
+  "timestamp_utc": "2026-12-27T09:20:02Z",
+  "intent_type": "analyze",
+  "action": "Fix svc-backup first: Move it to a group managed service account and take away its admin rights.",
+  "rationale": "Found 3 critical, 3 high, 3 medium and 0 low finding(s). Critical means that one ordinary account is enough to control the domain, or that an attack was seen. 0 setting(s) were not stated and count as unknown, not as passed.",
+  "confidence": 0.9,
+  "severity": "critical",
+  "key_findings": [
+    "critical svc-backup: privileged service account whose ticket any user can request and crack offline (12-character password, unchanged for 7 year(s), RC4 allowed)",
+    "critical old-sync: can copy every password hash in the domain (replication rights)",
+    "critical template WebUser: lets an ordinary user request a sign-in certificate in anybody's name (ESC1)",
+    "high domain: LDAP signing is not required, so sign-ins can be relayed to a domain controller",
+    "high domain: LDAP channel binding is not enforced",
+    "high WEB01$: is trusted for unconstrained delegation and keeps the tickets of everyone who connects",
+    "medium domain: the Print Spooler runs on domain controllers, so they can be made to sign in elsewhere",
+    "medium domain: every user can add 10 computer account(s), a building block for delegation attacks",
+    "medium krbtgt: password is 2088 days old; a stolen copy forges tickets until it changes twice"
+  ],
+  "evidence_references": [
+    {
+      "source": "local://tests/fixtures/active-directory-security-input.json",
+      "ref": "domain inventory"
+    },
+    {
+      "source": "local://identity-access/active-directory-security/SKILL.md",
+      "ref": "control table"
+    },
+    {
+      "source": "https://media.defense.gov/2024/Sep/25/2003553985/-1/-1/0/CTR-Detecting-and-Mitigating-AD-Compromises.PDF",
+      "ref": "Detecting and Mitigating Active Directory Compromises (ASD, CISA, NSA and partners)"
+    }
+  ],
+  "next_agents": [
+    "threat-hunting",
+    "identity-access-risk",
+    "os-hardening"
+  ],
+  "human_approval_required": false,
+  "mitre_ttps": [
+    "T1003.006",
+    "T1136.002",
+    "T1187",
+    "T1550.003",
+    "T1557.001",
+    "T1558.001",
+    "T1558.003",
+    "T1649"
+  ],
+  "affected_assets": [
+    "WEB01$",
+    "krbtgt",
+    "old-sync",
+    "svc-backup",
+    "template WebUser"
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "subject": "svc-backup",
+      "issue": "privileged service account whose ticket any user can request and crack offline (12-character password, unchanged for 7 year(s), RC4 allowed)",
+      "fix": "Move it to a group managed service account and take away its admin rights.",
+      "attack": "T1558.003"
+    },
+    {
+      "severity": "critical",
+      "subject": "old-sync",
+      "issue": "can copy every password hash in the domain (replication rights)",
+      "fix": "Remove the replication rights and find out who granted them.",
+      "attack": "T1003.006"
+    },
+    {
+      "severity": "critical",
+      "subject": "template WebUser",
+      "issue": "lets an ordinary user request a sign-in certificate in anybody's name (ESC1)",
+      "fix": "Stop the requester from supplying the subject, or require manager approval.",
+      "attack": "T1649"
+    },
+    {
+      "severity": "high",
+      "subject": "domain",
+      "issue": "LDAP signing is not required, so sign-ins can be relayed to a domain controller",
+      "fix": "Audit first, then require LDAP signing.",
+      "attack": "T1557.001"
+    },
+    {
+      "severity": "high",
+      "subject": "domain",
+      "issue": "LDAP channel binding is not enforced",
+      "fix": "Audit first, then set channel binding to Always.",
+      "attack": "T1557.001"
+    },
+    {
+      "severity": "high",
+      "subject": "WEB01$",
+      "issue": "is trusted for unconstrained delegation and keeps the tickets of everyone who connects",
+      "fix": "Replace it with constrained or resource-based delegation.",
+      "attack": "T1550.003"
+    },
+    {
+      "severity": "medium",
+      "subject": "domain",
+      "issue": "the Print Spooler runs on domain controllers, so they can be made to sign in elsewhere",
+      "fix": "Disable it on every domain controller.",
+      "attack": "T1187"
+    },
+    {
+      "severity": "medium",
+      "subject": "domain",
+      "issue": "every user can add 10 computer account(s), a building block for delegation attacks",
+      "fix": "Set ms-DS-MachineAccountQuota to 0.",
+      "attack": "T1136.002"
+    },
+    {
+      "severity": "medium",
+      "subject": "krbtgt",
+      "issue": "password is 2088 days old; a stolen copy forges tickets until it changes twice",
+      "fix": "Reset it twice, and wait for replication and the longest ticket lifetime in between.",
+      "attack": "T1558.001"
+    }
+  ],
+  "unknown": []
+}
