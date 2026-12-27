@@ -2,18 +2,18 @@
 
 USAP runs its own validators against its own tree. This file records the live result as of the date below. Failures are reported as-is, never hidden.
 
-**Date:** 2026-12-26
+**Date:** 2026-12-27
 **Branch under audit:** `feat/self-contained-plugin`
 
 | Check | Tool | Scope | Result |
 |---|---|---|---|
-| Canonical frontmatter conformance | `tools/validate_skill.py --all` | 84 active-domain `SKILL.md` files | **84 PASS / 0 FAIL / 0 WARN** |
-| Invocation-control invariants (L1-L4) | `tools/validate_invocation_control.py --all --strict` | 84 active-domain `SKILL.md` files | **84 OK / 0 WARN / 0 FAIL** |
-| Python syntax across every tool script | `python3 -m py_compile` | 84 `*_tool.py` scripts + `shared/scripts/*.py` | **0 failures** |
-| 11-field output-contract conformance (structural) | `tools/output_contract.py --structural-only` | 84 committed `expected_outputs/sample_output.json` files | **84 PASS / 0 FAIL** |
+| Canonical frontmatter conformance | `tools/validate_skill.py --all` | 89 active-domain `SKILL.md` files | **89 PASS / 0 FAIL / 0 WARN** |
+| Invocation-control invariants (L1-L4) | `tools/validate_invocation_control.py --all --strict` | 89 active-domain `SKILL.md` files | **89 OK / 0 WARN / 0 FAIL** |
+| Python syntax across every tool script | `python3 -m py_compile` | 89 `*_tool.py` scripts + `shared/scripts/*.py` | **0 failures** |
+| 11-field output-contract conformance (structural) | `tools/output_contract.py --structural-only` | 89 committed `expected_outputs/sample_output.json` files | **89 PASS / 0 FAIL** |
 | Framework-mapping drift | `tools/framework_extractor.py --check` | `mappings/mitre-attack/*.{json,md}`, `mappings/nist-csf/*.md` | **OK — no drift** |
-| Sample-generator drift | `tools/regen_samples.py --check` | 84 committed samples | **OK — no drift** |
-| Executable-tool census | `grep -rl not_implemented --include='*_tool.py' <12 domains>` | 84 `*_tool.py` scripts | **84 implemented / 0 declared stubs** |
+| Sample-generator drift | `tools/regen_samples.py --check` | 89 committed samples | **OK — no drift** |
+| Executable-tool census | `grep -rl not_implemented --include='*_tool.py' <12 domains>` | 89 `*_tool.py` scripts | **89 implemented / 0 declared stubs** |
 
 ## What the census row means
 
@@ -21,7 +21,7 @@ A stub tool exits non-zero with `status: not_implemented`, confidence `0.0`, and
 
 ## What changed since the previous audit
 
-The previous run (2026-09-04) reported 81 skills. Three were added: `mcp-server-security`, `saas-oauth-risk` and `cra-incident-reporting`. Every other check is unchanged in outcome; the contract sweep now runs in `--structural-only` mode, matching the CI gate, while the hardest-line evidence gate is reported non-blocking in CI during the connector-agnostic rollout.
+The previous run (2026-12-26) reported 84 skills. Five were added: `phishing-triage`, `malware-triage`, `coding-agent-security`, `active-directory-security` and `mobile-app-security`. Every other check is unchanged in outcome; the contract sweep now runs in `--structural-only` mode, matching the CI gate, while the hardest-line evidence gate is reported non-blocking in CI during the connector-agnostic rollout.
 
 The generator-emitted samples remain explicit baselines, not synthesized analyses. The `rationale` field in each generated payload states that a live run would substitute real findings derived from the operator-supplied input package.
 

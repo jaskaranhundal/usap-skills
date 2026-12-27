@@ -1,0 +1,1 @@
+../../../detection/phishing-triage/SKILL.md

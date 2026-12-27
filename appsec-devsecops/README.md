@@ -19,6 +19,7 @@ This domain directly addresses the OWASP Top 10 (2025), CWE Top 25, SLSA Framewo
 | `supply-chain-risk` | L3 | SBOM analysis, malicious package detection across five attack categories, dependency risk scoring, and SLSA build integrity assessment |
 | `supply-chain-simulation` | L3 | Simulates supply chain attack scenarios (typosquatting, dependency confusion, compromised maintainer, CI poisoning) to validate detection controls |
 | `appsec-code-review` | L4 | Security-focused static code analysis: OWASP Top 10, logic flaws, cryptographic misuse, and dependency audits — used as a PR merge gate |
+| `mobile-app-security` | L3 | Reviews Android and iOS apps before release: manifest, network config, Info.plist, token storage, exposed components, embedded keys |
 | `pipeline-security-scan` | L4 | Active CI/CD pipeline configuration scanning: secrets in environment variables, missing SAST/SCA stages, unpinned third-party actions, unsigned artifacts |
 
 ## Orchestrator Agent

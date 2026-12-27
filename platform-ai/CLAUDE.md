@@ -34,6 +34,7 @@ No cs-* agent exclusively owns this domain. Platform-level skills (orchestrator,
 | agent-integrity-monitor | `platform-ai/agent-integrity-monitor` | `agent-integrity-monitor_tool.py` | Agent behavior monitoring, prompt injection detection, manipulation detection |
 | ai-agent-security | `platform-ai/ai-agent-security` | `ai-agent-security_tool.py` | LLM security assessment, prompt injection, trust boundary validation |
 | mcp-server-security | platform-ai/mcp-server-security | mcp-server-security_tool.py | OWASP MCP Top 10; T1190, T1195.002, T1528 |
+| coding-agent-security | `platform-ai/coding-agent-security` | `coding-agent-security_tool.py` | T1195.002, T1546, T1677 |
 | ai-ethics-governance | `platform-ai/ai-ethics-governance` | `ai-ethics-governance_tool.py` | AI governance review, bias assessment, EU AI Act, NIST AI RMF |
 | third-party-vendor-risk | `platform-ai/third-party-vendor-risk` | `third-party-vendor-risk_tool.py` | Vendor risk assessment, data processor review, contractual control validation |
 
@@ -62,6 +63,7 @@ Each skill directory follows the USAP Agent Skills Standard v1 layout:
 | `agent-integrity-monitor_tool.py` | `agent-integrity-monitor/scripts/` | `--input`, `--output json` | Integrity violation report, injection indicators, anomaly score |
 | `ai-agent-security_tool.py` | `ai-agent-security/scripts/` | `--input`, `--output json` | OWASP LLM findings, trust boundary violations, risk rating |
 | `mcp-server-security_tool.py` | `mcp-server-security/scripts/` | `--input`, `--output json` | Reviews MCP servers and tool definitions: poisoned or changed tools, missing auth, broad scopes, unapproved servers |
+| `coding-agent-security_tool.py` | `coding-agent-security/scripts/` | `--repo`, `--trust`, `--input`, `--output json` | Checks what a repository or workflow can make an AI coding agent do: poisoned instructions, hooks, unsafe settings, open CI triggers |
 | `ai-ethics-governance_tool.py` | `ai-ethics-governance/scripts/` | `--input`, `--output json` | Governance gap analysis, risk tier classification, remediation roadmap |
 | `third-party-vendor-risk_tool.py` | `third-party-vendor-risk/scripts/` | `--input`, `--output json` | Vendor risk score, control gap list, contractual remediation items |
 

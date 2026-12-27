@@ -22,6 +22,7 @@ This is a platform-level domain. No single cs-* agent exclusively owns it. Platf
 | agent-integrity-monitor | Monitors AI agent behavior against established baselines. Detects prompt injection indicators, instruction override, and output manipulation. | Continuous session monitoring; responding to suspected agent compromise |
 | ai-agent-security | Security assessment of AI/LLM deployments. Evaluates the full inference stack against OWASP LLM Top 10 and MITRE ATLAS. | Pre-production AI agent security review; annual LLM security assessment |
 | mcp-server-security | Reviews MCP servers and tool definitions: poisoned or changed tools, missing auth, broad scopes, unapproved servers. | Before installing an MCP server; when a tool definition changes |
+| coding-agent-security | Checks what a repository or workflow can make an AI coding agent do: poisoned instructions, hooks, unsafe settings, open CI triggers. | Before opening an unknown repository with an agent; when CI runs an agent |
 | ai-ethics-governance | AI ethics and governance review. Produces risk tier classifications aligned to EU AI Act and NIST AI RMF. Covers bias, fairness, transparency, and human oversight. | EU AI Act compliance review; new AI system deployment approval |
 | third-party-vendor-risk | Vendor risk assessment for AI/ML providers and data processors. Evaluates security posture, data handling practices, and contractual control adequacy. | New AI vendor onboarding; annual vendor reassessment |
 

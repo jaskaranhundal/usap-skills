@@ -1,7 +1,7 @@
 # USAP — Unified Security Agent Platform
 # Complete Technical Reference
 
-> **Version:** 2.1 | **Updated:** 2026-06-20 | **Scope:** All 84 skills · 13 cs-* agents · AnythingLLM integration
+> **Version:** 2.1 | **Updated:** 2026-06-20 | **Scope:** All 89 skills · 13 cs-* agents · AnythingLLM integration
 
 ---
 
@@ -26,7 +26,7 @@
 
 ## 1. Platform Overview
 
-USAP is a collection of **84 standalone LLM skill packages** and **13 cs-* orchestrator agents** for running structured security operations workflows. Each `SKILL.md` is a complete, self-contained LLM system prompt. Skills are usable standalone (paste into any LLM) or deployed as USAP git submodule or AnythingLLM plugins.
+USAP is a collection of **89 standalone LLM skill packages** and **13 cs-* orchestrator agents** for running structured security operations workflows. Each `SKILL.md` is a complete, self-contained LLM system prompt. Skills are usable standalone (paste into any LLM) or deployed as USAP git submodule or AnythingLLM plugins.
 
 ### Core Design Principles
 
@@ -63,7 +63,7 @@ graph TB
     DE --> A[appsec-devsecops/ skills]
     CA --> RC[risk-compliance/ skills]
 
-    G & D & R & T & A & RC --> TOOLS[Python _tool.py scripts<br/>78 total across 84 skills]
+    G & D & R & T & A & RC --> TOOLS[Python _tool.py scripts<br/>78 total across 89 skills]
     TOOLS --> OUTPUT[JSON Output Contract]
 ```
 
@@ -88,14 +88,14 @@ usap-skills/
 │       ├── cs-red-teamer.md
 │       └── cs-security-analyst.md
 │
-├── appsec-devsecops/               # 14 skills — SDLC, SAST/DAST, supply chain
+├── appsec-devsecops/               # 15 skills — SDLC, SAST/DAST, supply chain
 ├── cloud-infra/                    # 6 skills — CSPM, IaC, OT/IoT, endpoints
-├── detection/                      # 9 skills — hunting, analytics, ASM
+├── detection/                      # 11 skills — hunting, analytics, ASM
 ├── engineering/                    # 2 skills — code review, architecture
 ├── governance/                     # 12 skills — posture, roadmap, debt, metrics
-├── identity-access/                # 5 skills — IAM, crypto, insider threat
+├── identity-access/                # 6 skills — IAM, crypto, insider threat
 ├── platform/                       # 1 skill — SRE runbook
-├── platform-ai/                    # 8 skills — AI security, guardrails, orchestration
+├── platform-ai/                    # 9 skills — AI security, guardrails, orchestration
 ├── red-team/                       # 9 skills — red team ops, exploitation, attack paths
 ├── response/                       # 6 skills — incident, containment, forensics
 ├── risk-compliance/                # 9 skills — risk, compliance, privacy, quantum
@@ -182,6 +182,7 @@ pie title Skill Distribution by Domain
 | Slug | Level | Purpose |
 |---|---|---|
 | appsec-code-review | L3 | OWASP Top 10, logic flaws, dependency audits on PRs |
+| mobile-app-security | L3 | Reviews Android and iOS apps before release: manifest, network config, Info.plist, token storage, exposed components, embedded keys |
 | build-integrity | L3 | SLSA L1–L4 provenance, artifact signing verification |
 | devsecops-pipeline | L3 | CI/CD posture assessment, pipeline hardening |
 | pipeline-security-scan | L3 | Real-time scan gate for CI/CD pipelines |
@@ -201,7 +202,7 @@ pie title Skill Distribution by Domain
 | iac-security | L3 | Terraform/CloudFormation security analysis |
 | ot-iot-device-security | L3 | OT/IoT device inventory and threat modeling |
 
-#### detection/ — 9 skills
+#### detection/ — 11 skills
 
 | Slug | Level | Purpose |
 |---|---|---|
@@ -213,6 +214,8 @@ pie title Skill Distribution by Domain
 | secrets-exposure | L3 | Secret scanning, leaked credential analysis |
 | telemetry-signal-quality | L3 | Log/telemetry quality scoring, gap detection |
 | threat-hunting | L3 | Hypothesis-driven hunt execution across telemetry |
+| phishing-triage | L3 | Triages reported messages: forged senders, look-alike domains, QR and device codes, payment fraud, and the first step after a click |
+| malware-triage | L3 | First static look at a suspicious file: real type, hashes, macros and scripts, reputation, and whether to isolate the device |
 | threat-intelligence | L3 | TI enrichment, IOC correlation, actor attribution |
 
 #### engineering/ — 2 skills
@@ -238,23 +241,25 @@ pie title Skill Distribution by Domain
 | security-roadmap-planner | L2 | 12-month investment-prioritized roadmap |
 | vulnerability-management | L3 | Vulnerability lifecycle: ingest → prioritize → remediate |
 
-#### identity-access/ — 5 skills
+#### identity-access/ — 6 skills
 
 | Slug | Level | Purpose |
 |---|---|---|
 | cryptography-key-management | L3 | Key lifecycle, algorithm assessment, rotation |
 | data-security-classification | L2 | Data inventory, classification, DLP gap analysis |
 | identity-access-risk | L3 | IAM risk scoring, privilege analysis |
+| active-directory-security | L4 | Reviews on-premises Active Directory: crackable service accounts, delegation, certificate templates, replication rights, relay protection |
 | insider-physical-risk | L3 | Insider threat indicators, physical access risk |
 | saas-oauth-risk | L3 | Third-party app grants and integration tokens in SaaS tenants; takeover through help-desk resets and device codes |
 
-#### platform-ai/ — 8 skills
+#### platform-ai/ — 9 skills
 
 | Slug | Level | Purpose |
 |---|---|---|
 | agent-integrity-monitor | L3 | AI agent behavior monitoring, integrity checks |
 | ai-agent-security | L2 | AI agent security review, prompt injection defense |
 | mcp-server-security | L3 | Reviews MCP servers and tool definitions: poisoned or changed tools, missing auth, broad scopes, unapproved servers |
+| coding-agent-security | L3 | Checks what a repository or workflow can make an AI coding agent do: poisoned instructions, hooks, unsafe settings, open CI triggers |
 | ai-ethics-governance | L2 | AI ethics review, bias and fairness assessment |
 | guardrail | L3 | LLM output guardrail enforcement |
 | orchestrator | L3 | Multi-agent orchestration coordination |

@@ -28,6 +28,7 @@ All skills in this domain are `read_only` analysts. They query, score, correlate
 | cryptography-key-management | `identity-access/cryptography-key-management` | `cryptography-key-management_tool.py` | PKI health, key rotation compliance, HSM coverage gaps, weak algorithm detection |
 | insider-physical-risk | `identity-access/insider-physical-risk` | `insider-physical-risk_tool.py` | UEBA-driven insider threat scoring, physical access anomalies, privileged user behavioral indicators |
 | saas-oauth-risk | identity-access/saas-oauth-risk | saas-oauth-risk_tool.py | T1528, T1550.001, T1566.004, T1671, T1098.005 |
+| active-directory-security | identity-access/active-directory-security | active-directory-security_tool.py | T1558, T1649, T1003.006, T1557.001 |
 
 All skill paths are relative from the repository root as `identity-access/<slug>/`. For example, the identity-access-risk skill lives at `identity-access/identity-access-risk/`.
 
@@ -42,6 +43,7 @@ All skill paths are relative from the repository root as `identity-access/<slug>
 | `cryptography-key-management_tool.py` | `identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py` | Assesses cryptographic key lifecycle: weak algorithms, key rotation age, HSM coverage gaps, certificate expiry | `--input`, `--output json` |
 | `insider-physical-risk_tool.py` | `identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py` | UEBA entity risk scoring for insider threat, physical access anomaly detection, privileged user behavioral baseline deviation | `--input`, `--output json` |
 | `saas-oauth-risk_tool.py` | `identity-access/saas-oauth-risk/scripts/saas-oauth-risk_tool.py` | Third-party app grants and integration tokens in SaaS tenants; takeover through help-desk resets and device codes | `--input`, `--output json` |
+| `active-directory-security_tool.py` | `identity-access/active-directory-security/scripts/active-directory-security_tool.py` | Reviews on-premises Active Directory: crackable service accounts, delegation, certificate templates, replication rights, relay protection | `--input`, `--output json` |
 
 All tools accept `--help` for full usage and `--output json` for machine-readable output.
 

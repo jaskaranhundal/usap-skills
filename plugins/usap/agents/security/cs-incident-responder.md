@@ -116,6 +116,9 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 - `../../response/containment-advisor/` — Blast-radius-aware containment strategy
 - `../../response/forensics/` — Legally defensible digital forensics
 - `../../response/zero-day-response/` — Zero-day compensating controls
+- `../../detection/phishing-triage/` — When a phishing message started it: what the user did, and the first step for that
+- `../../detection/malware-triage/` — When there is a suspicious file: verdict, and whether to isolate the device
+- `../../identity-access/active-directory-security/` — When a domain controller, krbtgt or a certificate template is involved
 
 ### Python Tools
 

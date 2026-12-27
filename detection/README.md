@@ -9,6 +9,8 @@ Skills in the Detection domain identify adversary presence, surface exposure acr
 | Skill | Description | Key Use Case |
 |---|---|---|
 | threat-hunting | Hypothesis-driven, IOC-driven, and anomaly-driven hunting across endpoint, network, and cloud telemetry. Produces formal hunt verdicts for both confirmed findings and clean hunts. | Proactive hunt sprint, post-incident lateral movement sweep, TTP-triggered investigation |
+| phishing-triage | Triages reported messages: forged senders, look-alike domains, QR and device codes, payment fraud, and the first step after a click. | A user reports a mail, clicked a link or entered a code |
+| malware-triage | First static look at a suspicious file: real type, hashes, macros and scripts, reputation, and whether to isolate the device. | A file from an alert or a mailbox needs a first verdict |
 | secrets-exposure | Scans codebases, configuration stores, and pipeline artifacts for 15 secret types using entropy scoring, pattern matching, and blast radius estimation. | Developer credential leak in a repository, API key exposed in CI/CD logs |
 | behavioral-analytics | UEBA entity risk scoring, insider threat pattern detection, and account takeover identification using baseline deviation analysis. | Anomalous privileged account activity, after-hours data access spike |
 | telemetry-signal-quality | Assesses data source health across EDR, DNS, proxy, authentication, and cloud audit logs. Flags dedup failures, normalization errors, and data gaps. | Pre-hunt telemetry gate, data coverage audit for compliance reporting |

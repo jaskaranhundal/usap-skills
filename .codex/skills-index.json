@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at_utc": "2026-12-26T16:06:06Z",
+  "generated_at_utc": "2026-12-27T09:26:24Z",
   "target": ".codex",
   "skills": [
     {
@@ -42,6 +42,14 @@
       "description": "USAP agent skill for AppSec finding triage. Use for reading VULN-FINDINGS.json from the vuln-scan skill, verifying each finding against the threat model, deduplicating across runs, ranking by exploitability + business impact, and emitting a TRIAGE.md hit list the patch-candidate skill consumes.",
       "path": ".codex/skills/finding-triage.md",
       "target_path": "appsec-devsecops/finding-triage/SKILL.md"
+    },
+    {
+      "slug": "mobile-app-security",
+      "domain": "appsec-devsecops",
+      "name": "mobile-app-security",
+      "description": "USAP agent skill for Mobile App Security. Use for reviewing an Android or iOS app before release: manifest, network config, Info.plist, token storage, exported components, deep links and embedded keys.",
+      "path": ".codex/skills/mobile-app-security.md",
+      "target_path": "appsec-devsecops/mobile-app-security/SKILL.md"
     },
     {
       "slug": "patch-candidate",
@@ -196,12 +204,28 @@
       "target_path": "detection/detection-engineering/SKILL.md"
     },
     {
+      "slug": "malware-triage",
+      "domain": "detection",
+      "name": "malware-triage",
+      "description": "USAP agent skill for Malware Triage. Use for a first, static look at a suspicious file: real type, hashes, scripts and macros, reputation and sandbox results, and whether to isolate the device.",
+      "path": ".codex/skills/malware-triage.md",
+      "target_path": "detection/malware-triage/SKILL.md"
+    },
+    {
       "slug": "network-exposure",
       "domain": "detection",
       "name": "network-exposure",
       "description": "USAP agent skill for Network Exposure. Use for Identify network segmentation and exposure weaknesses.",
       "path": ".codex/skills/network-exposure.md",
       "target_path": "detection/network-exposure/SKILL.md"
+    },
+    {
+      "slug": "phishing-triage",
+      "domain": "detection",
+      "name": "phishing-triage",
+      "description": "USAP agent skill for Phishing Triage. Use for triaging a reported email or message: forged senders, look-alike domains, QR and device codes, payment fraud, and what to do after a click.",
+      "path": ".codex/skills/phishing-triage.md",
+      "target_path": "detection/phishing-triage/SKILL.md"
     },
     {
       "slug": "secrets-exposure",
@@ -332,6 +356,14 @@
       "target_path": "governance/vulnerability-management/SKILL.md"
     },
     {
+      "slug": "active-directory-security",
+      "domain": "identity-access",
+      "name": "active-directory-security",
+      "description": "USAP agent skill for Active Directory Security. Use for reviewing on-premises Active Directory: Kerberoasting, delegation, certificate templates, replication rights and relay, or signs of takeover.",
+      "path": ".codex/skills/active-directory-security.md",
+      "target_path": "identity-access/active-directory-security/SKILL.md"
+    },
+    {
       "slug": "cryptography-key-management",
       "domain": "identity-access",
       "name": "cryptography-key-management",
@@ -410,6 +442,14 @@
       "description": "USAP agent skill for AI Ethics & Governance. Use for Govern ethical use and explainability of AI decisions.",
       "path": ".codex/skills/ai-ethics-governance.md",
       "target_path": "platform-ai/ai-ethics-governance/SKILL.md"
+    },
+    {
+      "slug": "coding-agent-security",
+      "domain": "platform-ai",
+      "name": "coding-agent-security",
+      "description": "USAP agent skill for Coding Agent Security. Use for checking a repository before an AI coding agent opens it, and your own: instruction files, hooks, settings, and CI workflows that run agents.",
+      "path": ".codex/skills/coding-agent-security.md",
+      "target_path": "platform-ai/coding-agent-security/SKILL.md"
     },
     {
       "slug": "guardrail",

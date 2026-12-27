@@ -7,6 +7,7 @@ Skills in this domain detect IAM anomalies, assess privilege escalation risk, an
 | Slug | Level | Description |
 |---|---|---|
 | `identity-access-risk` | L4 | IAM anomaly detection, privilege escalation analysis, CloudTrail pattern matching (5 patterns) |
+| `active-directory-security` | L4 | Reviews on-premises Active Directory: crackable service accounts, delegation, certificate templates, replication rights, relay protection |
 | `data-security-classification` | L3 | Classifies data assets by sensitivity, maps to regulatory requirements, recommends controls |
 | `cryptography-key-management` | L3 | Assesses cryptographic key lifecycle risk: weak algorithms, key rotation gaps, HSM gaps |
 | `insider-physical-risk` | L3 | Insider threat and physical security risk assessment combining behavioral and physical indicators |

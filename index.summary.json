@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "generated_at_utc": "2026-12-26T16:06:07Z",
+  "generated_at_utc": "2026-12-27T09:26:24Z",
   "repository": "github.com/jaskaranhundal/usap-skills",
   "usap_version": "1.15.0",
-  "total_skills": 84,
+  "total_skills": 89,
   "total_agents": 13,
   "total_domains": 12,
   "domains": [

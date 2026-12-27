@@ -1,0 +1,17 @@
+{
+  "org_domains": ["example.com"],
+  "partner_domains": ["northwind.example"],
+  "protected_names": ["Dana Weber"],
+  "recipients": 14,
+  "user_actions": ["opened", "clicked", "entered_credentials"],
+  "message": {
+    "from": "it-support@examp1e.com",
+    "from_name": "Example IT Support",
+    "reply_to": "example.helpdesk@gmail.com",
+    "subject": "Urgent: verify your mailbox password within 24 hours",
+    "body": "Your mailbox will be suspended. Please confirm your account to keep access.",
+    "auth": {"spf": "pass", "dkim": "pass", "dmarc": "pass"},
+    "links": [{"text": "https://portal.example.com/login", "href": "https://example-login.net/session"}],
+    "attachments": []
+  }
+}

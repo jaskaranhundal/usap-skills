@@ -33,6 +33,7 @@ The orchestrating agent for this domain is [cs-devsecops-engineer](../agents/dev
 | Supply Chain Risk | `appsec-devsecops/supply-chain-risk` | `supply-chain-risk_tool.py` | SBOM, SLSA, Scorecard |
 | Supply Chain Simulation | `appsec-devsecops/supply-chain-simulation` | `supply-chain-simulation_tool.py` | Attack simulation |
 | AppSec Code Review | `appsec-devsecops/appsec-code-review` | `appsec-code-review_tool.py` | OWASP Top 10, CWE |
+| Mobile App Security | `appsec-devsecops/mobile-app-security` | `mobile-app-security_tool.py` | OWASP MASVS; T1552.001, T1557 |
 | Pipeline Security Scan | `appsec-devsecops/pipeline-security-scan` | `pipeline-security-scan_tool.py` | Secrets, SAST gaps |
 | Security Requirements Review | `appsec-devsecops/security-requirements-review` | `security-requirements-review_tool.py` | Design doc intake, PRD/architecture/POA&M analysis |
 
@@ -56,6 +57,7 @@ Each skill directory follows the USAP Agent Skills Standard v1 layout:
 | Tool | Path | Primary Use Case | Output |
 |---|---|---|---|
 | `appsec-code-review_tool.py` | `appsec-code-review/scripts/` | PR security gate; OWASP Top 10 static analysis | JSON findings with CWE mappings |
+| `mobile-app-security_tool.py` | `mobile-app-security/scripts/` | Reviews Android and iOS apps before release: manifest, network config, Info.plist, token storage, exposed components, embedded keys | JSON findings with MASVS groups |
 | `pipeline-security-scan_tool.py` | `pipeline-security-scan/scripts/` | Scan pipeline YAML for secrets, SAST gaps, pinning issues | JSON scan report |
 | `sast-dast-coordinator_tool.py` | `sast-dast-coordinator/scripts/` | Normalize and deduplicate multi-scanner results | Deduplicated finding set |
 | `supply-chain-risk_tool.py` | `supply-chain-risk/scripts/` | SBOM analysis, malicious package detection, license audit | Risk-scored SBOM report |

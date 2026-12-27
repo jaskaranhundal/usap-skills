@@ -13,7 +13,7 @@ plugins/usap/
 ├── skills/                      # 6 user-invocable orchestrator skills
 ├── commands/                    # 6 slash commands (/usap:run, /usap:fortigate, …)
 ├── agents/                      # 12 cs-* orchestrators, available as subagents
-├── <domain>/<skill>/            # all 84 skills: SKILL.md, scripts, references, assets
+├── <domain>/<skill>/            # all 89 skills: SKILL.md, scripts, references, assets
 └── shared/ standards/ tools/ mappings/ registry/ tests/   # what the skills use at run time
 ```
 
@@ -46,4 +46,4 @@ The marketplace manifest sits at the repo root (`/.claude-plugin/marketplace.jso
 
 ## Source
 
-For the full project — 84 skills across 12 domains, 13 `cs-*` orchestrator agents, the typed 11-field output contract, framework mappings, validators, the design system, and the docs site — see the parent repo's [`README.md`](../../README.md).
+For the full project — 89 skills across 12 domains, 13 `cs-*` orchestrator agents, the typed 11-field output contract, framework mappings, validators, the design system, and the docs site — see the parent repo's [`README.md`](../../README.md).

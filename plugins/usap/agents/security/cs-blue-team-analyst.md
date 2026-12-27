@@ -115,6 +115,8 @@ Skills are referenced via relative paths from `agents/security/` using `../../<d
 | Skill | Path | When to activate |
 |---|---|---|
 | `incident-classification` | `../../response/incident-classification/` | New event — always first |
+| `phishing-triage` | `../../detection/phishing-triage/` | Reported message, or a click on one |
+| `malware-triage` | `../../detection/malware-triage/` | Suspicious file |
 | `threat-intelligence` | `../../detection/threat-intelligence/` | IOC enrichment, actor attribution, TTP mapping |
 | `behavioral-analytics` | `../../detection/behavioral-analytics/` | Insider threat, UEBA deviation, account anomaly |
 | `threat-hunting` | `../../detection/threat-hunting/` | Suspicious activity, IOC match, anomaly lead |

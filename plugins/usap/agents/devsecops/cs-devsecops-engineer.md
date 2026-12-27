@@ -120,6 +120,7 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 - `../../appsec-devsecops/supply-chain-risk/` — SBOM analysis and malicious package detection
 - `../../appsec-devsecops/appsec-code-review/` — OWASP Top 10 focused static code analysis
 - `../../appsec-devsecops/pipeline-security-scan/` — CI/CD secrets and SAST integration scanning
+- `../../platform-ai/coding-agent-security/` — Workflows that run an AI coding agent, and the files that steer one
 
 ### Python Tools
 

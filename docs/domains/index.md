@@ -9,20 +9,20 @@ USAP covers 12 cybersecurity domains. Each is a directory in the [GitHub repo](h
 
 | Domain | Skills | Primary buyer |
 |---|---:|---|
-| [appsec-devsecops](https://github.com/jaskaranhundal/usap-skills/tree/main/appsec-devsecops) | 14 | DevSecOps / AppSec engineer |
+| [appsec-devsecops](https://github.com/jaskaranhundal/usap-skills/tree/main/appsec-devsecops) | 15 | DevSecOps / AppSec engineer |
 | [cloud-infra](https://github.com/jaskaranhundal/usap-skills/tree/main/cloud-infra) | 6 | Cloud security engineer |
-| [detection](https://github.com/jaskaranhundal/usap-skills/tree/main/detection) | 9 | SOC / detection engineer |
+| [detection](https://github.com/jaskaranhundal/usap-skills/tree/main/detection) | 11 | SOC / detection engineer |
 | [governance](https://github.com/jaskaranhundal/usap-skills/tree/main/governance) | 12 | Security program manager / CISO |
-| [identity-access](https://github.com/jaskaranhundal/usap-skills/tree/main/identity-access) | 5 | IAM engineer |
+| [identity-access](https://github.com/jaskaranhundal/usap-skills/tree/main/identity-access) | 6 | IAM engineer |
 | [pentest](https://github.com/jaskaranhundal/usap-skills/tree/main/pentest) | 2 | Penetration tester |
-| [platform-ai](https://github.com/jaskaranhundal/usap-skills/tree/main/platform-ai) | 8 | Platform / AI safety engineer |
+| [platform-ai](https://github.com/jaskaranhundal/usap-skills/tree/main/platform-ai) | 9 | Platform / AI safety engineer |
 | [red-team](https://github.com/jaskaranhundal/usap-skills/tree/main/red-team) | 9 | Red team operator |
 | [response](https://github.com/jaskaranhundal/usap-skills/tree/main/response) | 6 | Incident commander |
 | [risk-compliance](https://github.com/jaskaranhundal/usap-skills/tree/main/risk-compliance) | 9 | Risk / compliance lead |
 | [system-security](https://github.com/jaskaranhundal/usap-skills/tree/main/system-security) | 1 | Endpoint / OS hardening |
 | [webapp-security](webapp-security.md) | 3 | Application security engineer |
 
-Total: **84 skills** across **12 domains**.
+Total: **89 skills** across **12 domains**.
 
 ## Where to start
 

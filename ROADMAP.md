@@ -6,7 +6,7 @@ Public planning document. Everything below is either shipped, in flight, or queu
 
 See [`CHANGELOG.md`](CHANGELOG.md) for the full list. The headline items:
 
-- 84 skills across 12 active domains (was 56 / 9 at v1.0.0).
+- 89 skills across 12 active domains (was 56 / 9 at v1.0.0).
 - 13 `cs-*` orchestrator agents (was 5).
 - Typed 11-field output contract enforced in CI on every committed sample.
 - Framework mappings (`metadata.frameworks.*`) drive auto-generated MITRE ATT&CK Navigator + NIST CSF 2.0 coverage docs, with a drift gate in CI.
