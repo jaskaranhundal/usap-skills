@@ -13,7 +13,7 @@ Four skill packages covering IAM risk detection, data security classification, c
 | [Cryptography Key Management](cryptography-key-management/SKILL.md) | `cryptography-key-management` | L3 | `read_only` | Assesses cryptographic key lifecycle health: weak algorithm detection, key rotation age, HSM coverage gaps, certificate expiry windows. Covers AWS KMS, Azure Key Vault, GCP Cloud KMS, and on-premises PKI. |
 | [Insider Physical Risk](insider-physical-risk/SKILL.md) | `insider-physical-risk` | L3 | `read_only` | UEBA-driven insider threat scoring combining digital behavioral indicators with physical access anomalies. Produces per-entity risk scores and recommended review actions for human approval. |
 | [SaaS OAuth Risk](saas-oauth-risk/SKILL.md) | `saas-oauth-risk` | L3 | `read_only` | Third-party app grants and integration tokens in SaaS tenants; takeover through help-desk resets and device codes |
-| [Active Directory Security](active-directory-security/SKILL.md) | `active-directory-security` | L4 | `read_only` | Reviews on-premises Active Directory: crackable service accounts, delegation, certificate templates, replication rights, relay protection |
+| [Active Directory Security](active-directory-security/SKILL.md) | `active-directory-security` | L3 | `read_only` | Reviews on-premises Active Directory: crackable service accounts, delegation, certificate templates, replication rights, relay protection |
 
 ---
 

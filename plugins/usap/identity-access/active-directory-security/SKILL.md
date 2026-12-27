@@ -8,7 +8,7 @@ metadata:
   category: usap-identity-access
   updated: 2026-12-27
   agent_slug: "active-directory-security"
-  usap_level: "L4"
+  usap_level: "L3"
   frameworks:
     mitre_attack: [T1558.003, T1558.004, T1649, T1003.006, T1557.001, T1558.001]
 user-invocable: true

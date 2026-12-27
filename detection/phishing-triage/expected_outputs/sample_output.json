@@ -1,6 +1,6 @@
 {
   "agent_slug": "phishing-triage",
-  "timestamp_utc": "2026-12-27T09:20:01Z",
+  "timestamp_utc": "2026-12-27T09:27:10Z",
   "intent_type": "respond",
   "action": "Reset the password, revoke all sessions, then check MFA methods, inbox rules and app grants; check sign-in and proxy logs for that user since the click; after approval, remove the message from every mailbox and block its sender and links.",
   "rationale": "6 sign(s) from the table add up to 12: 5 or more with one strong sign is likely phishing, 2 to 4 is suspicious. No link or attachment was opened. A passed authentication check proves the domain, not good intent.",
@@ -34,7 +34,7 @@
   "human_approval_required": true,
   "mitre_ttps": [
     "T1566.002",
-    "T1656"
+    "T1684.001"
   ],
   "verdict": "likely-phishing",
   "indicators": {

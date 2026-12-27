@@ -225,17 +225,17 @@ def signs(m: Dict[str, Any], ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
     dmarc = str((m.get("auth") or {}).get("dmarc") or "").lower()
 
     if dmarc == "fail":
-        add(3 if _within(sender, org) else 2, f"DMARC failed for {defang(sender)}, so the sender address is forged or misconfigured", "T1672")
+        add(3 if _within(sender, org) else 2, f"DMARC failed for {defang(sender)}, so the sender address is forged or misconfigured", "T1684.002")
     imitated = lookalike(sender, known)
     if imitated:
-        add(3, f"sender domain {defang(sender)} imitates {imitated}", "T1656")
+        add(3, f"sender domain {defang(sender)} imitates {imitated}", "T1684.001")
     name = str(m.get("from_name") or "").casefold()
     if sender and not _within(sender, org):
         for person in ctx.get("protected_names") or []:
             if str(person).casefold() in name:
-                add(2, f"shows the name '{person}' but comes from outside ({defang(sender)})", "T1656")
+                add(2, f"shows the name '{person}' but comes from outside ({defang(sender)})", "T1684.001")
         if any(d in name for d in org):
-            add(2, "shows your domain in the sender name but comes from outside", "T1656")
+            add(2, "shows your domain in the sender name but comes from outside", "T1684.001")
     if reply and sender and reply != sender and not _within(reply, [sender]) and not _within(sender, [reply]):
         add(2 if reply in FREE_MAIL or lookalike(reply, known) else 1, f"replies go to another domain, {defang(reply)}")
 

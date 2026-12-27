@@ -163,10 +163,20 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1003.006",
+      "techniqueID": "T1003.001",
       "score": 1,
       "color": "",
-      "comment": "USAP skills covering: red-team/red-team-operations",
+      "comment": "USAP skills covering: detection/malware-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.006",
+      "score": 2,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security, red-team/red-team-operations",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -217,6 +227,66 @@
       "score": 1,
       "color": "",
       "comment": "USAP skills covering: red-team/red-team-operations",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 2,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage, platform-ai/coding-agent-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027.002",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027.010",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1036.002",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1036.007",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1036.008",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -304,9 +374,19 @@
     },
     {
       "techniqueID": "T1055",
-      "score": 5,
+      "score": 6,
       "color": "",
-      "comment": "USAP skills covering: cloud-infra/endpoint-os-security, detection/threat-intelligence, red-team/continuous-pentesting, response/forensics, system-security/os-hardening",
+      "comment": "USAP skills covering: cloud-infra/endpoint-os-security, detection/malware-triage, detection/threat-intelligence, red-team/continuous-pentesting, response/forensics, system-security/os-hardening",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1056.001",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -333,6 +413,26 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1059.005",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.007",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
       "techniqueID": "T1068",
       "score": 4,
       "color": "",
@@ -347,6 +447,16 @@
       "score": 1,
       "color": "",
       "comment": "USAP skills covering: response/forensics",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1071.001",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -383,6 +493,16 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1078.003",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
       "techniqueID": "T1078.004",
       "score": 6,
       "color": "",
@@ -397,6 +517,16 @@
       "score": 1,
       "color": "",
       "comment": "USAP skills covering: governance/security-roadmap-planner",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -503,6 +633,26 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1136.002",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1187",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
       "techniqueID": "T1190",
       "score": 15,
       "color": "",
@@ -534,9 +684,9 @@
     },
     {
       "techniqueID": "T1195.002",
-      "score": 4,
+      "score": 5,
       "color": "",
-      "comment": "USAP skills covering: appsec-devsecops/pipeline-security-scan, appsec-devsecops/supply-chain-risk, appsec-devsecops/supply-chain-simulation, platform-ai/mcp-server-security",
+      "comment": "USAP skills covering: appsec-devsecops/pipeline-security-scan, appsec-devsecops/supply-chain-risk, appsec-devsecops/supply-chain-simulation, platform-ai/coding-agent-security, platform-ai/mcp-server-security",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -547,6 +697,16 @@
       "score": 2,
       "color": "",
       "comment": "USAP skills covering: response/zero-day-response, system-security/os-hardening",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1204.002",
+      "score": 2,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage, detection/phishing-triage",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -567,6 +727,16 @@
       "score": 1,
       "color": "",
       "comment": "USAP skills covering: cloud-infra/endpoint-os-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1221",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -594,9 +764,19 @@
     },
     {
       "techniqueID": "T1486",
-      "score": 2,
+      "score": 3,
       "color": "",
-      "comment": "USAP skills covering: response/containment-advisor, response/forensics",
+      "comment": "USAP skills covering: detection/malware-triage, response/containment-advisor, response/forensics",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -614,9 +794,9 @@
     },
     {
       "techniqueID": "T1528",
-      "score": 2,
+      "score": 4,
       "color": "",
-      "comment": "USAP skills covering: identity-access/saas-oauth-risk, platform-ai/mcp-server-security",
+      "comment": "USAP skills covering: appsec-devsecops/mobile-app-security, detection/phishing-triage, identity-access/saas-oauth-risk, platform-ai/mcp-server-security",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -627,6 +807,16 @@
       "score": 4,
       "color": "",
       "comment": "USAP skills covering: appsec-devsecops/security-requirements-review, cloud-infra/cloud-security-posture, cloud-infra/iac-security, risk-compliance/compliance-mapping",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1546",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: platform-ai/coding-agent-security",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -644,9 +834,9 @@
     },
     {
       "techniqueID": "T1547.001",
-      "score": 1,
+      "score": 2,
       "color": "",
-      "comment": "USAP skills covering: cloud-infra/endpoint-os-security",
+      "comment": "USAP skills covering: cloud-infra/endpoint-os-security, detection/malware-triage",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -704,9 +894,9 @@
     },
     {
       "techniqueID": "T1550.003",
-      "score": 1,
+      "score": 2,
       "color": "",
-      "comment": "USAP skills covering: red-team/red-team-operations",
+      "comment": "USAP skills covering: identity-access/active-directory-security, red-team/red-team-operations",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -724,9 +914,9 @@
     },
     {
       "techniqueID": "T1552.001",
-      "score": 6,
+      "score": 8,
       "color": "",
-      "comment": "USAP skills covering: appsec-devsecops/pipeline-security-scan, appsec-devsecops/security-requirements-review, appsec-devsecops/vuln-scan, cloud-infra/iac-security, detection/secrets-exposure, detection/threat-intelligence",
+      "comment": "USAP skills covering: appsec-devsecops/mobile-app-security, appsec-devsecops/pipeline-security-scan, appsec-devsecops/security-requirements-review, appsec-devsecops/vuln-scan, cloud-infra/iac-security, detection/secrets-exposure, detection/threat-intelligence, platform-ai/coding-agent-security",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -753,10 +943,70 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1552.006",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
       "techniqueID": "T1556.006",
       "score": 1,
       "color": "",
       "comment": "USAP skills covering: identity-access/identity-access-risk",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1557",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: appsec-devsecops/mobile-app-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1557.001",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1558.001",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1558.003",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1558.004",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -784,9 +1034,19 @@
     },
     {
       "techniqueID": "T1566.001",
+      "score": 2,
+      "color": "",
+      "comment": "USAP skills covering: detection/phishing-triage, red-team/red-team-planner",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566.002",
       "score": 1,
       "color": "",
-      "comment": "USAP skills covering: red-team/red-team-planner",
+      "comment": "USAP skills covering: detection/phishing-triage",
       "enabled": true,
       "metadata": [],
       "links": [],
@@ -913,6 +1173,26 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1649",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: identity-access/active-directory-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1657",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/phishing-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
       "techniqueID": "T1671",
       "score": 1,
       "color": "",
@@ -923,10 +1203,40 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1685",
-      "score": 5,
+      "techniqueID": "T1677",
+      "score": 1,
       "color": "",
-      "comment": "USAP skills covering: governance/persona-coverage-audit, governance/security-debt-tracker, governance/security-roadmap-planner, pentest/web-app-pentest, response/incident-commander",
+      "comment": "USAP skills covering: platform-ai/coding-agent-security",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1684.001",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/phishing-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1684.002",
+      "score": 1,
+      "color": "",
+      "comment": "USAP skills covering: detection/phishing-triage",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685",
+      "score": 6,
+      "color": "",
+      "comment": "USAP skills covering: detection/malware-triage, governance/persona-coverage-audit, governance/security-debt-tracker, governance/security-roadmap-planner, pentest/web-app-pentest, response/incident-commander",
       "enabled": true,
       "metadata": [],
       "links": [],

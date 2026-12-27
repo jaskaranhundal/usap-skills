@@ -24,7 +24,7 @@ Subdomains covered by this domain:
 | Skill | Slug | Primary Tool | MITRE Coverage |
 |---|---|---|---|
 | threat-hunting | detection/threat-hunting | threat-hunting_tool.py | TA0009, TA0006, TA0007 |
-| phishing-triage | detection/phishing-triage | phishing-triage_tool.py | T1566, T1656, T1528, T1657 |
+| phishing-triage | detection/phishing-triage | phishing-triage_tool.py | T1566, T1684.001, T1528, T1657 |
 | malware-triage | detection/malware-triage | malware-triage_tool.py | T1204.002, T1027, T1036, T1486 |
 | secrets-exposure | detection/secrets-exposure | secrets-exposure_tool.py | T1552, T1078 |
 | behavioral-analytics | detection/behavioral-analytics | behavioral-analytics_tool.py | TA0006, T1078, T1133 |

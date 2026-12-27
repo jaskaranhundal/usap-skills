@@ -248,7 +248,7 @@ pie title Skill Distribution by Domain
 | cryptography-key-management | L3 | Key lifecycle, algorithm assessment, rotation |
 | data-security-classification | L2 | Data inventory, classification, DLP gap analysis |
 | identity-access-risk | L3 | IAM risk scoring, privilege analysis |
-| active-directory-security | L4 | Reviews on-premises Active Directory: crackable service accounts, delegation, certificate templates, replication rights, relay protection |
+| active-directory-security | L3 | Reviews on-premises Active Directory: crackable service accounts, delegation, certificate templates, replication rights, relay protection |
 | insider-physical-risk | L3 | Insider threat indicators, physical access risk |
 | saas-oauth-risk | L3 | Third-party app grants and integration tokens in SaaS tenants; takeover through help-desk resets and device codes |
 

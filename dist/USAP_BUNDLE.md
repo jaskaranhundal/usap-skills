@@ -8779,7 +8779,7 @@ metadata:
   agent_slug: "phishing-triage"
   usap_level: "L3"
   frameworks:
-    mitre_attack: [T1566.001, T1566.002, T1656, T1672, T1528, T1657, T1204.002]
+    mitre_attack: [T1566.001, T1566.002, T1684.001, T1684.002, T1528, T1657, T1204.002]
 user-invocable: true
 allowed-tools: "Read Grep Glob"
 disallowed-tools: "Bash(rm:*) Bash(sudo:*)"
@@ -8817,12 +8817,12 @@ Add the weights. **5 or more with at least one sign of weight 2 or higher** is `
 | Sign | Weight | ATT&CK |
 |---|---|---|
 | Asks the reader to enter a device code, even on the real sign-in page. No honest service sends you such a code | 5 | T1528 |
-| Sender or link domain imitates yours or a partner's | 3 | T1656, T1566.002 |
-| DMARC failed for your own domain (2 for another domain) | 3 | T1672 |
+| Sender or link domain imitates yours or a partner's | 3 | T1684.001, T1566.002 |
+| DMARC failed for your own domain (2 for another domain) | 3 | T1684.002 |
 | Announces new bank details | 3 | T1657 |
 | Attachment runs code when opened (`.js`, `.lnk`, `.iso` and similar) | 3 | T1566.001 |
 | Attachment opens as a web page (`.html`, `.svg`) | 2 | T1566.001 |
-| Shows the name of a protected person or your domain, but comes from outside | 2 | T1656 |
+| Shows the name of a protected person or your domain, but comes from outside | 2 | T1684.001 |
 | Link shows one domain and goes to another, or to a bare IP address | 2 | T1566.002 |
 | Replies go to a free mail service (1 for another domain) | 2 | |
 | Asks for a payment, for secrecy, to scan a QR code, or to phone about a charge | 2 | T1657 |
@@ -11689,7 +11689,7 @@ metadata:
   category: usap-identity-access
   updated: 2026-12-27
   agent_slug: "active-directory-security"
-  usap_level: "L4"
+  usap_level: "L3"
   frameworks:
     mitre_attack: [T1558.003, T1558.004, T1649, T1003.006, T1557.001, T1558.001]
 user-invocable: true
