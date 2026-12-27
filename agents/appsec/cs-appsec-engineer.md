@@ -114,6 +114,7 @@ Build-time layer (`appsec-devsecops/`):
 
 - `../../appsec-devsecops/sast-dast-coordinator/` — build-time scan coordination
 - `../../appsec-devsecops/secure-sdlc/` — design-stage security review
+- `../../appsec-devsecops/mobile-app-security/` — Android and iOS review before release
 
 ### Cascades
 
