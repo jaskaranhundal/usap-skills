@@ -1,27 +1,50 @@
 {
   "agent_slug": "finding-triage",
   "intent_type": "analyze",
-  "action": "Hand off 4 confirmed findings to patch-candidate; carry 1 refuted false positive in TRIAGE.md.",
-  "rationale": "Read 5 findings from VULN-FINDINGS.json. Confirmed: VF-001, VF-002, VF-003, VF-004. Refuted: VF-005 (permissive-cors on /api/v1/health which is a public liveness probe, intentional). Confirmed findings scored 8.0–11.7 against a confidential-tier impact multiplier (×1.0).",
-  "confidence": 0.86,
+  "action": "Hand off 1 confirmed finding(s) to patch-candidate; 1 refuted carried in TRIAGE.md.",
+  "rationale": "Read 4 finding(s) from VULN-FINDINGS.json. Confirmed: 1. Suspected, not proven: 1. No longer matching the code: 1. Refuted: 1. Scoring against confidential-tier impact (×1.0).",
+  "confidence": 0.58,
   "severity": "high",
   "key_findings": [
-    "rank #1: VF-001 hardcoded-credential at src/config.py:14 — CONFIRMED, score 9.0",
-    "rank #2: VF-004 missing-input-validation at src/routes/profile.js:11 — CONFIRMED, score 7.8",
-    "rank #3: VF-002 sql-string-concat at src/db/profile.js:42 — CONFIRMED, score 8.0",
-    "rank #4: VF-003 public-iac at infra/storage.tf:21 — CONFIRMED, score 7.0",
-    "VF-005 refuted: /api/v1/health is the intentional public liveness probe, not a credential-bearing endpoint"
+    "rank #1: VF-001 sql-string-concat at src/db.py:2 — CONFIRMED, score 8.0 (any logged-in user: reads other customers' orders)",
+    "rank #2: VF-003 sql-string-concat at src/db.py:6 — SUSPECTED, score 8.0 (the code is there, but nobody has shown that it can be attacked)",
+    "rank #3: VF-004 weak-crypto at src/gone.py:6 — NEEDS-EVIDENCE, score 8.0 (the file or line is not there)",
+    "VF-002 refuted: blocked by no credentials or data in the response"
   ],
   "evidence_references": [
-    {"source": "scanner", "ref": "src/config.py:14", "quote": "PASSWORD = \"changeme-prod\""},
-    {"source": "scanner", "ref": "src/routes/profile.js:11", "quote": "router.put('/api/v1/profile', updateProfile)"},
-    {"source": "scanner", "ref": "src/db/profile.js:42", "quote": "db.query('SELECT * FROM users WHERE id = ' + req.params.id)"},
-    {"source": "scanner", "ref": "infra/storage.tf:21", "quote": "acl = \"public-read\""}
+    {
+      "source": "scanner",
+      "ref": "src/db.py:2",
+      "quote": "return db.execute(\"SELECT * FROM orders WHERE id = \" + i)"
+    },
+    {
+      "source": "scanner",
+      "ref": "src/db.py:6",
+      "quote": "return db.execute(\"SELECT * FROM \" + TABLE)"
+    },
+    {
+      "source": "scanner",
+      "ref": "src/gone.py:6",
+      "quote": "md5("
+    },
+    {
+      "source": "local://appsec-devsecops/finding-triage/SKILL.md",
+      "ref": "proof requirements"
+    }
   ],
-  "next_agents": ["patch-candidate"],
+  "next_agents": [
+    "patch-candidate",
+    "appsec-code-review",
+    "vuln-scan"
+  ],
   "human_approval_required": false,
-  "timestamp_utc": "2026-06-20T10:30:00Z",
-  "mitre_ttps": ["T1552.001", "T1190"],
-  "affected_assets": ["SimpleStoreAPI"],
-  "artifact_path": "/tmp/simple-store-api/TRIAGE.md"
+  "timestamp_utc": "2026-12-27T09:11:52Z",
+  "mitre_ttps": [
+    "T1552.001",
+    "T1190"
+  ],
+  "affected_assets": [
+    "app"
+  ],
+  "artifact_path": "/path/to/app/TRIAGE.md"
 }

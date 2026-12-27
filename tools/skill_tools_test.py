@@ -8,6 +8,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -51,6 +52,62 @@ class EveryTool(unittest.TestCase):
                 bad += [f"{f.relative_to(ROOT)}: {tool} {flag}" for flag in re.findall(r"(?<!\S)--[a-z][\w-]*", args)
                         if flag != "--help" and f'"{flag}"' not in sources.get(tool, "")]
         self.assertEqual(bad, [])
+
+
+class FindingTriage(unittest.TestCase):
+    m = load("appsec-devsecops/finding-triage/scripts/finding-triage_tool.py")
+    patch = load("appsec-devsecops/patch-candidate/scripts/patch-candidate_tool.py")
+    LOCATION = "db.py:2"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.app = Path(tmp.name)
+        (self.app / "api.py").write_text("find(request.args['id'])\n")
+        (self.app / "db.py").write_text("def find(i):\n    run('SELECT ' + i)\n")
+        self.scan("run('SELECT ' + i)")
+
+    def scan(self, quote):
+        (self.app / "VULN-FINDINGS.json").write_text(json.dumps({"findings": [
+            {"id": "VF-001", "rule_id": "sql-string-concat", "path": "db.py", "line": 2, "evidence_quote": quote}]}))
+
+    def triage(self, **proof):
+        full = {"rule_id": "sql-string-concat", "location": self.LOCATION, "attacker_access": "any user", "impact": "reads all rows",
+                "data_flow": ["api.py:1", self.LOCATION], "protections": [{"check": "validation", "result": "absent"}], **proof}
+        target = {"target_path": str(self.app), "data_sensitivity": "confidential"}
+        payload = self.m.triage({**target, "proofs": [full]} if proof.get("use", True) else target)
+        return self.m._load_prior_triage(self.app)[("sql-string-concat", self.LOCATION)]["status"], payload
+
+    def test_matching_text_is_not_proof(self):
+        status, p = self.triage(use=False)
+        self.assertEqual(status, "suspected")
+        self.assertLess(p["confidence"], 0.5)
+        self.assertNotIn("patch-candidate", p["next_agents"])
+        self.assertEqual(self.patch.generate({"target_path": str(self.app)})["severity"], "informational")
+
+    def test_complete_proof_confirms_and_reaches_the_patch_step(self):
+        status, p = self.triage()
+        self.assertEqual((status, p["next_agents"]), ("confirmed", ["patch-candidate"]))
+        self.assertIn("1 patch outline", self.patch.generate({"target_path": str(self.app)})["action"])
+
+    def test_gaps_keep_it_suspected(self):
+        for gap in ({"attacker_access": ""}, {"impact": None}, {"protections": []}, {"protections": [{"check": "x"}]},
+                    {"data_flow": [self.LOCATION]}, {"data_flow": ["api.py:99", self.LOCATION]},
+                    {"data_flow": ["../../etc/passwd:1", self.LOCATION]}, {"data_flow": [self.LOCATION, "api.py:1"]}):
+            self.assertEqual(self.triage(**gap)[0], "suspected", gap)
+
+    def test_effective_protection_refutes_until_the_line_changes(self):
+        blocked = [{"check": "integer cast", "result": "effective"}]
+        self.assertEqual(self.triage(protections=blocked)[0], "refuted")
+        self.assertEqual(self.triage(use=False)[0], "refuted")
+        (self.app / "db.py").write_text("def find(i):\n    run('SELECT * ' + i)\n")
+        self.scan("run('SELECT * ' + i)")
+        self.assertEqual(self.triage(use=False)[0], "suspected")
+
+    def test_changed_code_needs_a_new_scan(self):
+        self.scan("something else")
+        status, p = self.triage()
+        self.assertEqual((status, p["next_agents"]), ("needs-evidence", ["vuln-scan"]))
 
 
 class McpServers(unittest.TestCase):

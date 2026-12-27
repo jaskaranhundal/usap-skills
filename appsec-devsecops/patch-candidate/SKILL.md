@@ -64,7 +64,7 @@ Every candidate patch carries:
 ## Reasoning Procedure
 
 1. **Read `TRIAGE.md`.** Required. Parse the ranked hit list; reject if any `confirmed` finding is missing a `mapped_threat_id`.
-2. **Per finding, build the patch.** Use the rule-specific patch recipes (table below). Anchor the diff to the file's current content.
+2. **Per finding, build the patch.** The tool writes an outline with placeholders. Read the file, replace the placeholders with real code from the rule-specific recipe (table below), and run `git apply --check` before you call it a patch.
 3. **Annotate the patch.** Insert a `// usap-patch:` comment (or `# usap-patch:` for Python, `// usap-patch:` for JS/TS/Java/Go, `# usap-patch:` for HCL/YAML).
 4. **Score regression risk.** High if the patch crosses a module boundary; medium if it touches a public function signature; low if it is local to one function.
 5. **Write per-finding `.patch` files** under `<target>/patches/<finding_id>.patch` and a consolidated `<target>/PATCH-CANDIDATES.md`.
@@ -103,7 +103,7 @@ Output payload conforms to `standards/output-contract.md`. Required fields popul
 
 ## Tool
 
-`scripts/patch-candidate_tool.py` reads `TRIAGE.md` at the target path supplied via `--input`, writes per-finding `.patch` files and the consolidated `PATCH-CANDIDATES.md`, emits the contract payload.
+`scripts/patch-candidate_tool.py` reads `TRIAGE.md` at the target path supplied via `--input`, writes one patch outline per confirmed finding and the consolidated `PATCH-CANDIDATES.md`, emits the contract payload.
 
 ```bash
 python3 appsec-devsecops/patch-candidate/scripts/patch-candidate_tool.py --demo --output json
