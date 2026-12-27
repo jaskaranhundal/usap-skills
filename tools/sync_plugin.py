@@ -71,6 +71,7 @@ RUNTIME = [
     "tests/scenarios/fortigate-zero-day.json",
     "tests/scenarios/nation-state-apt-crisis.json",
     "tools/mcp_audit.py",
+    "tools/mcp_dispatch.py",
     "tools/mcp_registry.py",
     "tools/mcp_router.py",
     "tools/output_contract.py",

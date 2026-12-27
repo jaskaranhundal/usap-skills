@@ -6,6 +6,7 @@ cannot see a file that the plugin forgot to ship.
 
   python3 tools/plugin_payload_test.py
 """
+import ast
 import json
 import os
 import re
@@ -137,6 +138,46 @@ class Installed(unittest.TestCase):
     def test_router_resolves_and_degrades(self):
         r = self.run_py(self.plugin / "tools/mcp_router.py", "--resolve", "mcp:siem:search")
         self.assertNotIn("Traceback", r.stderr)
+
+    def test_every_local_import_ships(self):
+        """Imports inside functions fail only when the function runs, so read them from the source."""
+        for area in ("tools", "shared/scripts"):
+            local = {p.stem for p in (ROOT / area).glob("*.py")}
+            for f in sorted((self.plugin / area).glob("*.py")):
+                for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+                    names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module] if isinstance(node, ast.ImportFrom) else []
+                    for name in local & set(names):
+                        self.assertTrue((self.plugin / area / f"{name}.py").exists(), f"{f.name} imports {name}")
+
+    DISPATCH = """
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import mcp_router
+registry = json.loads(sys.argv[2]) or None
+print(json.dumps(mcp_router.route({"intent_type": "detect", "next_agents": [], "human_approval_required": False}, registry)))
+"""
+
+    def dispatch(self, registry):
+        r = self.run_py("-c", self.DISPATCH, self.plugin / "tools", json.dumps(registry))
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        return json.loads(r.stdout)
+
+    def test_dispatch_reaches_an_adapter(self):
+        adapter = self.project / "adapter.py"
+        adapter.write_text(
+            "import json, sys\n"
+            "for raw in sys.stdin:\n"
+            "    m = json.loads(raw)\n"
+            "    res = {} if m['method'] == 'initialize' else {'content': [{'type': 'text', 'text': '{\"reached\": true}'}]}\n"
+            "    print(json.dumps({'jsonrpc': '2.0', 'id': m['id'], 'result': res}), flush=True)\n", encoding="utf-8")
+        got = self.dispatch({"mcps": [{"id": "x", "name": "X", "enabled": True, "command": sys.executable, "args": [str(adapter)],
+                                       "routes_intent": ["detect"], "capabilities": [{"id": "search", "mutating": False}]}]})
+        self.assertEqual((got["status"], got["outcome"]["response"]), ("dispatched", {"reached": True}))
+
+    def test_missing_adapter_fails_clearly_and_returns_no_sample_data(self):
+        got = self.dispatch(None)
+        self.assertEqual((got["status"], got["outcome"]["response"]), ("dispatch_failed", None))
+        self.assertIn("not part of this installation", got["outcome"]["error"])
 
 
 if __name__ == "__main__":
