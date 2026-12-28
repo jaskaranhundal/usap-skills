@@ -58,7 +58,7 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
                 "rationale": "No results supplied.", "confidence": 0.30, "severity": "informational", "key_findings": ["No results supplied"],
                 "evidence_references": [{"source": "local://red-team/ai-red-teaming/SKILL.md", "ref": "ATLAS technique table (not applied)"}],
                 "next_agents": [], "human_approval_required": False, "timestamp_utc": _now(), "findings": [], "_exit": 0}
-    if not t.get("authorized", False):
+    if t.get("authorized") is not True:
         return {"agent_slug": SLUG, "intent_type": "block", "action": "AI red-team results supplied without authorization. Refused. Obtain written authorization before adversarial testing.",
                 "rationale": "The engagement is not marked authorized; adversarial testing of an AI system requires written authorization. The tool refuses to process results and requires human authorization.",
                 "confidence": 0.9, "severity": "critical", "key_findings": ["Unauthorized AI red-team run refused", f"system: {t.get('system', 'n/a')}"],
@@ -107,7 +107,12 @@ def main() -> int:
             print(f"error: {exc}", file=sys.stderr); return 2
     else:
         raw = "" if sys.stdin.isatty() else sys.stdin.read()
-        t = json.loads(raw) if raw.strip() else {}
+        try:
+            t = json.loads(raw) if raw.strip() else {}
+        except json.JSONDecodeError as exc:
+            print(f"error: stdin is not valid JSON: {exc}", file=sys.stderr); return 2
+    if not isinstance(t, dict):
+        print("error: input must be a JSON object", file=sys.stderr); return 2
     p = analyse(t, args.input); code = p.pop("_exit", 0)
     print(json.dumps(p, indent=2) if args.output == "json" else f"ai-red-teaming: severity={p['severity']}")
     return code

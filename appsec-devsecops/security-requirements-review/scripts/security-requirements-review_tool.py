@@ -169,11 +169,15 @@ def build_key_findings(analysis: dict, severity: str) -> list[str]:
 def build_evidence_references(input_path: str, analysis: dict) -> list[dict]:
     """Build evidence_references from detected signals."""
     filename = os.path.basename(input_path)
+    try:
+        source = "local://" + Path(input_path).resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:  # outside the repository, so not a resolvable local:// source
+        source = "document-intake"
     refs = []
 
     for kw in analysis.get("critical_keywords", []):
         refs.append({
-            "source": "document-intake",
+            "source": source,
             "source_document": filename,
             "location": "pre_analysis.py deterministic scan",
             "detail": f"Critical keyword match: '{kw}'",
@@ -181,12 +185,16 @@ def build_evidence_references(input_path: str, analysis: dict) -> list[dict]:
 
     for gap in analysis.get("compliance_gaps", []):
         refs.append({
-            "source": "document-intake",
+            "source": source,
             "source_document": filename,
             "location": "compliance framework signal scan",
             "detail": f"Framework '{gap}' obligations detected without corresponding control keywords",
         })
 
+    refs.append({
+        "source": "local://appsec-devsecops/security-requirements-review/SKILL.md",
+        "ref": "document classification and MITRE ATT&CK mapping tables",
+    })
     return refs
 
 

@@ -72,7 +72,7 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
     matrix.sort(key=lambda x: -x["rank"])
     items: List[dict] = []
     for a in [str(x).lower() for x in actions]:
-        cls, appr = ACTION.get(a, ("read_only", ""))
+        cls, appr = ACTION.get(a, ("mutating", "human approval (action not in the SKILL.md table)"))
         items.append({"action": a, "classification": cls, "approvals": appr})
     mutating = [x for x in items if x["classification"] == "mutating"]
     scope_change = [x for x in items if x["action"] == "modify_scope_active"]
@@ -108,7 +108,12 @@ def main() -> int:
             print(f"error: {exc}", file=sys.stderr); return 2
     else:
         raw = "" if sys.stdin.isatty() else sys.stdin.read()
-        t = json.loads(raw) if raw.strip() else {}
+        try:
+            t = json.loads(raw) if raw.strip() else {}
+        except json.JSONDecodeError as exc:
+            print(f"error: stdin is not valid JSON: {exc}", file=sys.stderr); return 2
+    if not isinstance(t, dict):
+        print("error: input must be a JSON object", file=sys.stderr); return 2
     p = analyse(t, args.input); code = p.pop("_exit", 0)
     print(json.dumps(p, indent=2) if args.output == "json" else f"red-team-planner: severity={p['severity']}")
     return code

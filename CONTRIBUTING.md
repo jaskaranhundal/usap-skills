@@ -22,10 +22,10 @@ Bug bounty and offensive techniques belong in [usap-bugbounty](https://github.co
 
 ## Skill package structure
 
-Every agent is a directory named by its slug:
+Every skill is a directory named by its slug, inside one of the 12 domain directories. Never place one at the repo root.
 
 ```
-<slug>/
+<domain>/<slug>/
   SKILL.md                              # LLM system prompt + YAML frontmatter
   README.md                             # Human-readable description
   references/
@@ -45,28 +45,26 @@ Every agent is a directory named by its slug:
 
 ## SKILL.md frontmatter
 
-Use this exact frontmatter template. All fields are required.
+Start from `templates/skill-template.md`. These fields are required, and
+`tools/validate_skill.py` checks them:
 
 ```yaml
 ---
 name: <slug>
-agent_slug: <slug>
-agent_id: <next available integer>
-level: L1|L2|L3|L4
-plane: work|board
-phase: mvp|phase1|phase2
-ttl: 300
-approval_required: false
-mutating_intents: []
-can_execute: false
-providers: [anythingllm, ollama, mock]
-required_invoke_role: soc_analyst
-required_approver_role: soc_lead
-input_schema: schemas/input/<slug>.yaml
-output_schema: schemas/output/<slug>.yaml
-runtime_contract: agents/<slug>.yaml
+description: USAP agent skill for <Title>. Use for <one-line purpose>.
+license: MIT
+metadata:
+  version: "1.0.0"
+  author: USAP Team
+  category: usap-detection    # allowed values: standards/frontmatter-spec.md
+  updated: YYYY-MM-DD
+  agent_slug: "<slug>"        # must match name and the directory
 ---
 ```
+
+Optional framework mappings (`mitre_attack`, `nist_csf`, `owasp_top10` and others) and the
+invocation-control fields that L3 and L4 skills need are described in
+[`standards/frontmatter-spec.md`](standards/frontmatter-spec.md).
 
 **Level guide:**
 
@@ -77,11 +75,9 @@ runtime_contract: agents/<slug>.yaml
 | L3 | SOC / Analyst | threat-hunting, secrets-exposure, containment-advisor |
 | L4 | Technical / Tool | identity-access-risk, endpoint-os-security, tool-execution-broker |
 
-**Intent classification:**
-
-- `mutating_intents: []` — agent only recommends (read_only), no human approval needed
-- `mutating_intents: [credential_operation]` — agent can recommend key rotation/revocation, requires approval
-- `mutating_intents: [policy_change, network_change, device_config_change, remediation_action]` — other mutating categories
+**Mutating intents:** a skill that only recommends or analyses needs no approval. A skill that can
+recommend a credential, policy, network, device-configuration or remediation change must be L4, state
+the rule in its Intent Classification section, and set `human_approval_required: true` in that output.
 
 ---
 
@@ -149,28 +145,37 @@ Every agent README must include:
 5. **Works with** — upstream/downstream agents
 6. **Standalone use** — copy-paste command
 
-See `secrets-exposure/README.md` for a reference example.
+See `detection/secrets-exposure/README.md` for a reference example.
 
 ---
 
 ## Adding a new agent — step by step
 
-### 1. Pick the next available agent_id
+### 1. Pick a domain and an unused slug
 
 ```bash
-# Check the highest existing agent_id across all SKILL.md files
-grep -r "^agent_id:" */SKILL.md | awk -F: '{print $3}' | sort -n | tail -1
+# Existing slugs, by domain
+ls -d */*/SKILL.md
 ```
 
-### 2. Create the directory
+Slugs are lowercase and hyphenated, with at most four words. See `standards/naming-conventions.md`.
+
+### 2. Create the package
 
 ```bash
-mkdir my-new-agent
+D=<domain>/my-new-agent
+mkdir -p $D/references $D/assets/templates $D/expected_outputs $D/scripts
+cp templates/skill-template.md $D/SKILL.md
+touch $D/README.md $D/references/workflow.md $D/assets/templates/output-template.json \
+      $D/expected_outputs/sample_output.json $D/scripts/my-new-agent_tool.py
 ```
+
+If `git status` does not list `references/workflow.md`, an ignore rule is hiding it: add it with
+`git add -f $D/references/workflow.md`.
 
 ### 3. Write SKILL.md
 
-Copy the frontmatter template. Write the body following the structure above.
+Fill in the template and write the body following the structure above.
 
 The minimum viable SKILL.md body must include:
 - Identity section
@@ -183,28 +188,24 @@ The minimum viable SKILL.md body must include:
 
 Use the template from step above.
 
-### 5. Create required files
-
-```bash
-mkdir -p my-new-agent/references my-new-agent/assets/templates my-new-agent/expected_outputs my-new-agent/scripts
-touch my-new-agent/references/workflow.md
-touch my-new-agent/assets/templates/output-template.json
-touch my-new-agent/expected_outputs/sample_output.json
-touch my-new-agent/scripts/my-new-agent_tool.py
-```
-
-### 6. Write references/workflow.md
+### 5. Write references/workflow.md
 
 Document the step-by-step analysis workflow for a human analyst performing this task manually.
 The SKILL.md Reasoning Procedure mirrors this workflow for the LLM.
 
-### 7. Write expected_outputs/sample_output.json
+### 6. Write expected_outputs/sample_output.json
 
-A realistic LLM output for a representative input. Should include all required output contract fields:
-`action`, `rationale`, `requires_approval`, `approver_roles`, `summary`, `key_findings`,
-`recommendation`, `intent_type`, `confidence`, `evidence_references`, `timestamp_utc`.
+A realistic output for a representative input, with all 11 fields of the
+[output contract](standards/output-contract.md): `agent_slug`, `intent_type`, `action`, `rationale`,
+`confidence`, `severity`, `key_findings`, `evidence_references`, `next_agents`,
+`human_approval_required` and `timestamp_utc`. At least one evidence reference must resolve
+(`local://`, `https://`, `s3://` or `mcp:`). Check it with:
 
-### 8. Register in the USAP platform (separate step)
+```bash
+python3 tools/output_contract.py $D/expected_outputs/sample_output.json
+```
+
+### 7. Register in the USAP platform (separate step)
 
 After your PR here is merged, open a follow-up PR in [usap](https://github.com/jaskaranhundal/usap) to:
 - Add the agent manifest to `agents/<slug>.yaml`
@@ -218,7 +219,7 @@ After your PR here is merged, open a follow-up PR in [usap](https://github.com/j
 Before opening a PR, verify:
 
 ```
-[ ] SKILL.md frontmatter uses the standard format (all required fields present)
+[ ] python3 tools/validate_skill.py <domain>/<slug> passes
 [ ] agent_slug in frontmatter matches directory name
 [ ] agent_slug in frontmatter matches the body text (search for agent_slug value)
 [ ] Runtime Contract line present: ../../agents/<slug>.yaml
@@ -244,10 +245,22 @@ Before opening a PR, verify:
 
 ## Submitting a PR
 
-1. Fork this repo
+1. Fork this repo and start from the `dev` branch
 2. Create a branch: `git checkout -b feat/my-new-agent` or `fix/agent-slug-improvement`
 3. Make your changes
-4. Open a PR against `main` with:
+4. Regenerate the files built from the skills, and commit the result:
+
+   ```bash
+   python3 scripts/sync_all.py
+   python3 tools/emit_platforms.py --target agents
+   python3 tools/framework_extractor.py --emit all
+   python3 tools/sync_plugin.py
+   python3 tools/build_index.py
+   for m in lite pro full; do python3 shared/scripts/bundle_usap.py bundle --mode $m; done
+   ```
+
+5. Run the checks listed in the pull request template
+6. Open a PR against `dev` (maintainers promote `dev` to `main`) with:
    - Title: `feat: add <slug> agent` or `improve: <slug> — <what changed>`
    - Description: what the agent does and why it belongs in this library
 
@@ -297,7 +310,7 @@ tools: [Read, Write, Bash, Grep, Glob]
 
 From `agents/security/cs-my-agent.md`, reference skills via:
 ```bash
-../../<slug>/scripts/<slug>_tool.py
+../../<domain>/<slug>/scripts/<slug>_tool.py
 ```
 
 ### Agent Quality Checklist

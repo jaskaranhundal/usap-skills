@@ -20,9 +20,12 @@ python scripts/security-roadmap-planner_tool.py \
   --compliance-input compliance.json \
   --output json
 
-# Validate with sample output
+# Reproduce expected_outputs/sample_output.json from the recorded inputs
 python scripts/security-roadmap-planner_tool.py \
-  --input expected_outputs/sample_output.json --output json
+  --input ../../tests/fixtures/security-roadmap-planner-input.json \
+  --risk-input ../../tests/fixtures/security-roadmap-planner-risk.json \
+  --compliance-input ../../tests/fixtures/security-roadmap-planner-compliance.json \
+  --output json
 ```
 
 ## Priority Scoring

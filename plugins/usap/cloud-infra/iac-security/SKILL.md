@@ -6,7 +6,7 @@ metadata:
   version: "2.0.0"
   author: USAP Team
   category: usap-devsecops
-  updated: 2026-09-04
+  updated: 2026-12-28
   agent_slug: "iac-security"
 compatibility: "Requires the IaC source tree on disk (Terraform / CloudFormation / Kubernetes manifests / Helm charts). Read-only static analysis."
 allowed-tools: "checkov tfsec trivy kube-bench semgrep"
@@ -120,7 +120,7 @@ subjects:
 ## Compliance Framework Mapping
 | Control | CIS AWS | CIS K8s | NIST 800-53 | PCI DSS |
 |---------|---------|---------|------------|---------|
-| Encryption at rest | 2.1.1 | 3.1.2 | SC-28 | 3.4 |
+| Encryption at rest | 2.1.1 | 3.1.2 | SC-28 | 3.5.1 |
 | Least privilege IAM | 1.1-1.22 | 5.1.1 | AC-6 | 7.1 |
 | Network segmentation | 5.1-5.6 | 5.2.1 | SC-7 | 1.1 |
 | Audit logging | 3.1-3.14 | 3.2.1 | AU-2 | 10.1 |

@@ -26,21 +26,21 @@
       "Error responses for payment failures described without sanitization requirement — information disclosure risk"
     ],
     "missing_controls": [
-      "PCI DSS Req 3.4: Render PAN unreadable anywhere it is stored — no tokenization or encryption described",
-      "PCI DSS Req 6.2: Protect all system components from known vulnerabilities — no patch management process mentioned",
+      "PCI DSS Req 3.5.1: Render PAN unreadable anywhere it is stored — no tokenization or encryption described",
+      "PCI DSS Req 6.3.3: Protect all system components from known vulnerabilities — no patch management process mentioned",
       "PCI DSS Req 7: Restrict access to system components and cardholder data — no RBAC design present",
       "PCI DSS Req 10: Log and monitor all access to system components and cardholder data — no audit logging requirement stated"
     ],
     "compliance_gaps": [
       {
         "framework": "PCI DSS",
-        "requirement": "Req 3.4 — Render PAN unreadable",
+        "requirement": "Req 3.5.1 — Render PAN unreadable",
         "gap": "Plaintext PAN storage described in Section 6.1",
         "recommended_control": "Implement tokenization (e.g., Stripe Token) or AES-256 field encryption"
       },
       {
         "framework": "PCI DSS",
-        "requirement": "Req 6.6 — Protect public-facing web applications",
+        "requirement": "Req 6.4.2 — Protect public-facing web applications",
         "gap": "No WAF or application security control described for payment API",
         "recommended_control": "Add WAF requirement and input validation requirement to security section"
       }
@@ -48,7 +48,7 @@
   },
   "key_findings": [
     "CRITICAL: Admin endpoint /api/admin/users described without authentication — T1190 applicable",
-    "CRITICAL: Cardholder data stored without tokenization — PCI DSS Req 3.4 violation, T1005 applicable",
+    "CRITICAL: Cardholder data stored without tokenization — PCI DSS Req 3.5.1 violation, T1005 applicable",
     "CRITICAL: TLS version not specified for PAN transmission — T1040 applicable",
     "HIGH: Rate limiting absent from payment API — DoS and credential stuffing vector",
     "HIGH: 4 PCI DSS control requirements have no matching design controls"
@@ -71,6 +71,10 @@
       "source_document": "payment-platform-prd.md",
       "location": "Section 6.3 — Third-Party Integration",
       "detail": "Payment processor integration described without TLS version requirement or certificate pinning."
+    },
+    {
+      "source": "local://appsec-devsecops/security-requirements-review/SKILL.md",
+      "ref": "document classification and MITRE ATT&CK mapping tables"
     }
   ],
   "next_agents": ["risk-threat-modeling", "compliance-mapping"],

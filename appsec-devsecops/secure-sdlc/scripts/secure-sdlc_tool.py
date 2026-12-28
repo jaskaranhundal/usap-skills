@@ -107,7 +107,12 @@ def main() -> int:
             print(f"error: {exc}", file=sys.stderr); return 2
     else:
         raw = "" if sys.stdin.isatty() else sys.stdin.read()
-        t = json.loads(raw) if raw.strip() else {}
+        try:
+            t = json.loads(raw) if raw.strip() else {}
+        except json.JSONDecodeError as exc:
+            print(f"error: stdin is not valid JSON: {exc}", file=sys.stderr); return 2
+    if not isinstance(t, dict):
+        print("error: input must be a JSON object", file=sys.stderr); return 2
     p = analyse(t, args.input); code = p.pop("_exit", 0)
     print(json.dumps(p, indent=2) if args.output == "json" else f"secure-sdlc: level={p.get('level')} severity={p['severity']}")
     return code
