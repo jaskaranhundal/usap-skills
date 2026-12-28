@@ -1,9 +1,9 @@
 {
   "schema_version": "1",
-  "generated_at_utc": "2026-09-05T09:01:15Z",
+  "generated_at_utc": "2026-12-28T09:50:22Z",
   "repository": "github.com/jaskaranhundal/usap-skills",
-  "usap_version": "1.15.0",
-  "total_skills": 81,
+  "usap_version": "1.17.0",
+  "total_skills": 89,
   "total_agents": 13,
   "total_domains": 12,
   "domains": [
@@ -60,6 +60,14 @@
       "level": null,
       "category": "usap-appsec-devsecops",
       "frontmatter_path": "appsec-devsecops/finding-triage/SKILL.md"
+    },
+    {
+      "name": "mobile-app-security",
+      "domain": "appsec-devsecops",
+      "description": "USAP agent skill for Mobile App Security. Use for reviewing an Android or iOS app before release: manifest, network config, Info.plist, token storage, exported components, deep links and embedded keys.",
+      "level": null,
+      "category": "usap-appsec-devsecops",
+      "frontmatter_path": "appsec-devsecops/mobile-app-security/SKILL.md"
     },
     {
       "name": "patch-candidate",
@@ -214,12 +222,28 @@
       "frontmatter_path": "detection/detection-engineering/SKILL.md"
     },
     {
+      "name": "malware-triage",
+      "domain": "detection",
+      "description": "USAP agent skill for Malware Triage. Use for a first, static look at a suspicious file: real type, hashes, scripts and macros, reputation and sandbox results, and whether to isolate the device.",
+      "level": null,
+      "category": "usap-detection",
+      "frontmatter_path": "detection/malware-triage/SKILL.md"
+    },
+    {
       "name": "network-exposure",
       "domain": "detection",
       "description": "USAP agent skill for Network Exposure. Use for Identify network segmentation and exposure weaknesses.",
       "level": null,
       "category": "usap-infrastructure",
       "frontmatter_path": "detection/network-exposure/SKILL.md"
+    },
+    {
+      "name": "phishing-triage",
+      "domain": "detection",
+      "description": "USAP agent skill for Phishing Triage. Use for triaging a reported email or message: forged senders, look-alike domains, QR and device codes, payment fraud, and what to do after a click.",
+      "level": null,
+      "category": "usap-detection",
+      "frontmatter_path": "detection/phishing-triage/SKILL.md"
     },
     {
       "name": "secrets-exposure",
@@ -350,6 +374,14 @@
       "frontmatter_path": "governance/vulnerability-management/SKILL.md"
     },
     {
+      "name": "active-directory-security",
+      "domain": "identity-access",
+      "description": "USAP agent skill for Active Directory Security. Use for reviewing on-premises Active Directory: Kerberoasting, delegation, certificate templates, replication rights and relay, or signs of takeover.",
+      "level": null,
+      "category": "usap-identity-access",
+      "frontmatter_path": "identity-access/active-directory-security/SKILL.md"
+    },
+    {
       "name": "cryptography-key-management",
       "domain": "identity-access",
       "description": "USAP agent skill for Cryptography & Key Management. Govern crypto posture, audit key lifecycle, enforce rotation policies, and detect weak or exposed cryptographic material.",
@@ -380,6 +412,14 @@
       "level": null,
       "category": "usap-governance",
       "frontmatter_path": "identity-access/insider-physical-risk/SKILL.md"
+    },
+    {
+      "name": "saas-oauth-risk",
+      "domain": "identity-access",
+      "description": "USAP agent skill for SaaS and OAuth Access Risk. Use for reviewing third-party app grants and integration tokens, vendor token theft, or takeover through help-desk resets and device codes.",
+      "level": null,
+      "category": "usap-identity-access",
+      "frontmatter_path": "identity-access/saas-oauth-risk/SKILL.md"
     },
     {
       "name": "pentest-reporting",
@@ -422,12 +462,28 @@
       "frontmatter_path": "platform-ai/ai-ethics-governance/SKILL.md"
     },
     {
+      "name": "coding-agent-security",
+      "domain": "platform-ai",
+      "description": "USAP agent skill for Coding Agent Security. Use for checking a repository before an AI coding agent opens it, and your own: instruction files, hooks, settings, and CI workflows that run agents.",
+      "level": null,
+      "category": "usap-platform-ai",
+      "frontmatter_path": "platform-ai/coding-agent-security/SKILL.md"
+    },
+    {
       "name": "guardrail",
       "domain": "platform-ai",
       "description": "USAP agent skill for Guardrail. Enforce approval gates, RBAC role policies, intent_type boundaries, and safety rules for the USAP control plane.",
       "level": null,
       "category": "usap-control-plane",
       "frontmatter_path": "platform-ai/guardrail/SKILL.md"
+    },
+    {
+      "name": "mcp-server-security",
+      "domain": "platform-ai",
+      "description": "USAP agent skill for MCP Server Security. Use for reviewing MCP servers and tool definitions before or after installation: poisoned or changed tools, missing auth, broad scopes, unapproved servers.",
+      "level": null,
+      "category": "usap-platform-ai",
+      "frontmatter_path": "platform-ai/mcp-server-security/SKILL.md"
     },
     {
       "name": "orchestrator",
@@ -580,6 +636,14 @@
       "level": null,
       "category": "usap-risk-compliance",
       "frontmatter_path": "risk-compliance/compliance-mapping/SKILL.md"
+    },
+    {
+      "name": "cra-incident-reporting",
+      "domain": "risk-compliance",
+      "description": "USAP agent skill for EU Cyber Resilience Act reporting. Use for deciding whether an exploited vulnerability or severe incident in a product must be reported, and by when (24 h, 72 h, final).",
+      "level": null,
+      "category": "usap-risk-compliance",
+      "frontmatter_path": "risk-compliance/cra-incident-reporting/SKILL.md"
     },
     {
       "name": "cyber-insurance",

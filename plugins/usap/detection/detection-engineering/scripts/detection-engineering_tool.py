@@ -41,7 +41,7 @@ TEMPLATES = {
     "T1098.001": {"title": "IAM User Created Then Given Admin Policy", "format": "sigma", "telemetry": ["CloudTrail"],
                   "logic": "eventName=CreateUser followed by eventName=AttachUserPolicy with policyArn contains AdministratorAccess within 5m by the same actor", "level": "critical",
                   "precision": 0.9, "recall": 0.8},
-    "T1562.008": {"title": "CloudTrail Logging Stopped", "format": "sigma", "telemetry": ["CloudTrail"],
+    "T1685.002": {"title": "CloudTrail Logging Stopped", "format": "sigma", "telemetry": ["CloudTrail"],
                   "logic": "eventName in (StopLogging, DeleteTrail); false positives: authorised infrastructure changes (verify with change management)", "level": "critical",
                   "precision": 0.85, "recall": 0.95},
     "T1110": {"title": "Multiple Failed Logins Followed by Success", "format": "sigma", "telemetry": ["Windows Security Log", "SIEM"],
@@ -51,6 +51,8 @@ TEMPLATES = {
                   "logic": "process powershell.exe with -enc/-EncodedCommand where parent in (wmiprvse.exe, winword.exe, excel.exe)", "level": "high",
                   "precision": 0.8, "recall": 0.7},
 }
+# SIEM exports still carry IDs that ATT&CK v19 retired; read them as the replacement.
+RETIRED = {"T1562.008": "T1685.002"}  # attack-id-alias
 # Telemetry Requirements Matrix (target keyword -> required telemetry)
 TELEMETRY_FOR = {"process": ["EDR"], "network": ["NetFlow", "DNS"], "auth": ["Windows Security Log", "CloudTrail", "SIEM"], "cloud": ["CloudTrail", "SIEM"], "memory": ["EDR"]}
 
@@ -75,6 +77,8 @@ def _fidelity(p: Optional[float], r: Optional[float]) -> Dict[str, str]:
 def analyse(target: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
     required = [t for t in (target.get("techniques_required") or []) if isinstance(t, dict) and t.get("technique")]
     rules = [r for r in (target.get("existing_rules") or []) if isinstance(r, dict)]
+    required = [{**t, "technique": RETIRED.get(str(t["technique"]), t["technique"])} for t in required]
+    rules = [{**r, "technique": RETIRED.get(str(r.get("technique")), r.get("technique"))} for r in rules]
     telemetry = {str(t) for t in (target.get("telemetry_available") or [])}
     if not required and not rules:
         return {"agent_slug": SLUG, "intent_type": "analyze", "action": "Supply required techniques and existing rules to review; nothing was provided.",

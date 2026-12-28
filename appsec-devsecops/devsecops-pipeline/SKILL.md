@@ -147,8 +147,7 @@ gate_decision IN [warn, pass]
 
 ## Knowledge Sources
 
-- `references/pipeline_security_standards.md` — Gate policies and tool reference
-- `references/sast_finding_guide.md` — SAST and SCA finding interpretation
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/devsecops-pipeline.yaml

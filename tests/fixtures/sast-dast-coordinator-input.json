@@ -1,5 +1,5 @@
 {"findings":[
- {"tool":"Semgrep","kind":"sast","owasp":"A03","location":"src/reports.py:88","severity":"critical"},
- {"tool":"OWASP ZAP","kind":"dast","owasp":"A03","location":"src/reports.py:88","severity":"critical"},
+ {"tool":"Semgrep","kind":"sast","owasp":"A03:2021","location":"src/reports.py:88","severity":"critical"},
+ {"tool":"OWASP ZAP","kind":"dast","owasp":"A05:2025","location":"src/reports.py:88","severity":"critical"},
  {"tool":"CodeQL","kind":"sast","owasp":"A01","location":"src/invoices.py:12","severity":"high"},
- {"tool":"Snyk","kind":"sca","owasp":"A06","location":"requirements.txt","severity":"medium"}]}
+ {"tool":"Snyk","kind":"sca","owasp":"A03:2025","location":"requirements.txt","severity":"medium"}]}

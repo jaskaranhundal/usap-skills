@@ -4,6 +4,51 @@ All notable changes to USAP are recorded here. Format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+_No unreleased changes yet._
+
+## [1.17.0] — 2026-12-28
+
+### Security
+
+- **Scope checks refuse look-alike targets.** `credential-attacks`, `web-app-pentest` and `web-enumeration` compared host names as text, so with scope `example.com` a password spray against `evilexample.com` was planned and `example.com.attacker.net` was accepted. They now use `shared/scripts/scope_match.py`, which compares label by label.
+- **`bb_scope_enforcer.py` fails closed.** A missing, unreadable or empty scope file used to authorize every target; it now authorizes none. `https://evil.net/x.example.com` no longer matches `*.example.com`, and an exclusion now also blocks URLs on that host and its subdomains. The documented `--target`, `--scope-file` and `--batch` options exist now (the script used to ignore them and wait on stdin). **Behaviour change:** callers that passed no scope file must now pass one.
+- **Tools no longer report on invented data.** Nine tools analysed a built-in example when `--input` was missing. `container-image-scan --image <yours>` even attributed its example CVEs to your image. Example data now needs `--demo`.
+- **Approval checks fail closed.** `guardrail` blocks when a recommendation is incomplete or unreadable, `tool-execution-broker` accepts only a literal `true` for each check, and the red-team tools treat unknown actions and unnamed environments as unsafe.
+
+### Changed
+
+- **The plugin is self-contained.** It shipped 58 of 81 skills and 6 of 13 agents and pointed at files that exist only in a checkout. `tools/sync_plugin.py` now generates the whole payload: every skill with its scripts and references, 12 agents, and the shared files they use, with a note that tells Claude where the plugin is installed. `/usap:README` is gone: it was a documentation file that had become a command.
+- **OWASP Top 10:2025.** Skills labelled 2025 used the 2021 list. Categories, CWE lists and conversion from 2021 codes now live in `shared/scripts/owasp_top10.py`, and findings that carry a CWE deduplicate across scanners on different editions.
+- **MITRE ATT&CK v20.2.** Coverage was measured against v16. Retired technique IDs are replaced and the tactic list matches the current matrix.
+
+### Fixed
+
+- **Agent commands that could not run or had nothing to analyse.** Five agents called skill tools with options that do not exist (`--playbook`, `--ioc`, `--coverage-map` and others), and 139 commands passed no input. They now pass `--input`. The same is corrected in 149 places in the domain guides.
+- **`.gitignore` hid the skills' own `references/` folders.** The rule was meant for a scratch folder at the repository root.
+- **Outdated law in `regulatory-horizon`.** Cyber Resilience Act reporting applies since 11 September 2026, not 2027; AI Act high-risk dates moved to December 2027 and August 2028; NIS2 has a final report after one month; the HIPAA and UK entries are current.
+- **`finding-triage` confirmed findings without proof.** It called a finding `confirmed` when the quoted text was still on the line. It now needs a stated attacker path, impact and checked protections; otherwise the finding is `suspected`.
+- **Nine skills pointed at files that never existed**, and `/usap:run` listed domains that do not exist and left out three that do.
+
+- **Unreadable input is an error.** 58 tools could turn a missing or broken input file into an ordinary result; they now fail with a message. The tools still to be converted are listed in `tools/fail_closed_test.py`.
+- **PCI DSS references** use version 4 requirement numbers.
+
+### Added
+
+- **`platform-ai/mcp-server-security`** reviews MCP servers and their tool definitions: poisoned or changed tools, missing authentication, broad scopes, unpinned packages, unapproved servers.
+- **`identity-access/saas-oauth-risk`** ranks third-party app grants and tokens in SaaS tenants, and finds the takeover sequence after a help-desk reset or device-code sign-in.
+- **`detection/phishing-triage`** triages a reported message from the original `.eml` or a description, and puts what the user already did first.
+- **`detection/malware-triage`** takes a first, static look at a suspicious file. It never runs the file, and calls it malicious only with a named source for that hash or several damaging behaviours.
+- **`platform-ai/coding-agent-security`** checks what a repository or workflow can make an AI coding agent do: poisoned instruction files, hooks, unsafe settings, and CI triggers that outsiders control.
+- **`identity-access/active-directory-security`** reviews an exported Active Directory inventory and orders the fixes.
+- **`appsec-devsecops/mobile-app-security`** reviews Android and iOS configuration before release, by OWASP MASVS group.
+- **`tests/live/`** holds 30 cases and the answers of two live models with and without the skills.
+- **`risk-compliance/cra-incident-reporting`** decides whether an event must be reported under the EU Cyber Resilience Act, and computes each deadline.
+- **Gates for the above.** `tools/skill_tools_test.py` checks that no tool gives a verdict without input and that every documented option exists. `tools/plugin_payload_test.py` runs the plugin from a copy outside the repository, `tools/validate_attack_ids.py` rejects retired technique IDs, and `tools/shared_modules_test.py` covers scope and OWASP handling.
+
+## [1.16.0] — 2026-10-12
+
+The plugin manifests of this release still said 1.15.0, so installed plugins were not offered an update. 1.17.0 delivers both.
+
 ### Added
 
 - **De-stub risk-compliance tools** — all seven now ship real analysis tools, taking the repository to zero stub tools. `cyber-insurance` flags coverage gaps and denial-trigger exclusions; `enterprise-risk-assessment` tiers scenarios by FAIR Annual Loss Expectancy; `internal-audit-assurance` tests the control-plane audit dimensions and maps failures to ISO 27001 / SOC 2 / PCI-DSS / GDPR; `privacy-dpia` checks lawful basis, the Art. 35 DPIA requirement and data-subject rights; `quantum-security-readiness` tiers assets for post-quantum migration; `regulatory-horizon` flags applicable regulations the organization is not ready for; `risk-threat-modeling` classifies threats by STRIDE and scores them by likelihood × impact.
@@ -17,7 +62,11 @@ All notable changes to USAP are recorded here. Format follows [Keep a Changelog]
 - **Identity & Access cluster de-stubbed (4 skills).** cryptography-key-management (approved/deprecated/forbidden algorithm and TLS tables, key rotation), data-security-classification (4-tier scheme with handling controls and under-protection flags), identity-access-risk (IAM anomaly table, blast radius, gated credential operations), insider-physical-risk (weighted behavioral indicators and high-risk periods with an HR/Legal co-approval guardrail). Fixtures, samples and manifest rows added.
 - **Detection cluster de-stubbed (5 skills).** behavioral-analytics (UEBA anomaly categories and new-behavior weights), threat-intelligence (IOC taxonomy, ATT&CK mapping, threat-actor assessment), network-exposure (port/firewall/segmentation/egress-IoC classification), telemetry-signal-quality (event normalisation and data-source health), deception-honeypot (deception asset plan by attacker objective). Fixtures, samples and manifest rows added.
 - **Governance reporting cluster de-stubbed (8 skills).** findings-tracker (composite risk score, SLA and escalation matrices, closed-without-verification detection), metrics-reporting (KPIs vs targets with business translation), security-posture-score (weighted domain composite with trend), ciso-brief-generator (board brief on the Headline/So-What/Doing/Ask framework, approval-gated), knowledge-management (precedent search and risk-acceptance conflict detection), security-architecture (eight-criterion SAR plus Zero-Trust maturity gap register), security-awareness (human-risk KPIs and high-risk segments), security-policy-control (policy implementability and CIS control coverage). Each ships a fixture, a recorded sample and a manifest row proven by tests/run_fixtures.py.
+- **Plugin mirror** gained 26 skills that existed in source but were not shipped.
 
+### Changed
+
+- **Security contact.** Reports go through GitHub private vulnerability reporting.
 
 ## [1.15.0] — 2026-09-05
 
@@ -390,7 +439,9 @@ Phase 1 is read-only discovery + load. Phase 2 — already scoped — turns this
 - Apache 2.0 license.
 - Tagged at commit `4e7622b`.
 
-[Unreleased]: https://github.com/jaskaranhundal/usap-skills/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/jaskaranhundal/usap-skills/compare/v1.17.0...HEAD
+[1.17.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.16.0...v1.17.0
+[1.16.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.12.0...v1.13.0

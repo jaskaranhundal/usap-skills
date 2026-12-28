@@ -67,33 +67,34 @@ CSF_ALIGNMENT = MAPPINGS_ROOT / "nist-csf" / "csf-alignment.md"
 # anchors prevent false positives from longer identifiers.
 TID_RE = re.compile(r"\bT\d{4}(?:\.\d{3})?\b")
 
-# MITRE ATT&CK Enterprise tactics in kill-chain order with v16
+# MITRE ATT&CK Enterprise tactics in kill-chain order with v20.2
 # technique-count denominators. Counts are pinned manually because the
 # extractor is stdlib-only and never reaches the live MITRE TAXII feed.
 # Update alongside ``NAVIGATOR_ATTACK_VERSION`` when bumping the ATT&CK
 # version pin. "Other / ICS" catches T0xxx (ICS ATT&CK) and any T-ID not
 # in TID_TO_TACTICS so the report stays honest about uncategorised IDs.
 TACTIC_DEFS: List[Tuple[str, str, int]] = [
-    ("TA0043", "Reconnaissance", 10),
-    ("TA0042", "Resource Development", 8),
-    ("TA0001", "Initial Access", 10),
-    ("TA0002", "Execution", 14),
-    ("TA0003", "Persistence", 20),
+    ("TA0043", "Reconnaissance", 12),
+    ("TA0042", "Resource Development", 9),
+    ("TA0001", "Initial Access", 11),
+    ("TA0002", "Execution", 22),
+    ("TA0003", "Persistence", 22),
     ("TA0004", "Privilege Escalation", 13),
-    ("TA0005", "Defense Evasion", 43),
-    ("TA0006", "Credential Access", 17),
-    ("TA0007", "Discovery", 32),
+    ("TA0005", "Stealth", 31),
+    ("TA0112", "Defense Impairment", 18),
+    ("TA0006", "Credential Access", 18),
+    ("TA0007", "Discovery", 34),
     ("TA0008", "Lateral Movement", 9),
     ("TA0009", "Collection", 17),
-    ("TA0011", "Command and Control", 16),
-    ("TA0010", "Exfiltration", 9),
-    ("TA0040", "Impact", 14),
+    ("TA0011", "Command and Control", 18),
+    ("TA0010", "Exfiltration", 10),
+    ("TA0040", "Impact", 15),
     ("OTHER", "Other / ICS / Uncategorised", 0),
 ]
 
 # Parent technique -> list of tactic IDs it belongs to. Subtechniques
 # inherit their parent's tactic set, so only parent T-IDs are listed.
-# Sourced from ATT&CK v16 enterprise-attack.json; pinned manually because
+# Sourced from ATT&CK v20.2 enterprise-attack.json; pinned manually because
 # the extractor never reaches the live MITRE TAXII feed.
 TID_TO_TACTICS: Dict[str, List[str]] = {
     "T1003": ["TA0006"],
@@ -123,31 +124,31 @@ TID_TO_TACTICS: Dict[str, List[str]] = {
     "T1203": ["TA0002"],
     "T1210": ["TA0008"],
     "T1218": ["TA0005"],
-    "T1222": ["TA0005"],
-    "T1484": ["TA0004", "TA0005"],
+    "T1222": ["TA0112"],
+    "T1484": ["TA0004", "TA0112"],
     "T1486": ["TA0040"],
     "T1530": ["TA0009"],
     "T1547": ["TA0003", "TA0004"],
-    "T1548": ["TA0004", "TA0005"],
-    "T1550": ["TA0005", "TA0008"],
+    "T1548": ["TA0004"],
+    "T1550": ["TA0008"],
     "T1552": ["TA0006"],
-    "T1556": ["TA0003", "TA0005", "TA0006"],
-    "T1562": ["TA0005"],
+    "T1556": ["TA0003", "TA0006", "TA0112"],
     "T1563": ["TA0008"],
     "T1565": ["TA0040"],
     "T1566": ["TA0001"],
     "T1567": ["TA0010"],
-    "T1574": ["TA0003", "TA0004", "TA0005"],
+    "T1574": ["TA0002", "TA0005"],
     "T1590": ["TA0043"],
     "T1592": ["TA0043"],
     "T1619": ["TA0007"],
+    "T1685": ["TA0112"],
 }
 
 # MITRE Navigator schema version USAP pins to. Bumping requires a manual
 # review of the json shape (some keys move between minor versions).
 NAVIGATOR_LAYER_VERSION = "4.5"
 NAVIGATOR_TOOL_VERSION = "4.9.5"
-NAVIGATOR_ATTACK_VERSION = "16"
+NAVIGATOR_ATTACK_VERSION = "20"
 
 
 def _iter_skill_paths() -> List[Path]:
@@ -450,7 +451,7 @@ def _attack_per_tactic_md(att_entries: List[Tuple[str, str, List[str]]]) -> str:
         f"- Tactics surveyed: **{len(TACTIC_DEFS) - 1}** Enterprise "
         "(plus an `OTHER` bucket for ICS / unmapped IDs)",
         "",
-        "Bars are scaled against MITRE ATT&CK v16 Enterprise technique "
+        "Bars are scaled against MITRE ATT&CK v20.2 Enterprise technique "
         "counts (parent techniques only — subtechniques roll up to their "
         "parent for the denominator).",
         "",
@@ -500,10 +501,10 @@ def _attack_per_tactic_md(att_entries: List[Tuple[str, str, List[str]]]) -> str:
         "for `T\\d{4}(\\.\\d{3})?` patterns.",
         "- The two sources are deduplicated per skill before counting.",
         "- Tactic membership is taken from the pinned `TID_TO_TACTICS` "
-        "table in `tools/framework_extractor.py` (ATT&CK v16). Update "
+        "table in `tools/framework_extractor.py` (ATT&CK v20.2). Update "
         "that table when bumping `NAVIGATOR_ATTACK_VERSION`.",
         "- Denominators are parent-technique counts from MITRE ATT&CK "
-        "v16 Enterprise; subtechniques roll up to their parent so a "
+        "v20.2 Enterprise; subtechniques roll up to their parent so a "
         "skill citing both `T1078` and `T1078.004` still counts as one "
         "covered parent.",
         "",

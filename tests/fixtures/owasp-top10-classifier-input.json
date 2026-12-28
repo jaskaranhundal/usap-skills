@@ -1,0 +1,13 @@
+{
+  "description": "Endpoint /api/v1/profile accepts PUT from unauthenticated origin (CSRF token absent); allows path traversal via the 'next' query parameter.",
+  "cwe_id": "CWE-639",
+  "cvss_score": 6.2,
+  "source": "scanner",
+  "evidence": [
+    {
+      "source": "scanner",
+      "ref": "owasp-zap://alert/12871",
+      "quote": "Endpoint /api/v1/profile accepts PUT from unauthenticated origin (CSRF token absent)"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "agent_slug": "security-roadmap-planner",
+  "intent_type": "advise",
+  "action": "Implement the 12-month security program roadmap as prioritized below",
+  "rationale": "Roadmap derived from posture score 58, enterprise risk ALE 2750000, and 2 compliance gap(s). All 6 initiative(s) are traceable to a specific gap or risk finding.",
+  "confidence": 0.9,
+  "severity": "informational",
+  "key_findings": [
+    "6 initiatives identified across 2 quarters",
+    "Q1 quick wins (3 initiatives): Remediate SOC 2 gap: CC6.1 logical access, Remediate PCI DSS gap: Requirement 1.3 network acc"
+  ],
+  "evidence_references": [
+    {
+      "source": "local://tests/fixtures/security-roadmap-planner-input.json",
+      "ref": "roadmap input"
+    },
+    {
+      "source": "local://tests/fixtures/security-roadmap-planner-risk.json",
+      "ref": "roadmap input"
+    },
+    {
+      "source": "local://tests/fixtures/security-roadmap-planner-compliance.json",
+      "ref": "roadmap input"
+    },
+    {
+      "source": "local://governance/security-roadmap-planner/SKILL.md",
+      "ref": "prioritization and quarter assignment rules"
+    }
+  ],
+  "roadmap_items": [
+    {
+      "initiative": "Remediate SOC 2 gap: CC6.1 logical access",
+      "addresses_gap": "Compliance gap in SOC 2 — CC6.1 logical access",
+      "gap_source": "compliance",
+      "risk_reduction_score": 55,
+      "investment_band": "S",
+      "owner_role": "Compliance Officer",
+      "success_metric": "SOC 2 gap closed; control CC6.1 logical access implemented",
+      "regulatory_deadline": "2027-03-31",
+      "priority_score": 55.0,
+      "quarter": "Q1"
+    },
+    {
+      "initiative": "Remediate PCI DSS gap: Requirement 1.3 network access to the cardholder data environment",
+      "addresses_gap": "Compliance gap in PCI DSS — Requirement 1.3 network access to the cardholder data environment",
+      "gap_source": "compliance",
+      "risk_reduction_score": 55,
+      "investment_band": "S",
+      "owner_role": "Compliance Officer",
+      "success_metric": "PCI DSS gap closed; control Requirement 1.3 network access to the cardholder data environment implemented",
+      "regulatory_deadline": "2027-06-30",
+      "priority_score": 55.0,
+      "quarter": "Q1"
+    },
+    {
+      "initiative": "Mitigate Ransomware via unpatched VPN appliances",
+      "addresses_gap": "ALE $2,400,000 exceeds risk appetite $500,000",
+      "gap_source": "enterprise_risk",
+      "risk_reduction_score": 100,
+      "investment_band": "L",
+      "owner_role": "CISO",
+      "success_metric": "ALE reduced below risk appetite threshold of $500,000",
+      "priority_score": 25.0,
+      "quarter": "Q1"
+    },
+    {
+      "initiative": "Improve detection security domain coverage",
+      "addresses_gap": "detection posture score 38/100 — below 65 threshold",
+      "gap_source": "posture_score",
+      "risk_reduction_score": 40,
+      "investment_band": "M",
+      "owner_role": "Security Manager",
+      "success_metric": "detection domain score >= 65 by end of assigned quarter",
+      "priority_score": 20.0,
+      "quarter": "Q2"
+    },
+    {
+      "initiative": "Improve identity-access security domain coverage",
+      "addresses_gap": "identity-access posture score 52/100 — below 65 threshold",
+      "gap_source": "posture_score",
+      "risk_reduction_score": 19,
+      "investment_band": "S",
+      "owner_role": "Security Manager",
+      "success_metric": "identity-access domain score >= 65 by end of assigned quarter",
+      "priority_score": 19.0,
+      "quarter": "Q2"
+    },
+    {
+      "initiative": "Improve cloud-infra security domain coverage",
+      "addresses_gap": "cloud-infra posture score 61/100 — below 65 threshold",
+      "gap_source": "posture_score",
+      "risk_reduction_score": 6,
+      "investment_band": "S",
+      "owner_role": "Security Manager",
+      "success_metric": "cloud-infra domain score >= 65 by end of assigned quarter",
+      "priority_score": 6.0,
+      "quarter": "Q2"
+    }
+  ],
+  "investment_summary": {
+    "Q1": {
+      "initiatives": 3,
+      "bands": [
+        "S",
+        "L"
+      ]
+    },
+    "Q2": {
+      "initiatives": 3,
+      "bands": [
+        "M",
+        "S"
+      ]
+    },
+    "Q3": {
+      "initiatives": 0,
+      "bands": []
+    },
+    "Q4": {
+      "initiatives": 0,
+      "bands": []
+    },
+    "backlog": {
+      "initiatives": 0,
+      "bands": []
+    }
+  },
+  "data_availability": {
+    "posture_score": true,
+    "enterprise_risk": true,
+    "compliance_gaps": true
+  },
+  "data_notes": [],
+  "next_agents": [
+    "ciso-brief-generator",
+    "metrics-reporting"
+  ],
+  "human_approval_required": false,
+  "timestamp_utc": "2026-12-28T12:00:00Z"
+}

@@ -56,7 +56,7 @@ TIMELINES = {
         (5, "accessible services mapped", "T1619"),
         (10, "backdoor IAM user and access key created", "T1098.001"),
         (15, "S3 and Secrets Manager exfiltration started", "T1530"),
-        (25, "CloudTrail logging disabled", "T1562.008"),
+        (25, "CloudTrail logging disabled", "T1685.002"),
         (45, "bulk data export complete", "T1530"),
     ],
     "github_pat": [

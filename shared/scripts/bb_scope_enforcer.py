@@ -7,6 +7,15 @@ Reads a scope YAML (or JSON) file, validates the target against in_scope /
 out_of_scope rules, checks CIDR ranges, wildcard domains, and returns a
 ScopeResult indicating whether passive and/or active tools are authorized.
 
+Fails closed: a missing or unreadable scope file, or one without in_scope rules,
+authorizes nothing. In-scope rules are exact ("example.com" is that host only,
+"*.example.com" its subdomains); out-of-scope rules also cover subdomains. A rule
+with a path covers that path and everything below it.
+
+Usage (command line):
+    python3 shared/scripts/bb_scope_enforcer.py --target app.example.com --scope-file scope.json
+    cat targets.txt | python3 shared/scripts/bb_scope_enforcer.py --scope-file scope.json --batch
+
 Usage (from other pre_analysis scripts):
     from bb_scope_enforcer import enforce_scope, can_run_active_tools, ScopeViolation
 
@@ -15,21 +24,24 @@ Usage (from other pre_analysis scripts):
         # print passive-only result and exit
         sys.exit(0)
 
-stdin:  (optional) SecurityFact JSON — only used when run standalone for testing
-stdout: (standalone only) JSON ScopeResult
-exit:   0 = in scope, 1 = out of scope (standalone test)
+stdin:  SecurityFact JSON when neither --target nor --batch is given
+stdout: JSON verdict (one per line with --batch)
+exit:   0 = every target in scope, 1 = at least one is not
 """
 
 from __future__ import annotations
 
+import argparse
 import ipaddress
 import json
-import os
-import re
+import posixpath
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from urllib.parse import unquote, urlsplit
+
+from scope_match import host_of
 
 
 # ── ScopeResult dataclass ─────────────────────────────────────────────────────
@@ -72,7 +84,7 @@ def _load_scope_file(scope_file: str) -> Dict[str, Any]:
             path = cwd_path
 
     if not path.exists():
-        # Return permissive defaults so tools can still run without a scope file
+        # No rules: enforce_scope() then refuses every target
         return {
             "program": "unknown",
             "platform": "private",
@@ -86,78 +98,57 @@ def _load_scope_file(scope_file: str) -> Dict[str, Any]:
 
     content = path.read_text(encoding="utf-8")
 
-    # Try YAML first, fall back to JSON
+    # JSON first (stdlib), then YAML when pyyaml is installed
+    data: Any = None
     try:
-        import yaml  # type: ignore
-        return yaml.safe_load(content) or {}
-    except ImportError:
-        pass
-
-    try:
-        return json.loads(content)
+        data = json.loads(content)
     except json.JSONDecodeError:
-        return {}
+        try:
+            import yaml  # type: ignore
+            data = yaml.safe_load(content)
+        except ImportError:
+            print("bb_scope_enforcer: a YAML scope file needs pyyaml; use JSON instead. "
+                  "Refusing every target.", file=sys.stderr)
+        except yaml.YAMLError:
+            print("bb_scope_enforcer: the scope file is not valid JSON or YAML. "
+                  "Refusing every target.", file=sys.stderr)
+    return data if isinstance(data, dict) else {}
 
 
 # ── Matching helpers ──────────────────────────────────────────────────────────
 
-def _normalize(value: str) -> str:
-    """Strip scheme, trailing slashes, lowercase."""
-    v = value.strip().lower()
-    v = re.sub(r"^https?://", "", v)
-    v = v.rstrip("/")
-    return v
-
-
-def _wildcard_match(pattern: str, target: str) -> bool:
-    """
-    Match wildcard domain patterns (e.g. *.example.com).
-    Does NOT support glob patterns beyond leading asterisk.
-    """
-    pattern = _normalize(pattern)
-    target = _normalize(target)
-
-    if pattern == target:
-        return True
-
-    if pattern.startswith("*."):
-        suffix = pattern[2:]  # e.g. "example.com"
-        # target must end with .suffix — the bare suffix itself is NOT a match
-        if target == suffix:
-            return False
-        if target.endswith("." + suffix):
-            return True
-        return False
-
-    return False
-
-
-def _cidr_match(cidr_str: str, target: str) -> bool:
-    """Return True if target is an IP address inside cidr_str."""
+def _path_of(value: str) -> str:
+    """URL path with escapes and dot segments resolved; "/" when there is none."""
     try:
-        network = ipaddress.ip_network(cidr_str, strict=False)
-        addr = ipaddress.ip_address(_normalize(target))
-        return addr in network
+        path = urlsplit(value if "://" in value else f"//{value}").path
     except ValueError:
+        return "/"
+    return posixpath.normpath("/" + unquote(path).lstrip("/"))
+
+
+def _matches(rule: str, target: str, cover_subdomains: bool) -> bool:
+    rule, host = str(rule).strip(), host_of(target)
+    if not rule or not host:
         return False
+    try:
+        return ipaddress.ip_address(host) in ipaddress.ip_network(rule, strict=False)
+    except ValueError:
+        pass  # not an address against an address range: compare as names
+    allowed = host_of(rule)
+    base = allowed[2:] if allowed.startswith("*.") else allowed
+    if not base:
+        return False
+    if allowed.startswith("*."):
+        host_ok = host.endswith("." + base)  # the bare domain itself is not a match
+    else:
+        host_ok = host == base or (cover_subdomains and host.endswith("." + base))
+    rule_path = _path_of(rule)
+    return host_ok and (rule_path == "/" or (_path_of(target) + "/").startswith(rule_path + "/"))
 
 
-def _matches_any(rules: List[str], target: str) -> Optional[str]:
-    """
-    Return the first rule that matches target (wildcard or CIDR or exact).
-    Returns None if no match.
-    """
-    target_n = _normalize(target)
-    for rule in rules:
-        rule_n = _normalize(rule)
-        # CIDR check (only if rule looks like an IP network)
-        if "/" in rule_n and re.match(r"^\d{1,3}\.\d{1,3}", rule_n):
-            if _cidr_match(rule_n, target_n):
-                return rule
-        # Wildcard / exact match
-        if _wildcard_match(rule_n, target_n):
-            return rule
-    return None
+def _matches_any(rules: Optional[List[str]], target: str, cover_subdomains: bool = False) -> Optional[str]:
+    """First rule that covers target (exact host, wildcard, CIDR or path), or None."""
+    return next((r for r in rules or [] if _matches(r, target, cover_subdomains)), None)
 
 
 # ── Tier comparison ───────────────────────────────────────────────────────────
@@ -209,15 +200,12 @@ def enforce_scope(fact: Dict[str, Any]) -> ScopeResult:
     vdp_only: bool = bool(scope_data.get("vdp_only", False))
 
     # 1. Check explicit out_of_scope first (hard block)
-    oos_match = _matches_any(out_of_scope_rules, target)
+    oos_match = _matches_any(out_of_scope_rules, target, cover_subdomains=True)
     if oos_match:
         raise ScopeViolation(target, oos_match)
 
-    # 2. Check in_scope (soft miss if no rules defined → allow)
-    if in_scope_rules:
-        matched_rule = _matches_any(in_scope_rules, target)
-    else:
-        matched_rule = "(no scope rules — open scope)"
+    # 2. Check in_scope. No rules means nothing is authorized.
+    matched_rule = _matches_any(in_scope_rules, target)
 
     return ScopeResult(
         in_scope=matched_rule is not None,
@@ -263,8 +251,8 @@ def not_in_scope_result(target: str, agent: str) -> Dict[str, Any]:
         "agent": agent,
         "findings": [],
         "message": (
-            f"Target '{target}' is not listed in the in_scope rules. "
-            "Add it to the program scope file to enable testing."
+            f"Target '{target}' is not covered by any in_scope rule, so no tools may run. "
+            "Check that the scope file exists and that the program authorizes this target."
         ),
     }
 
@@ -285,28 +273,16 @@ def passive_only_result(target: str, agent: str, passive_findings: Any = None) -
     }
 
 
-# ── Standalone test entry point ───────────────────────────────────────────────
+# ── Command line ──────────────────────────────────────────────────────────────
 
-def main() -> int:
-    try:
-        raw = sys.stdin.read()
-        fact: Dict[str, Any] = json.loads(raw) if raw.strip() else {}
-    except json.JSONDecodeError:
-        fact = {}
-
+def _verdict(fact: Dict[str, Any]) -> Dict[str, Any]:
     try:
         scope = enforce_scope(fact)
     except ScopeViolation as e:
-        result = out_of_scope_result(e.target, e.rule, "bb_scope_enforcer")
-        print(json.dumps(result, indent=2))
-        return 1
-
+        return out_of_scope_result(e.target, e.rule, "bb_scope_enforcer")
     if not scope.in_scope:
-        result = not_in_scope_result(scope.target, "bb_scope_enforcer")
-        print(json.dumps(result, indent=2))
-        return 1
-
-    result = {
+        return not_in_scope_result(scope.target, "bb_scope_enforcer")
+    return {
         "scope_status": "in_scope",
         "target": scope.target,
         "program": scope.program,
@@ -319,8 +295,30 @@ def main() -> int:
         "vdp_only": scope.vdp_only,
         "restrictions": scope.restrictions,
     }
-    print(json.dumps(result, indent=2))
-    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Check targets against a program scope file.")
+    ap.add_argument("--target", help="host, IP address or URL")
+    ap.add_argument("--scope-file", default="", help="JSON (or YAML) with in_scope and out_of_scope lists")
+    ap.add_argument("--tier", choices=list(_TIER_ORDER), default="passive", help="authorized tool tier")
+    ap.add_argument("--batch", action="store_true", help="read one target per line from stdin")
+    args = ap.parse_args()
+
+    if args.target or args.batch:
+        targets = [t.strip() for t in sys.stdin if t.strip()] if args.batch else [args.target]
+        facts = [{"raw_payload": {"target": t, "scope_file": args.scope_file,
+                                  "tool_authorization_tier": args.tier}} for t in targets]
+    else:
+        try:
+            facts = [json.loads(sys.stdin.read() or "{}")]
+        except json.JSONDecodeError:
+            facts = [{}]
+
+    verdicts = [_verdict(f) for f in facts]
+    for v in verdicts:
+        print(json.dumps(v, indent=None if args.batch else 2))
+    return 0 if verdicts and all(v["scope_status"] == "in_scope" for v in verdicts) else 1
 
 
 if __name__ == "__main__":

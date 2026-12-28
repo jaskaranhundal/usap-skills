@@ -48,13 +48,13 @@ All skill paths are relative from the repository root as `red-team/<slug>/`. For
 
 | Tool | Path | Purpose | Key Args |
 |---|---|---|---|
-| `red-team-planner_tool.py` | `red-team/red-team-planner/scripts/red-team-planner_tool.py` | Engagement phase planning, RoE document generation, scope boundary definition, authorization validation | `--objective`, `--scope-file`, `--duration-days`, `--output` |
-| `red-team-operations_tool.py` | `red-team/red-team-operations/scripts/red-team-operations_tool.py` | Kill chain phase planning, C2 architecture selection, OPSEC profile generation, lateral movement playbook selection | `--phase`, `--opsec-level`, `--c2-type`, `--output` |
-| `safe-exploitation_tool.py` | `red-team/safe-exploitation/scripts/safe-exploitation_tool.py` | Scoped exploitation execution planning, abort condition definition, post-exploitation scope enforcement, footprint minimization | `--target`, `--scope-file`, `--abort-conditions`, `--output` |
-| `continuous-pentesting_tool.py` | `red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py` | BAS result ingestion and prioritization, automated pentest coverage gap analysis, finding deduplication | `--bas-results`, `--framework`, `--priority-threshold`, `--output` |
-| `attack-path-analysis_tool.py` | `red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py` | Lateral movement path enumeration, reachability analysis from a starting node to a target asset, choke point identification | `--source-node`, `--target-asset`, `--topology-file`, `--output` |
-| `ai-red-teaming_tool.py` | `red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py` | AI/ML adversarial test case generation, prompt injection and jailbreak catalog execution, output risk classification | `--model-endpoint`, `--test-type`, `--attack-catalog`, `--output` |
-| `security-research_tool.py` | `red-team/security-research/scripts/security-research_tool.py` | CVE research workflow, PoC scope validation, vulnerability reproduction environment setup, disclosure timeline generation | `--cve-id`, `--target-version`, `--disclosure-deadline`, `--output` |
+| `red-team-planner_tool.py` | `red-team/red-team-planner/scripts/red-team-planner_tool.py` | Engagement phase planning, RoE document generation, scope boundary definition, authorization validation | `--input`, `--output json` |
+| `red-team-operations_tool.py` | `red-team/red-team-operations/scripts/red-team-operations_tool.py` | Kill chain phase planning, C2 architecture selection, OPSEC profile generation, lateral movement playbook selection | `--input`, `--output json` |
+| `safe-exploitation_tool.py` | `red-team/safe-exploitation/scripts/safe-exploitation_tool.py` | Scoped exploitation execution planning, abort condition definition, post-exploitation scope enforcement, footprint minimization | `--input`, `--output json` |
+| `continuous-pentesting_tool.py` | `red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py` | BAS result ingestion and prioritization, automated pentest coverage gap analysis, finding deduplication | `--input`, `--output json` |
+| `attack-path-analysis_tool.py` | `red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py` | Lateral movement path enumeration, reachability analysis from a starting node to a target asset, choke point identification | `--input`, `--output json` |
+| `ai-red-teaming_tool.py` | `red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py` | AI/ML adversarial test case generation, prompt injection and jailbreak catalog execution, output risk classification | `--input`, `--output json` |
+| `security-research_tool.py` | `red-team/security-research/scripts/security-research_tool.py` | CVE research workflow, PoC scope validation, vulnerability reproduction environment setup, disclosure timeline generation | `--input`, `--output json` |
 
 All tools accept `--help` for full usage and `--output json` for machine-readable output.
 
@@ -309,17 +309,13 @@ python red-team/<slug>/scripts/<tool>.py --help
 Examples:
 
 ```bash
-python red-team/red-team-planner/scripts/red-team-planner_tool.py \
-  --scope-file ./scope.json --duration-days 14 --output json
+python red-team/red-team-planner/scripts/red-team-planner_tool.py --input input.json --output json
 
-python red-team/safe-exploitation/scripts/safe-exploitation_tool.py \
-  --target 10.1.2.3 --scope-file ./scope.json --output json
+python red-team/safe-exploitation/scripts/safe-exploitation_tool.py --input input.json --output json
 
-python red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py \
-  --source-node 10.1.2.3 --target-asset db-prod-01 --topology-file ./topology.json --output json
+python red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --input input.json --output json
 
-python red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py \
-  --model-endpoint https://api.internal/v1/chat --test-type prompt-injection --output json
+python red-team/ai-red-teaming/scripts/ai-red-teaming_tool.py --input input.json --output json
 ```
 
 ---

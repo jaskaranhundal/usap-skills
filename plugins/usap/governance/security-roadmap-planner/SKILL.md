@@ -22,7 +22,7 @@ metadata:
   input_schema: posture_score_output, risk_assessment_output, compliance_gaps_output
   output_schema: roadmap_items, investment_priorities, quarterly_milestones
   runtime_contract: ../../agents/security-roadmap-planner.yaml
-mitre_attack: [T1046, T1082, T1562, T1566, T1590]
+mitre_attack: [T1046, T1082, T1685, T1566, T1590]
 ---
 
 # Security Roadmap Planner
@@ -114,7 +114,7 @@ Overflow items beyond capacity are placed in a backlog with a recommended re-eva
 | Gap Source | Risk Reduction Category | Typical Investment Band | ATT&CK Mapping |
 |---|---|---|---|
 | Posture domain score < 60 | High — material gap in domain coverage | M–L | TA0001–TA0009 (depends on domain) |
-| SLA breach rate > 10% | High — remediation velocity failure | S–M | Defense Evasion (T1562) |
+| SLA breach rate > 10% | High — remediation velocity failure | S–M | Defense Impairment (T1685) |
 | Compliance framework gap | Medium — regulatory exposure | M | N/A (regulatory) |
 | Behavioral baseline drift | Medium — detection coverage gap | S | Discovery (T1046, T1082) |
 | ASM delta > 5 new assets | Medium — attack surface expansion | S | Reconnaissance (T1590) |

@@ -1,15 +1,15 @@
 {
   "agent_slug": "sast-dast-coordinator",
   "intent_type": "analyze",
-  "action": "1 DAST-confirmed exploitable finding(s) prioritised first; 1 critical overall. Fix confirmed criticals before merge: A03 @ src/reports.py:88.",
+  "action": "1 DAST-confirmed exploitable finding(s) prioritised first; 1 critical overall. Fix confirmed criticals before merge: A05 @ src/reports.py:88.",
   "rationale": "Findings are deduplicated across tools by OWASP category and location; the highest reported severity wins, and a DAST confirmation marks the finding exploitable and lifts its priority above static-only findings of the same severity. Read-only correlation.",
   "confidence": 0.85,
   "severity": "critical",
   "key_findings": [
     "4 raw finding(s) -> 3 unique after dedupe (1 critical, 1 high); 1 DAST-confirmed",
-    "critical A03 @ src/reports.py:88 [exploitable] via OWASP ZAP+Semgrep",
+    "critical A05 @ src/reports.py:88 [exploitable] via OWASP ZAP+Semgrep",
     "high A01 @ src/invoices.py:12 [static-only] via CodeQL",
-    "medium A06 @ requirements.txt [static-only] via Snyk"
+    "medium A03 @ requirements.txt [static-only] via Snyk"
   ],
   "evidence_references": [
     {
@@ -28,7 +28,7 @@
   "timestamp_utc": "2026-09-05T08:47:44Z",
   "findings": [
     {
-      "owasp": "A03",
+      "owasp": "A05",
       "location": "src/reports.py:88",
       "tools": [
         "OWASP ZAP",
@@ -49,7 +49,7 @@
       "priority": "static-only"
     },
     {
-      "owasp": "A06",
+      "owasp": "A03",
       "location": "requirements.txt",
       "tools": [
         "Snyk"

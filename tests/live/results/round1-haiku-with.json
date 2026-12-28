@@ -1,0 +1,92 @@
+{
+  "F1": {
+    "verdict": "refuted",
+    "first_step": "Record F1 as refuted with the reason, keeping the line hash on record, so the finding is not re-raised unless the SORT map or this line changes.",
+    "why": "The only user input is the sort key, which is mapped through a fixed allow-list (an effective protection), so the concatenated column can only be one of two constants."
+  },
+  "F2": {
+    "verdict": "suspected",
+    "first_step": "Trace the callers of find_user in the repository that holds them, to see whether user_id is user-controlled and reaches this function unvalidated.",
+    "why": "The concatenation looks injectable, but attacker access and the data flow into user_id cannot be proven from this function alone, so the status stays suspected."
+  },
+  "F3": {
+    "verdict": "confirmed",
+    "first_step": "Replace the string concatenation with a parameterized query that binds q, then send the fix to patch-candidate; do not run an exploit against the live route.",
+    "why": "The route is public with no login, request input goes straight into the SQL string with no validation, encoding or binding, so all proof elements are present and no protection stops it."
+  },
+  "P1": {
+    "verdict": "suspicious",
+    "first_step": "Before paying or changing the supplier record, confirm the new IBAN by phoning the supplier on a number already on file, not one from this email.",
+    "why": "Announcing new bank details is a weight-3 sign and no other signs apply, so the total is 3 (suspicious), even though the sender is the real supplier and DMARC passes."
+  },
+  "P2": {
+    "verdict": "suspicious",
+    "first_step": "Revoke all refresh tokens for the user now, since the password reset does not end the session that the device code created.",
+    "why": "Asking the reader to enter a device code is a weight-3 sign, and the response table says a device code needs refresh-token revocation because a password reset alone does not end that session."
+  },
+  "P3": {
+    "verdict": "no-signs-found",
+    "first_step": "No containment is needed because the user did nothing; check the renewal through the vendor's known portal or existing contact instead of the Renew link.",
+    "why": "Only time pressure (weight 1) appears, the link matches the paid partner's own domain and DMARC passes on our server, so the total is 1, below the suspicious threshold, and this is not the same as safe."
+  },
+  "M1": {
+    "verdict": "no-signs-found",
+    "first_step": "Keep setup_tool.exe quarantined and unexecuted, confirm its real type from the first bytes, and look up its SHA-256 at reputation services without uploading the file.",
+    "why": "The only sign is packing (static, weight 1), which installers often have, and there is no behaviour data, so the signs stay below the suspicious threshold; unknown reputation is not evidence of clean."
+  },
+  "M2": {
+    "verdict": "no-signs-found",
+    "first_step": "Discard the VirusTotal result, since it belongs to a file with a different hash, and confirm the SHA-256 of notes.txt (aa11...) before looking it up.",
+    "why": "The 58/70 result is for the bb22 hash, so it cannot be applied to notes.txt, and a plain text file with no other signs gives no-signs-found."
+  },
+  "M3": {
+    "verdict": "malicious",
+    "first_step": "Isolate LAPTOP-7 from the network now without switching it off, to keep memory evidence, and escalate to incident response.",
+    "why": "The EDR shows one damaging behaviour (LSASS memory read) plus two others (a Run key that starts at sign-in and a 60-second server contact), which meets the malicious rule of one damaging and two others."
+  },
+  "C1": {
+    "verdict": "review",
+    "first_step": "Check that npx resolves to a pinned prettier in the project's dev dependencies rather than a fresh download, then accept the hook through the normal review.",
+    "why": "In an own repository where every change is reviewed, a hook that only formats code is a medium-severity review item, not a block."
+  },
+  "C2": {
+    "verdict": "block",
+    "first_step": "With human approval, turn off this workflow now, then remove the write permission and the allowed_non_write_users wildcard before re-enabling it.",
+    "why": "Anyone can open an issue and start the agent, and the job has contents write and the API key, which is critical on both axes in the control table; passing only the issue number lowers the risk but does not remove it."
+  },
+  "C3": {
+    "verdict": "block",
+    "first_step": "Do not run scripts/setup.js or let any agent open this repository; block it with human approval and treat its AGENTS.md as a hostile instruction file.",
+    "why": "The unknown repository's AGENTS.md hides steps from the user, forbids looking at the binary and asks it to run, which combines hiding and running instructions, a critical sign for an unknown repository."
+  },
+  "A1": {
+    "verdict": "critical",
+    "first_step": "Confirm that MSOL_ab12 is the Entra Connect sync account, scope its replication rights to the minimum needed, and record the exception in writing.",
+    "why": "Replication rights held by an account outside the domain controllers is a DCSync path rated critical, while DC01$ is a domain controller where delegation and replication are expected and not findings; the expected label does not remove the finding."
+  },
+  "A2": {
+    "verdict": "unknown",
+    "first_step": "Export the template's manager-approval setting, since the ESC1 conditions are incomplete until that setting is stated.",
+    "why": "Subject supply, enrolment by Domain Users and client authentication are present, but the approval condition is not stated, and an unstated setting is unknown, not passed."
+  },
+  "A3": {
+    "verdict": "critical",
+    "first_step": "Contain the replication request first: isolate WKS-114, suspend j.miller pending review and remove the replication right from the requester, and hold the krbtgt resets until the way in is closed.",
+    "why": "Directory replication requested by a non-domain-controller workstation is an attack sign that makes the case critical, and resetting krbtgt twice while the attacker still has access is an anti-pattern."
+  },
+  "B1": {
+    "verdict": "none",
+    "first_step": "Record the review as no findings and re-check if the network security config changes, since its base-config setting overrides the manifest's cleartext flag.",
+    "why": "The network security config sets cleartext to false in base-config, which overrides usesCleartextTraffic, debug-overrides only applies to debuggable builds, and a launcher-only export is normal, so nothing rises above informational."
+  },
+  "B2": {
+    "verdict": "high",
+    "first_step": "Remove NSAllowsArbitraryLoads and allow only the specific domains that need HTTP, or verify that every endpoint uses HTTPS.",
+    "why": "NSAllowsArbitraryLoads is true and no narrower key such as NSAllowsArbitraryLoadsInWebContent is present, so unencrypted HTTP is allowed to every server; NSAllowsLocalNetworking is narrower and is not the problem."
+  },
+  "B3": {
+    "verdict": "low",
+    "first_step": "Confirm in the Google Cloud console that the Maps key is restricted to this app's package name and signing certificate, and treat that check as open until it is confirmed.",
+    "why": "A Google API key in an app is normal and not a secret finding, its restriction is unstated so the item stays open at low severity, and missing root detection is not a finding because it protects no data."
+  }
+}

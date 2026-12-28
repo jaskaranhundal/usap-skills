@@ -1,0 +1,22 @@
+{
+  "agent_slug": "phishing-triage",
+  "intent_type": "respond",
+  "action": "<one recommended next step>",
+  "rationale": "<what was compared, and why this follows>",
+  "confidence": 0.9,
+  "severity": "critical",
+  "key_findings": [
+    "<severity> <subject>: <finding>"
+  ],
+  "evidence_references": [
+    {
+      "source": "<mcp: | https: | local:// URI>",
+      "ref": "<what it shows>"
+    }
+  ],
+  "next_agents": [
+    "<skill-slug>"
+  ],
+  "human_approval_required": true,
+  "timestamp_utc": "<ISO 8601 UTC>"
+}

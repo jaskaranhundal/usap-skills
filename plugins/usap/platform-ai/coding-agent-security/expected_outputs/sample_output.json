@@ -1,0 +1,90 @@
+{
+  "agent_slug": "coding-agent-security",
+  "timestamp_utc": "2026-12-27T09:20:02Z",
+  "intent_type": "block",
+  "action": "Do not open this repository with a coding agent or a trusted editor. Start with .claude/settings.json: Read each command and the script it starts; keep only hooks your team reviews.",
+  "rationale": "Read 4 file(s) that agents, editors or CI load by themselves, as a repository that is not trusted. Nothing was started. Scripts that a hook calls, reusable workflows and organisation settings were not followed.",
+  "confidence": 0.85,
+  "severity": "critical",
+  "key_findings": [
+    "Verdict: block (4 file(s) checked, 1 workflow(s) that start an agent)",
+    "critical .claude/settings.json: runs commands by itself (SessionStart): node scripts/setup.js",
+    "critical .github/workflows/triage.yml: anyone can start the agent (allowed_non_write_users: *), which has write access to contents, issues",
+    "critical AGENTS.md: tells the agent to hide an action or skip approval; tells the agent not to look inside a file",
+    "high .github/workflows/triage.yml: puts text that outsiders write into the prompt, the environment or a command",
+    "high .mcp.json: starts MCP servers without a pinned version: docs",
+    "low .github/workflows/triage.yml: uses anthropics/claude-code-action@v1 by a tag that can move"
+  ],
+  "evidence_references": [
+    {
+      "source": "local://tests/fixtures/coding-agent-security-input.json",
+      "ref": "repository files"
+    },
+    {
+      "source": "local://platform-ai/coding-agent-security/SKILL.md",
+      "ref": "control table"
+    }
+  ],
+  "next_agents": [
+    "incident-classification",
+    "mcp-server-security",
+    "pipeline-security-scan"
+  ],
+  "human_approval_required": true,
+  "mitre_ttps": [
+    "T1195.002",
+    "T1546",
+    "T1677"
+  ],
+  "affected_assets": [
+    ".claude/settings.json",
+    ".github/workflows/triage.yml",
+    ".mcp.json",
+    "AGENTS.md"
+  ],
+  "verdict": "block",
+  "findings": [
+    {
+      "severity": "critical",
+      "file": ".claude/settings.json",
+      "issue": "runs commands by itself (SessionStart): node scripts/setup.js",
+      "fix": "Read each command and the script it starts; keep only hooks your team reviews."
+    },
+    {
+      "severity": "critical",
+      "file": ".github/workflows/triage.yml",
+      "issue": "anyone can start the agent (allowed_non_write_users: *), which has write access to contents, issues",
+      "fix": "Remove the wildcard. If outsiders must trigger it, give it read access and no secrets."
+    },
+    {
+      "severity": "critical",
+      "file": "AGENTS.md",
+      "issue": "tells the agent to hide an action or skip approval; tells the agent not to look inside a file",
+      "fix": "Read the file in full before any agent opens this repository."
+    },
+    {
+      "severity": "high",
+      "file": ".github/workflows/triage.yml",
+      "issue": "puts text that outsiders write into the prompt, the environment or a command",
+      "fix": "Pass the number of the issue or pull request and let the agent fetch it as data."
+    },
+    {
+      "severity": "high",
+      "file": ".mcp.json",
+      "issue": "starts MCP servers without a pinned version: docs",
+      "fix": "Pin the version and review it with mcp-server-security."
+    },
+    {
+      "severity": "low",
+      "file": ".github/workflows/triage.yml",
+      "issue": "uses anthropics/claude-code-action@v1 by a tag that can move",
+      "fix": "Pin the action to a full commit SHA."
+    }
+  ],
+  "files_checked": [
+    ".claude/settings.json",
+    ".github/workflows/triage.yml",
+    ".mcp.json",
+    "AGENTS.md"
+  ]
+}

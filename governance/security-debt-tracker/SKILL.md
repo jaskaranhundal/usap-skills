@@ -27,7 +27,7 @@ user-invocable: true
 allowed-tools: "Read Grep Glob"
 disallowed-tools: "Bash(rm:*) Bash(sudo:*)"
 context: inherit
-mitre_attack: [T1068, T1547, T1562]
+mitre_attack: [T1068, T1547, T1685]
 ---
 
 # Security Debt Tracker
@@ -127,7 +127,7 @@ Positive accumulation_rate means debt is growing. Negative means debt is being r
 |---|---|---|---|
 | Critical findings in critical_debt | Critical | Immediate escalation to cs-security-analyst | All tactics — unmitigated critical vulns enable full kill chain |
 | High findings in critical_debt | High | Route to vulnerability-management for expedited patching | Exploitation for Privilege Escalation (T1068) |
-| SLA breach rate > 20% across all findings | High | Program-level intervention; escalate to ciso-brief-generator | Defense Evasion (T1562) — systematic patch gaps |
+| SLA breach rate > 20% across all findings | High | Program-level intervention; escalate to ciso-brief-generator | Defense Impairment (T1685) — systematic patch gaps |
 | Accumulation rate > 5 net new/week | Medium | Capacity review; route to cs-security-program-manager for program adjustment | Persistence (T1547) — growing attack surface |
 | Overdue medium findings only | Medium | findings-tracker follow-up; no reactive escalation needed | N/A |
 | All findings current; accumulation <= 0 | Informational | Clean digest; document scope and coverage | N/A |

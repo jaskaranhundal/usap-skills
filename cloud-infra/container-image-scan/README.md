@@ -79,7 +79,7 @@ cat container-image-scan/SKILL.md
 Or run the bundled tool directly:
 
 ```bash
-python container-image-scan/scripts/container-image-scan_tool.py --output json
+python container-image-scan/scripts/container-image-scan_tool.py --demo --output json
 python container-image-scan/scripts/container-image-scan_tool.py --image registry.example.com/acme/api:latest --scanner grype --output table
 ```
 

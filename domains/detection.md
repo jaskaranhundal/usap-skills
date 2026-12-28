@@ -7,6 +7,8 @@ Skills in this domain focus on identifying adversary presence, monitoring teleme
 | Slug | Level | Description |
 |---|---|---|
 | `threat-hunting` | L3 | Hypothesis-driven, IOC-driven, and anomaly-driven threat hunting with 4 built-in playbooks |
+| `phishing-triage` | L3 | Triages reported messages: forged senders, look-alike domains, QR and device codes, payment fraud, and the first step after a click |
+| `malware-triage` | L3 | First static look at a suspicious file: real type, hashes, macros and scripts, reputation, and whether to isolate the device |
 | `secrets-exposure` | L4 | Credential exposure analysis: 15 secret types, entropy scoring, blast radius, attacker timeline |
 | `behavioral-analytics` | L3 | UEBA: entity risk scoring, insider threat pattern detection, account takeover identification |
 | `telemetry-signal-quality` | L3 | Assesses telemetry data quality, dedup confidence, normalization errors, data source health |
@@ -26,7 +28,8 @@ threat-intelligence → threat-hunting → behavioral-analytics → incident-cla
 - Initial Access (TA0001)
 - Execution (TA0002)
 - Persistence (TA0003)
-- Defense Evasion (TA0005)
+- Stealth (TA0005)
+- Defense Impairment (TA0112)
 - Discovery (TA0007)
 - Lateral Movement (TA0008)
 - Collection (TA0009)

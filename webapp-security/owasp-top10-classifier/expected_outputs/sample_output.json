@@ -6,8 +6,8 @@
   "confidence": 0.78,
   "severity": "medium",
   "key_findings": [
-    "A01 (Broken access control): top match — score 0.78",
-    "A05 (Security misconfiguration): secondary — score 0.32",
+    "A01 (Broken Access Control): top match — score 0.78",
+    "A02 (Security Misconfiguration): secondary — score 0.32",
     "Caller-provided CWE-639 corroborates A01"
   ],
   "evidence_references": [

@@ -10,7 +10,7 @@ metadata:
   agent_slug: "cloud-security-posture"
 compatibility: "Requires read access to AWS / Azure / GCP control plane (IAM, EC2/Compute, S3/Blob/GCS, KMS, CloudTrail / Activity Log). No mutation."
 allowed-tools: "aws-cli az-cli gcloud checkov"
-mitre_attack: [T1530, T1078.004, T1562.008, T1133]
+mitre_attack: [T1530, T1078.004, T1685.002, T1133]
 ---
 
 # Cloud Security Posture

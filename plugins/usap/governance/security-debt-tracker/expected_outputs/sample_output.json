@@ -1,0 +1,59 @@
+{
+  "agent_slug": "security-debt-tracker",
+  "intent_type": "analyze",
+  "action": "Immediately route critical_debt findings to cs-security-analyst and ciso-brief-generator",
+  "rationale": "Security debt analysis of 3 finding(s): 1 current, 1 overdue, 1 critical_debt",
+  "confidence": 0.9,
+  "severity": "critical",
+  "key_findings": [
+    "1 critical/high finding(s) with SLA breached 2x+ — exit code 2",
+    "SLA breach count: 2 (66.7% of total findings)"
+  ],
+  "evidence_references": [
+    {
+      "source": "local://tests/fixtures/security-debt-tracker-input.json",
+      "ref": "findings input"
+    },
+    {
+      "source": "local://governance/security-debt-tracker/SKILL.md",
+      "ref": "SLA reference bands and debt classification table"
+    }
+  ],
+  "debt_summary": {
+    "total_findings": 3,
+    "current_count": 1,
+    "overdue_count": 1,
+    "critical_debt_count": 1,
+    "sla_breach_count": 2,
+    "sla_breach_rate_pct": 66.7,
+    "critical_unmitigated": [
+      {
+        "id": "F-2001",
+        "severity": "critical",
+        "age_days": 45
+      }
+    ],
+    "accumulation_rate": 0.0,
+    "accumulation_direction": "stable"
+  },
+  "debt_buckets": {
+    "current": [
+      "F-2003"
+    ],
+    "overdue": [
+      "F-2002"
+    ],
+    "critical_debt": [
+      "F-2001"
+    ]
+  },
+  "exit_code": 2,
+  "exit_code_meaning": "critical",
+  "next_agents": [
+    "cs-security-analyst",
+    "ciso-brief-generator",
+    "vulnerability-management"
+  ],
+  "human_approval_required": false,
+  "timestamp_utc": "2026-09-05T12:00:00Z"
+}

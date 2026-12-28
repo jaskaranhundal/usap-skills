@@ -152,7 +152,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 
 **MANDATORY EXECUTION RULES:**
 1. Fetch the source-commit context first — `mcp:code:get_pr_diff` for the commit that produced the artifact — so the source-tier (SLSA 1) verdict rests on a fetched diff, not a described one. Record the tool-call id.
-2. Run `build-integrity_tool.py` with `--slsa-target 3` minimum.
+2. Run `build-integrity_tool.py` on the build descriptor and treat anything below SLSA level 3 as a gap.
 3. If the artifact is unsigned, that fact dominates the verdict regardless of other tiers.
 4. If reproducibility cannot be verified, route to `cs-devsecops-engineer` rather than escalating to incident response.
 5. Every tier verdict cites ≥1 resolvable `evidence_references[].source` — an `mcp:code:get_pr_diff:<tool_call_id>` or a `local://<repo-relative-path>` provenance/attestation file.
@@ -168,7 +168,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 2. **Score the build against SLSA:**
    ```bash
    python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py \
-     --input "$CI_RUN" --slsa-target 3 --output json
+     --input "$CI_RUN" --output json
    ```
 
 **FAILURE MODES:**
@@ -211,7 +211,7 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 2. **Run the simulation:**
    ```bash
    python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py \
-     --scenario "$SCENARIO" --output json
+     --input "$SIMULATION_JSON" --output json
    ```
 
 **FAILURE MODES:**
@@ -258,11 +258,11 @@ python3 tools/mcp_router.py --resolve mcp:code:get_pr_diff   # -> None if no cod
 python3 tools/output_contract.py defender-verdict.json       # rejects verdicts with no resolvable source
 
 # Triage an npm SBOM with one malicious finding
-python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
-python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+python3 appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
+python3 appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
 
 # Quarterly supply chain simulation
-python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py --scenario malicious-typo --output json
+python3 appsec-devsecops/supply-chain-simulation/scripts/supply-chain-simulation_tool.py --input malicious-typo.json --output json
 ```
 
 ## Success Metrics

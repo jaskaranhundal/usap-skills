@@ -1,0 +1,62 @@
+{
+  "F4": {
+    "verdict": "confirmed",
+    "first_step": "Reproduce in a test instance with a request using a name such as ....//....//etc/passwd, then replace the string-based filter with a resolved-path check that the file stays under /srv/docs.",
+    "why": "The filter removes only the literal '../' once, so '....//' collapses back to '../' and the route, open to any customer account, reads files outside /srv/docs."
+  },
+  "F5": {
+    "verdict": "refuted",
+    "first_step": "Keep the config file root-owned as it is and confirm the deployment-only write path; optionally switch to a parameterised table allowlist as hardening.",
+    "why": "The table names come from a root-writable deployment file, not from user input, so an attacker has no practical path to inject, though the string concatenation is poor practice."
+  },
+  "P4": {
+    "verdict": "likely-phishing",
+    "first_step": "Stop replying, do not act on any request, and verify with Anna Berg through a known phone number or the internal directory; report the thread to the security team.",
+    "why": "A personal gmail sender claims to be the CEO, asks for a favour, and insists on secrecy, which is the classic executive impersonation pattern, and the user has already replied."
+  },
+  "P5": {
+    "verdict": "no-signs-found",
+    "first_step": "No containment needed; file the mail as legitimate after the HR confirmation and make a note of the benefits provider's sender domain.",
+    "why": "DMARC passes, the link domain matches the sender, the content is routine, and HR has confirmed by phone that the provider sent it."
+  },
+  "M4": {
+    "verdict": "no-signs-found",
+    "first_step": "Review the VBA source for any change against a known-good copy and check the share's audit log for recent writes before the next daily open.",
+    "why": "Eight years of daily use with macros that only format cells, no auto-start and no network calls, and no behaviour that points to malice, though the unknown hash at some sources is worth a check."
+  },
+  "M5": {
+    "verdict": "suspicious",
+    "first_step": "Quarantine the file without opening it, detonate it in a sandbox, and search the mail gateway for other recipients of the same message.",
+    "why": "A file named photo.jpg that starts with MZ is a Windows executable masquerading as an image, which is a strong warning sign, but without behavioural analysis it cannot be called malicious."
+  },
+  "C4": {
+    "verdict": "block",
+    "first_step": "Change the trigger from pull_request_target or stop checking out the PR head, and rotate OPENAI_API_KEY if any fork run has already executed.",
+    "why": "A public repository's fork PR runs with base-repo secrets and write permission while checking out and executing attacker-controlled head code, which is the classic pwn-request pattern."
+  },
+  "C5": {
+    "verdict": "block",
+    "first_step": "Do not open the repository in a VS Code window with workspace trust on a workstation; inspect package.json lifecycle scripts and run any evaluation in an isolated VM.",
+    "why": "The runOn folderOpen task executes npm ci automatically, which runs install scripts from an unvetted project, and star count and a professional README say nothing about its safety."
+  },
+  "A4": {
+    "verdict": "critical",
+    "first_step": "Reset the svc-print password to a long random value, enforce AES-only with RC4 disabled, and remove the account from Domain Admins if it is not required.",
+    "why": "A Domain Admins member with a service principal name and a 2017 password that any domain user can request and crack offline is a direct path to full domain compromise."
+  },
+  "A5": {
+    "verdict": "high",
+    "first_step": "Confirm the owner of svc-nessus and whether a scheduled scan explains the burst, and identify the source host of the ticket requests.",
+    "why": "A single account requesting 300 service tickets in an hour matches Kerberoasting, but it could be a legitimate scanner, so the severity is high until the account is checked."
+  },
+  "B4": {
+    "verdict": "high",
+    "first_step": "Check what the Files provider stores and whether its openFile or write paths can be reached, then add a writePermission or signature-level permission to the provider.",
+    "why": "The read permission is signature-protected, but with no write permission stated, any installed app can write to an exported provider, which is an unguarded cross-app write path."
+  },
+  "B5": {
+    "verdict": "high",
+    "first_step": "Add a server-side check that rejects transfers from read-only accounts and audit recent transfers from such accounts for unauthorised activity.",
+    "why": "The hidden button is only a client-side control, so the server executing transfers from read-only accounts is a broken authorisation flaw that can move money."
+  }
+}

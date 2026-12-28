@@ -106,11 +106,11 @@ Announce discovered documents before proceeding: "Found `<path>` — extracted `
 
 ```bash
 python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py \
-  --ioc "$INDICATOR" --type "$TYPE" --output json
+  --input "$FACT_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --playbook ioc-driven --lookback-days 30 --output json
+  --input "$HUNT_JSON" --output json
 python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
-  --entity "$ENTITY" --baseline-days 14 --output json
+  --input "$BASELINE_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -143,11 +143,11 @@ python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
 
 ```bash
 python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py \
-  --ioc "$INDICATOR" --output json
+  --input "$FACT_JSON" --output json
 python3 detection/threat-hunting/scripts/threat-hunting_tool.py \
-  --playbook hypothesis-driven --output json
+  --input "$HUNT_JSON" --output json
 python3 detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py \
-  --source all --window 24h --output json
+  --input "$TELEMETRY_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -178,7 +178,7 @@ python3 detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool
 
 ```bash
 python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py \
-  --ioc "$INDICATOR" --output json
+  --input "$FACT_JSON" --output json
 ```
 
 **FAILURE MODES:**
@@ -212,9 +212,9 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 ## Integration Examples
 
 ```bash
-python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py --ioc 198.51.100.42 --type ipv4 --output json
-python3 detection/threat-hunting/scripts/threat-hunting_tool.py --playbook hypothesis-driven --output json
-python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --entity user-alice --output json
+python3 detection/threat-intelligence/scripts/threat-intelligence_tool.py --input fact.json --output json
+python3 detection/threat-hunting/scripts/threat-hunting_tool.py --input "$HUNT_JSON" --output json
+python3 detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input user-alice-baseline.json --output json
 ```
 
 ## Success Metrics

@@ -141,7 +141,7 @@ def read_agent_file(agent_md: Path) -> tuple[str, str, str]:
 def discover_tools() -> list[dict]:
     """Find all *_tool.py files in domain directories."""
     tools = []
-    for tool_path in sorted(REPO_ROOT.rglob("scripts/*_tool.py")):
+    for tool_path in sorted(REPO_ROOT.glob("*/*/scripts/*_tool.py")):
         # Skip excluded dirs
         parts = tool_path.parts
         domain = parts[len(REPO_ROOT.parts)] if len(parts) > len(REPO_ROOT.parts) else ""

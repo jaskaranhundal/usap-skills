@@ -225,7 +225,7 @@ Before escalating, verify:
 
 ## Script Reference
 - `scripts/forensics_tool.py`: Timeline reconstruction helper with CloudTrail, EventLog parsers
-- `scripts/chain_of_custody.py`: SHA-256 evidence hash generator and custody log writer
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Validation Checklist
 - [ ] `agent_slug: forensics` in frontmatter

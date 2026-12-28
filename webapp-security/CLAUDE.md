@@ -17,9 +17,9 @@ Subdomains covered:
 
 | Skill | Slug | Primary Tool | Frameworks (frontmatter) |
 |---|---|---|---|
-| webapp-risk-triage | webapp-security/webapp-risk-triage | `webapp-risk-triage_tool.py` | OWASP A01, A03, A05, A07; MITRE T1190 |
+| webapp-risk-triage | webapp-security/webapp-risk-triage | `webapp-risk-triage_tool.py` | OWASP A01, A02, A05, A07; MITRE T1190 |
 | owasp-top10-classifier | webapp-security/owasp-top10-classifier | `owasp-top10-classifier_tool.py` | OWASP A01–A10 (full set) |
-| api-security-posture | webapp-security/api-security-posture | `api-security-posture_tool.py` | OWASP A01, A03, A07; MITRE T1078, T1190 |
+| api-security-posture | webapp-security/api-security-posture | `api-security-posture_tool.py` | OWASP A01, A05, A07; MITRE T1078, T1190 |
 
 All paths are relative from the repository root.
 
@@ -63,7 +63,7 @@ owasp-top10-classifier       (refine OWASP category with confidence)
        |
        +--> [A01/A07 + production exploit]  --> response/incident-classification
        |
-       +--> [A03/A08 + design issue]        --> risk-compliance/risk-threat-modeling
+       +--> [A05/A06/A08 + design issue]    --> risk-compliance/risk-threat-modeling
        |
        +--> [build-time gap]                --> appsec-devsecops/sast-dast-coordinator
 ```
@@ -114,9 +114,9 @@ webapp-security/<slug>/
 Invoke any tool from the repo root:
 
 ```bash
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
-python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --output json
-python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --demo --output json
+python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --demo --output json
+python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --demo --output json
 ```
 
 Each tool emits a USAP 11-field contract payload by default. Pass `--input <finding.json>` to drive the analysis from real data.

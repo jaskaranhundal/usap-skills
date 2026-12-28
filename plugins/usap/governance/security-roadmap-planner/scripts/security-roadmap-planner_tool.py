@@ -15,12 +15,18 @@ Usage:
     --risk-input risk.json \
     --compliance-input compliance.json \
     --output json
+
+Exit codes: 0 roadmap built; 2 an input could not be read (a message on stderr and
+no payload, so a roadmap never silently leaves out data it was given).
 """
 
 import argparse
 import json
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 # Investment band weights (relative cost multiplier for priority scoring)
 INVESTMENT_WEIGHTS = {"S": 1, "M": 2, "L": 4}
@@ -33,13 +39,15 @@ POSTURE_GAP_THRESHOLD = 65
 
 
 def load_json_file(path: str) -> dict:
-    """Load a JSON file safely."""
+    """Load a JSON object, or exit 2 if the file cannot be read as one."""
     try:
-        with open(path, "r") as fh:
-            return json.load(fh)
-    except (FileNotFoundError, json.JSONDecodeError) as exc:
-        print(f"[WARN] Could not load {path}: {exc}", file=sys.stderr)
-        return {}
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("input must be a JSON object")
+        return data
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot read {path}: {exc}", file=sys.stderr)
+        sys.exit(2)
 
 
 def extract_posture_gaps(posture_data: dict) -> list:
@@ -176,7 +184,7 @@ def determine_confidence(has_posture: bool, has_risk: bool, has_compliance: bool
     return 0.40
 
 
-def build_roadmap(posture_data: dict, risk_data: dict, compliance_data: dict) -> dict:
+def build_roadmap(posture_data: dict, risk_data: dict, compliance_data: dict, input_paths: tuple = ()) -> dict:
     """Build the full roadmap output."""
     has_posture = bool(posture_data)
     has_risk = bool(risk_data)
@@ -243,6 +251,16 @@ def build_roadmap(posture_data: dict, risk_data: dict, compliance_data: dict) ->
         f"All {len(roadmap_items)} initiative(s) are traceable to a specific gap or risk finding."
     )
 
+    evidence = []
+    for path in input_paths:
+        try:
+            rel = Path(path).resolve().relative_to(REPO_ROOT).as_posix()
+            evidence.append({"source": f"local://{rel}", "ref": "roadmap input"})
+        except ValueError:  # outside the repository, so not a resolvable local:// source
+            pass
+    evidence.append({"source": "local://governance/security-roadmap-planner/SKILL.md",
+                     "ref": "prioritization and quarter assignment rules"})
+
     return {
         "agent_slug": "security-roadmap-planner",
         "intent_type": "advise",
@@ -251,7 +269,7 @@ def build_roadmap(posture_data: dict, risk_data: dict, compliance_data: dict) ->
         "confidence": confidence,
         "severity": "informational",
         "key_findings": key_findings,
-        "evidence_references": [],
+        "evidence_references": evidence,
         "roadmap_items": roadmap_items,
         "investment_summary": investment_summary,
         "data_availability": {
@@ -294,7 +312,8 @@ def main():
     risk_data = load_json_file(args.risk_input) if args.risk_input else {}
     compliance_data = load_json_file(args.compliance_input) if args.compliance_input else {}
 
-    result = build_roadmap(posture_data, risk_data, compliance_data)
+    input_paths = tuple(p for p in (args.input, args.risk_input, args.compliance_input) if p)
+    result = build_roadmap(posture_data, risk_data, compliance_data, input_paths)
 
     if args.output == "json":
         print(json.dumps(result, indent=2))

@@ -1,0 +1,20 @@
+{
+  "finding_type": "sql_injection",
+  "target_url": "https://example.com/api/v1/orders/<id>",
+  "auth_state": "authenticated",
+  "data_sensitivity": "confidential",
+  "exploit_availability": "public-exploit",
+  "evidence": [
+    {
+      "source": "scanner",
+      "ref": "burp-pro://scan/2891/issue/sqli-1",
+      "quote": "Parameter order_id reflected in error message with PostgreSQL stack trace"
+    },
+    {
+      "source": "siem",
+      "ref": "splunk://search/abc123",
+      "quote": "10x increase in 500-status responses from /api/v1/orders in the 6-hour window"
+    }
+  ],
+  "environment": "production"
+}

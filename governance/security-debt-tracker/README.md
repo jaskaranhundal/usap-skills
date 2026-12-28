@@ -8,11 +8,7 @@ Analyzes aging security findings to surface SLA breach counts, debt accumulation
 
 ```bash
 # Run with sample findings
-python scripts/security-debt-tracker_tool.py --input expected_outputs/sample_output.json --output json
-
-# Pipe findings from findings-tracker
-python ../findings-tracker/scripts/findings-tracker_tool.py --output json \
-  | python scripts/security-debt-tracker_tool.py --output json
+python scripts/security-debt-tracker_tool.py --input ../../tests/fixtures/security-debt-tracker-input.json --output json
 
 # Inline test — critical debt scenario
 echo '{"findings": [{"id": "F-001", "severity": "critical", "age_days": 45, "sla_days": 15}]}' \
@@ -26,7 +22,7 @@ echo "Exit code: $?"  # Expect 2
 |---|---|
 | 0 | Debt stable — no SLA breaches, accumulation rate <= 0 |
 | 1 | Debt accumulating — overdue items present or positive accumulation rate |
-| 2 | Critical debt — critical/high finding with SLA breached 2x or more |
+| 2 | Critical debt — critical/high finding with SLA breached 2x or more. Also returned, with a message on stderr and no payload, when the input cannot be read |
 
 ## Input Schema
 
@@ -46,6 +42,8 @@ echo "Exit code: $?"  # Expect 2
   ]
 }
 ```
+
+Dates without a time zone are read as UTC. The output of `findings-tracker` is not in this format: build each entry from the registry's `finding_id`, `severity` and `opened_utc`.
 
 ## Debt Buckets
 

@@ -1,0 +1,41 @@
+{
+  "active": true,
+  "name": "USAP: Owasp Top10 Classifier",
+  "hubId": "usap-owasp-top10-classifier",
+  "schema": "skill-1.0.0",
+  "version": "1.0.0",
+  "description": "USAP agent skill for OWASP Top 10 2025 classification. Use for mapping a webapp finding description to one or more OWASP Top 10 categories with confidence scoring, so downstream skills can route on a structured taxonomy instead of free text.",
+  "author": "USAP Team",
+  "license": "MIT",
+  "entrypoint": {
+    "file": "handler.js",
+    "params": {
+      "input": {
+        "description": "JSON input for the skill (findings, posture data, etc.)",
+        "type": "string",
+        "required": false
+      }
+    }
+  },
+  "setup_args": {
+    "USAP_REPO_PATH": {
+      "type": "string",
+      "required": true,
+      "input": {
+        "label": "USAP repo path",
+        "description": "Absolute path to your usap-skills repo",
+        "placeholder": "/Users/you/usap-skills"
+      }
+    }
+  },
+  "examples": [
+    {
+      "prompt": "Run the owasp-top10-classifier skill",
+      "call": "{}"
+    },
+    {
+      "prompt": "Analyze with owasp-top10-classifier using this data",
+      "call": "{\"input\": \"{}\"}"
+    }
+  ]
+}

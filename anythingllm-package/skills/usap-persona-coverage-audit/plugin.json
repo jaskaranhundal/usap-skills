@@ -1,0 +1,41 @@
+{
+  "active": true,
+  "name": "USAP: Persona Coverage Audit",
+  "hubId": "usap-persona-coverage-audit",
+  "schema": "skill-1.0.0",
+  "version": "1.0.0",
+  "description": "USAP agent skill for Persona Coverage Audit. Use for measuring which security-relevant sessions carried a recorded USAP persona pass and reporting the uncovered ones.",
+  "author": "USAP Team",
+  "license": "MIT",
+  "entrypoint": {
+    "file": "handler.js",
+    "params": {
+      "input": {
+        "description": "JSON input for the skill (findings, posture data, etc.)",
+        "type": "string",
+        "required": false
+      }
+    }
+  },
+  "setup_args": {
+    "USAP_REPO_PATH": {
+      "type": "string",
+      "required": true,
+      "input": {
+        "label": "USAP repo path",
+        "description": "Absolute path to your usap-skills repo",
+        "placeholder": "/Users/you/usap-skills"
+      }
+    }
+  },
+  "examples": [
+    {
+      "prompt": "Run the persona-coverage-audit skill",
+      "call": "{}"
+    },
+    {
+      "prompt": "Analyze with persona-coverage-audit using this data",
+      "call": "{\"input\": \"{}\"}"
+    }
+  ]
+}

@@ -108,37 +108,40 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 - `../../response/containment-advisor/` — Blast-radius-aware containment strategy
 - `../../response/forensics/` — Legally defensible digital forensics
 - `../../response/zero-day-response/` — Zero-day compensating controls
+- `../../detection/phishing-triage/` — When a phishing message started it: what the user did, and the first step for that
+- `../../detection/malware-triage/` — When there is a suspicious file: verdict, and whether to isolate the device
+- `../../identity-access/active-directory-security/` — When a domain controller, krbtgt or a certificate template is involved
 
 ### Python Tools
 
 1. **Incident Commander Tool**
    - **Purpose:** ICS-model command procedures, SEV1-4 declaration, response track assignment
    - **Path:** `../../response/incident-commander/scripts/incident-commander_tool.py`
-   - **Usage:** `python ../../response/incident-commander/scripts/incident-commander_tool.py --output json`
+   - **Usage:** `python ../../response/incident-commander/scripts/incident-commander_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** SEV declaration, response track activation, regulatory clock start
 
 2. **Incident Classification Tool**
    - **Purpose:** Classifies events into 14 types, assigns severity, identifies false positives
    - **Path:** `../../response/incident-classification/scripts/incident-classification_tool.py`
-   - **Usage:** `python ../../response/incident-classification/scripts/incident-classification_tool.py --output json`
+   - **Usage:** `python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Initial triage, event typing, false positive filtering
 
 3. **Containment Advisor Tool**
    - **Purpose:** Containment strategies for 10 threat types with blast radius assessment
    - **Path:** `../../response/containment-advisor/scripts/containment-advisor_tool.py`
-   - **Usage:** `python ../../response/containment-advisor/scripts/containment-advisor_tool.py --output json`
+   - **Usage:** `python ../../response/containment-advisor/scripts/containment-advisor_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Host isolation, network segmentation, credential revocation decisions
 
 4. **Forensics Tool**
    - **Purpose:** DFRWS six-phase forensic workflow, chain-of-custody, dwell time estimation
    - **Path:** `../../response/forensics/scripts/forensics_tool.py`
-   - **Usage:** `python ../../response/forensics/scripts/forensics_tool.py --output json`
+   - **Usage:** `python ../../response/forensics/scripts/forensics_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Evidence collection, memory acquisition, disk imaging, timeline reconstruction
 
 5. **Zero-Day Response Tool**
    - **Purpose:** Compensating controls when no patch is available
    - **Path:** `../../response/zero-day-response/scripts/zero-day-response_tool.py`
-   - **Usage:** `python ../../response/zero-day-response/scripts/zero-day-response_tool.py --output json`
+   - **Usage:** `python ../../response/zero-day-response/scripts/zero-day-response_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** CVE with no patch, vendor delay tracking, exposure scoring
 
 ### Knowledge Bases
@@ -178,11 +181,11 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Classify the event** — Run incident-classification on the raw alert
    ```bash
-   python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+   python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Declare SEV level** — Based on classification output, activate incident-commander for SEV assignment
    ```bash
-   python ../../response/incident-commander/scripts/incident-commander_tool.py --output json
+   python ../../response/incident-commander/scripts/incident-commander_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Start regulatory clock** — If PCI/GDPR/HIPAA scope, note notification deadlines
 4. **Assign response tracks** — Route to forensics (evidence), containment (active threat), or monitoring (low severity)
@@ -215,7 +218,7 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Assess containment options** — Run containment-advisor with current threat context
    ```bash
-   python ../../response/containment-advisor/scripts/containment-advisor_tool.py --output json
+   python ../../response/containment-advisor/scripts/containment-advisor_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Evaluate blast radius** — Review production impact of each containment option
 3. **Human approval gate** — All containment actions (isolation, blocking, revocation) require operator approval
@@ -249,7 +252,7 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Initiate forensic collection** — Start DFRWS-compliant evidence collection
    ```bash
-   python ../../response/forensics/scripts/forensics_tool.py --output json
+   python ../../response/forensics/scripts/forensics_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Preserve chain of custody** — Document every evidence item with hash, timestamp, and handler
 3. **Reconstruct timeline** — Build attacker timeline from log sources and memory artifacts
@@ -290,19 +293,19 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 
 ```bash
 # Step 1: Classify the event
-python ../../response/incident-classification/scripts/incident-classification_tool.py --output json
+python ../../response/incident-classification/scripts/incident-classification_tool.py --input "$INPUT_JSON" --output json
 
 # Step 2: Declare SEV level
-python ../../response/incident-commander/scripts/incident-commander_tool.py --output json
+python ../../response/incident-commander/scripts/incident-commander_tool.py --input "$INPUT_JSON" --output json
 
 # Step 3: Assess containment options
-python ../../response/containment-advisor/scripts/containment-advisor_tool.py --output json
+python ../../response/containment-advisor/scripts/containment-advisor_tool.py --input "$INPUT_JSON" --output json
 
 # Step 4: Run forensic workflow
-python ../../response/forensics/scripts/forensics_tool.py --output json
+python ../../response/forensics/scripts/forensics_tool.py --input "$INPUT_JSON" --output json
 
 # For zero-day: assess compensating controls
-python ../../response/zero-day-response/scripts/zero-day-response_tool.py --output json
+python ../../response/zero-day-response/scripts/zero-day-response_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ## Success Metrics

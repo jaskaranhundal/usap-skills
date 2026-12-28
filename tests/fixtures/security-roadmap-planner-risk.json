@@ -1,0 +1,3 @@
+{"risk_appetite":500000,"total_ale":2750000,"top_risks":[
+ {"name":"Ransomware via unpatched VPN appliances","ale":2400000},
+ {"name":"Laptop theft","ale":350000}]}

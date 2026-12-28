@@ -33,6 +33,8 @@ No cs-* agent exclusively owns this domain. Platform-level skills (orchestrator,
 | guardrail | `platform-ai/guardrail` | `guardrail_tool.py` | Input/output safety guardrails, intent classification, contract enforcement |
 | agent-integrity-monitor | `platform-ai/agent-integrity-monitor` | `agent-integrity-monitor_tool.py` | Agent behavior monitoring, prompt injection detection, manipulation detection |
 | ai-agent-security | `platform-ai/ai-agent-security` | `ai-agent-security_tool.py` | LLM security assessment, prompt injection, trust boundary validation |
+| mcp-server-security | platform-ai/mcp-server-security | mcp-server-security_tool.py | OWASP MCP Top 10; T1190, T1195.002, T1528 |
+| coding-agent-security | `platform-ai/coding-agent-security` | `coding-agent-security_tool.py` | T1195.002, T1546, T1677 |
 | ai-ethics-governance | `platform-ai/ai-ethics-governance` | `ai-ethics-governance_tool.py` | AI governance review, bias assessment, EU AI Act, NIST AI RMF |
 | third-party-vendor-risk | `platform-ai/third-party-vendor-risk` | `third-party-vendor-risk_tool.py` | Vendor risk assessment, data processor review, contractual control validation |
 
@@ -55,13 +57,15 @@ Each skill directory follows the USAP Agent Skills Standard v1 layout:
 
 | Tool | Path | Key Flags | Output |
 |---|---|---|---|
-| `orchestrator_tool.py` | `orchestrator/scripts/` | `--event`, `--cascade-policy`, `--output json` | Routing decision, skill sequence, approval gate requirements |
-| `tool-execution-broker_tool.py` | `tool-execution-broker/scripts/` | `--tool`, `--scope`, `--requester`, `--output json` | Authorization decision, scope validation result, execution log |
-| `guardrail_tool.py` | `guardrail/scripts/` | `--input`, `--output-contract`, `--intent-class`, `--output json` | Guardrail verdict (pass/block), intent classification, contract diff |
-| `agent-integrity-monitor_tool.py` | `agent-integrity-monitor/scripts/` | `--agent-id`, `--lookback`, `--output json` | Integrity violation report, injection indicators, anomaly score |
-| `ai-agent-security_tool.py` | `ai-agent-security/scripts/` | `--target`, `--assessment-type`, `--output json` | OWASP LLM findings, trust boundary violations, risk rating |
-| `ai-ethics-governance_tool.py` | `ai-ethics-governance/scripts/` | `--system`, `--framework eu-ai-act\|nist-ai-rmf`, `--output json` | Governance gap analysis, risk tier classification, remediation roadmap |
-| `third-party-vendor-risk_tool.py` | `third-party-vendor-risk/scripts/` | `--vendor`, `--data-class`, `--output json` | Vendor risk score, control gap list, contractual remediation items |
+| `orchestrator_tool.py` | `orchestrator/scripts/` | `--input`, `--output json` | Routing decision, skill sequence, approval gate requirements |
+| `tool-execution-broker_tool.py` | `tool-execution-broker/scripts/` | `--input`, `--output json` | Authorization decision, scope validation result, execution log |
+| `guardrail_tool.py` | `guardrail/scripts/` | `--input`, `--output json` | Guardrail verdict (pass/block), intent classification, contract diff |
+| `agent-integrity-monitor_tool.py` | `agent-integrity-monitor/scripts/` | `--input`, `--output json` | Integrity violation report, injection indicators, anomaly score |
+| `ai-agent-security_tool.py` | `ai-agent-security/scripts/` | `--input`, `--output json` | OWASP LLM findings, trust boundary violations, risk rating |
+| `mcp-server-security_tool.py` | `mcp-server-security/scripts/` | `--input`, `--output json` | Reviews MCP servers and tool definitions: poisoned or changed tools, missing auth, broad scopes, unapproved servers |
+| `coding-agent-security_tool.py` | `coding-agent-security/scripts/` | `--repo`, `--trust`, `--input`, `--output json` | Checks what a repository or workflow can make an AI coding agent do: poisoned instructions, hooks, unsafe settings, open CI triggers |
+| `ai-ethics-governance_tool.py` | `ai-ethics-governance/scripts/` | `--input`, `--output json` | Governance gap analysis, risk tier classification, remediation roadmap |
+| `third-party-vendor-risk_tool.py` | `third-party-vendor-risk/scripts/` | `--input`, `--output json` | Vendor risk score, control gap list, contractual remediation items |
 
 All tools accept `--help` for full usage and `--output json` for machine-readable output compatible with downstream aggregation.
 
@@ -157,33 +161,27 @@ This workflow must be completed before any new AI agent is deployed in a product
 
 ```
 Step 1 — AI Agent Security Assessment (ai-agent-security)
-  python ai-agent-security/scripts/ai-agent-security_tool.py \
-    --target <agent-name> --assessment-type full --output json
+  python ai-agent-security/scripts/ai-agent-security_tool.py --input input.json --output json> --assessment-type full --output json
   Gate: No Critical findings; all High findings have accepted remediation plan
 
 Step 2 — Ethics and Governance Review (ai-ethics-governance)
-  python ai-ethics-governance/scripts/ai-ethics-governance_tool.py \
-    --system <agent-name> --framework eu-ai-act --output json
+  python ai-ethics-governance/scripts/ai-ethics-governance_tool.py --input input.json --output json> --framework eu-ai-act --output json
   Gate: Risk tier classified; if high-risk, human oversight mechanisms documented
 
 Step 3 — Vendor Risk Assessment (if using third-party model) (third-party-vendor-risk)
-  python third-party-vendor-risk/scripts/third-party-vendor-risk_tool.py \
-    --vendor <vendor-name> --data-class <highest-data-class> --output json
+  python third-party-vendor-risk/scripts/third-party-vendor-risk_tool.py --input input.json --output json> --data-class <highest-data-class> --output json
   Gate: Vendor risk score <= accepted threshold; contractual controls confirmed
 
 Step 4 — Tool Scope Declaration (tool-execution-broker)
-  python tool-execution-broker/scripts/tool-execution-broker_tool.py \
-    --tool <tool-list> --scope <declared-scope> --requester <agent-id> --output json
+  python tool-execution-broker/scripts/tool-execution-broker_tool.py --input input.json --output json> --scope <declared-scope> --requester <agent-id> --output json
   Gate: All tools in scope declared; risk tier documented; approval gates configured
 
 Step 5 — Output Contract Registration (guardrail)
-  python guardrail/scripts/guardrail_tool.py \
-    --output-contract <contract-schema> --intent-class <intent-taxonomy> --output json
+  python guardrail/scripts/guardrail_tool.py --input input.json --output json> --intent-class <intent-taxonomy> --output json
   Gate: Output contract schema valid and version-controlled; intent classifications complete
 
 Step 6 — Baseline Establishment (agent-integrity-monitor)
-  python agent-integrity-monitor/scripts/agent-integrity-monitor_tool.py \
-    --agent-id <agent-id> --lookback 0 --output json
+  python agent-integrity-monitor/scripts/agent-integrity-monitor_tool.py --input input.json --output json> --lookback 0 --output json
   Gate: Behavioral baseline recorded; monitoring alerts configured
 
 Decision: ALL PASS --> Agent approved for production deployment

@@ -1,0 +1,93 @@
+{
+  "agent_slug": "mobile-app-security",
+  "timestamp_utc": "2026-12-27T09:20:02Z",
+  "intent_type": "analyze",
+  "action": "Hold the release of Example Shop. Fix application first: Remove android:debuggable; the release build sets it to false.",
+  "rationale": "Found 0 critical, 4 high, 1 medium and 1 low finding(s). 4 point(s) were not stated or not readable and count as unknown, not as passed. The app was not run.",
+  "confidence": 0.74,
+  "severity": "high",
+  "key_findings": [
+    "high application: is debuggable, so anybody with the phone can read its data and run code in it",
+    "high .OrdersProvider: provider is open to every app on the phone without a permission",
+    "high network security config: trusts certificates that a user or a proxy installed, for every server",
+    "high code: keeps session tokens in plain preferences, files or UserDefaults",
+    "medium .Login: opens from links with its own scheme (exampleshop), which another app can claim",
+    "low application: lets backups copy all app data",
+    "Not checked: webview_loads_untrusted_with_bridge, biometric_only_local, personal_data_in_logs, deep_link_input_validated"
+  ],
+  "evidence_references": [
+    {
+      "source": "local://tests/fixtures/mobile-app-security-input.json",
+      "ref": "app configuration"
+    },
+    {
+      "source": "local://appsec-devsecops/mobile-app-security/SKILL.md",
+      "ref": "control table"
+    },
+    {
+      "source": "https://mas.owasp.org/MASVS/",
+      "ref": "OWASP MASVS control groups"
+    }
+  ],
+  "next_agents": [
+    "appsec-code-review"
+  ],
+  "human_approval_required": false,
+  "affected_assets": [
+    ".Login",
+    ".OrdersProvider",
+    "application",
+    "code",
+    "network security config"
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "where": "application",
+      "issue": "is debuggable, so anybody with the phone can read its data and run code in it",
+      "fix": "Remove android:debuggable; the release build sets it to false.",
+      "masvs": "MASVS-RESILIENCE"
+    },
+    {
+      "severity": "high",
+      "where": ".OrdersProvider",
+      "issue": "provider is open to every app on the phone without a permission",
+      "fix": "Set exported to false, or require a signature permission.",
+      "masvs": "MASVS-PLATFORM"
+    },
+    {
+      "severity": "high",
+      "where": "network security config",
+      "issue": "trusts certificates that a user or a proxy installed, for every server",
+      "fix": "Keep that inside debug-overrides.",
+      "masvs": "MASVS-NETWORK"
+    },
+    {
+      "severity": "high",
+      "where": "code",
+      "issue": "keeps session tokens in plain preferences, files or UserDefaults",
+      "fix": "Use the Android Keystore or the iOS Keychain.",
+      "masvs": "MASVS-STORAGE"
+    },
+    {
+      "severity": "medium",
+      "where": ".Login",
+      "issue": "opens from links with its own scheme (exampleshop), which another app can claim",
+      "fix": "Use verified App Links, and never put a token in such a link.",
+      "masvs": "MASVS-PLATFORM"
+    },
+    {
+      "severity": "low",
+      "where": "application",
+      "issue": "lets backups copy all app data",
+      "fix": "Exclude tokens and personal data with dataExtractionRules and fullBackupContent.",
+      "masvs": "MASVS-STORAGE"
+    }
+  ],
+  "unknown": [
+    "webview_loads_untrusted_with_bridge",
+    "biometric_only_local",
+    "personal_data_in_logs",
+    "deep_link_input_validated"
+  ]
+}

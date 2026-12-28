@@ -155,8 +155,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/incident_taxonomy.md` — Full incident type definitions and indicators
-- `references/severity_matrix.md` — Severity scoring rules and escalation triggers
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/incident-classification.yaml

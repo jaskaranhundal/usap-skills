@@ -1,0 +1,98 @@
+{
+  "agent_slug": "cra-incident-reporting",
+  "timestamp_utc": "2026-12-26T16:03:55Z",
+  "human_approval_required": true,
+  "next_agents": [
+    "incident-commander",
+    "compliance-mapping"
+  ],
+  "events": [
+    {
+      "id": "VULN-17",
+      "kind": "vulnerability",
+      "deadlines": {
+        "early_warning": {
+          "state": "filed",
+          "due": "2026-11-04T08:30:00Z",
+          "filed": "2026-11-04T07:50:00Z"
+        },
+        "notification": {
+          "state": "due",
+          "due": "2026-11-06T08:30:00Z",
+          "filed": null
+        },
+        "final_report": {
+          "state": "waiting",
+          "due": null,
+          "filed": null,
+          "note": "starts when a fix or mitigation is available"
+        }
+      },
+      "missing": [],
+      "users_informed": false,
+      "status": "due"
+    },
+    {
+      "id": "INC-4",
+      "kind": "incident",
+      "deadlines": {
+        "early_warning": {
+          "state": "filed",
+          "due": "2026-11-02T10:00:00Z",
+          "filed": "2026-11-02T09:00:00Z"
+        },
+        "notification": {
+          "state": "overdue",
+          "due": "2026-11-04T10:00:00Z",
+          "filed": null
+        },
+        "final_report": {
+          "state": "waiting",
+          "due": null,
+          "filed": null,
+          "note": "starts when the 72-hour notification is filed"
+        }
+      },
+      "missing": [],
+      "users_informed": true,
+      "status": "overdue"
+    },
+    {
+      "id": "VULN-18",
+      "kind": "vulnerability",
+      "deadlines": {},
+      "missing": [],
+      "status": "not reportable",
+      "why": "actively_exploited is false"
+    }
+  ],
+  "severity": "critical",
+  "intent_type": "escalate",
+  "evidence_references": [
+    {
+      "source": "local://tests/fixtures/cra-incident-reporting-input.json",
+      "ref": "product and event facts"
+    },
+    {
+      "source": "local://risk-compliance/cra-incident-reporting/SKILL.md",
+      "ref": "trigger and deadline tables"
+    },
+    {
+      "source": "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting",
+      "ref": "European Commission: CRA reporting obligations"
+    }
+  ],
+  "action": "File the notification (72 h) for INC-4 now; it was due 2026-11-04T10:00:00Z. Record the reason for the delay and involve counsel.",
+  "rationale": "Assessed 3 event(s) for Example Gateway 4 as of 2026-11-05T12:00:00Z. A vulnerability is reportable when it is actively exploited, an incident when it is severe. The clock starts when the manufacturer becomes aware. This is decision support, not legal advice.",
+  "confidence": 0.85,
+  "key_findings": [
+    "VULN-17: early warning (24 h) filed; notification (72 h) due 2026-11-06T08:30:00Z; final report waiting",
+    "VULN-17: affected users are not recorded as informed; Article 14 also requires that",
+    "INC-4: early warning (24 h) filed; notification (72 h) overdue 2026-11-04T10:00:00Z; final report waiting",
+    "VULN-18: not reportable, actively_exploited is false"
+  ],
+  "mitre_ttps": [],
+  "affected_assets": [
+    "Example Gateway 4"
+  ]
+}

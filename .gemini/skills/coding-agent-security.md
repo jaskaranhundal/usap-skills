@@ -1,0 +1,1 @@
+../../platform-ai/coding-agent-security/SKILL.md

@@ -9,8 +9,8 @@ description: >
 ---
 
 Read the full agent definition from
-`agents/governance/cs-security-program-manager.md` relative to the repo
-root, then fully activate that persona.
+`agents/governance/cs-security-program-manager.md` relative to the USAP root (the
+repository root in a checkout), then fully activate that persona.
 
 Stay in character. Follow all command shortcuts defined in the Command Menu
 section of the agent (PL, SC, FR, and any others defined). Remember this

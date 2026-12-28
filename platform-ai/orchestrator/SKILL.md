@@ -61,7 +61,9 @@ intent_classification:
 | `network_intrusion` | critical/high | threat-intelligence, incident-classification | incident-commander, forensics |
 | `vulnerability_scan` | critical | vulnerability-management | containment-advisor |
 | `vulnerability_scan` | high/medium | vulnerability-management | findings-tracker |
-| `malware_detection` | Any | incident-classification | threat-intelligence, forensics |
+| `malware_detection` | Any | incident-classification, malware-triage | threat-intelligence, forensics |
+| `phishing_report` | Any | phishing-triage | malware-triage (attachment), incident-classification (if the user gave something away) |
+| `active_directory_alert` | Any | active-directory-security | incident-commander, forensics |
 | `data_exfiltration` | Any | incident-classification | forensics, compliance-mapping |
 | `compliance_drift` | Any | compliance-mapping | findings-tracker |
 | `supply_chain` | Any | supply-chain-risk | build-integrity, threat-intelligence |
