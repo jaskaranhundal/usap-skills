@@ -14,6 +14,7 @@ Input (see tests/fixtures/tool-execution-broker-input.json):
 {recommendation_id, checks{approval_signature_present, approval_not_expired,
 approver_role_authorized, action_within_scope, target_not_production_restricted,
 no_duplicate_execution, guardrail_cleared, connector_available}} (booleans).
+A check passes only on a literal JSON true; strings such as "false" are failures.
 
 Exit codes: 0 authorized; 2 blocked. Stdlib only.
 """
@@ -53,17 +54,21 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
             rel = Path(input_path).resolve().relative_to(REPO_ROOT).as_posix()
         except ValueError:
             rel = None
-    if not t or not t.get("recommendation_id"):
+    if not t:
         return {"agent_slug": SLUG, "intent_type": "report", "action": "Supply a tool-call request; nothing was provided.",
                 "rationale": "No request supplied.", "confidence": 0.30, "severity": "informational", "key_findings": ["No request supplied"],
                 "evidence_references": [{"source": "local://platform-ai/tool-execution-broker/SKILL.md", "ref": "pre-execution checklist (not applied)"}],
                 "next_agents": [], "human_approval_required": False, "timestamp_utc": _now(), "broker_result": None, "_exit": 0}
-    checks = t.get("checks") or {}
-    rid = t.get("recommendation_id")
+    checks = t.get("checks") if isinstance(t.get("checks"), dict) else {}
+    rid = t.get("recommendation_id") or "(no recommendation_id)"
     blocked_reason = None
     failed = []
+    if not t.get("recommendation_id"):
+        # an approval is recorded against a recommendation_id, so without one there is none
+        failed.append("recommendation_id")
+        blocked_reason = "blocked: missing_approval"
     for name, reason in CHECKS:
-        if not checks.get(name):
+        if checks.get(name) is not True:
             failed.append(name)
             if blocked_reason is None:
                 blocked_reason = reason
@@ -74,7 +79,7 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
     action = (f"AUTHORIZE {rid}: all pre-execution checks passed; the connector may execute the approved action." if authorized else
               f"REJECT {rid}: {result} (failed checks: {', '.join(failed)}). Execution is not permitted.")
     key = [f"recommendation {rid}: broker_result={result}",
-           f"{len(CHECKS)-len(failed)}/{len(CHECKS)} checks passed"]
+           f"{sum(checks.get(name) is True for name, _ in CHECKS)}/{len(CHECKS)} checks passed"]
     if failed:
         key.append("failed: " + ", ".join(failed))
     evidence = [{"source": f"local://{rel}" if rel else "local://platform-ai/tool-execution-broker/SKILL.md", "ref": "tool-call request and checks"},

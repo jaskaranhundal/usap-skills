@@ -68,5 +68,26 @@ class Guardrail(unittest.TestCase):
             self.assertEqual(self.result(**changes), "blocked_separation_of_duties", changes)
 
 
+class ToolExecutionBroker(unittest.TestCase):
+    tool = load("platform-ai", "tool-execution-broker")
+
+    def test_all_true_authorizes(self):
+        self.assertEqual(self.tool.analyse(fixture("tool-execution-broker"))["broker_result"], "authorized")
+
+    def test_only_literal_true_passes(self):
+        for name, reason in self.tool.CHECKS:
+            for value in ("false", "true", 1, None):
+                t = fixture("tool-execution-broker")
+                t["checks"][name] = value
+                p = self.tool.analyse(t)
+                self.assertEqual((p["broker_result"], p["_exit"]), (reason, 2), (name, value))
+
+    def test_missing_recommendation_id_blocks(self):
+        t = fixture("tool-execution-broker")
+        del t["recommendation_id"]
+        p = self.tool.analyse(t)
+        self.assertEqual((p["broker_result"], p["_exit"]), ("blocked: missing_approval", 2))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
