@@ -41,6 +41,8 @@ HEALTHY = textwrap.dedent('''
             res = {"content": [{"type": "text", "text": json.dumps({"echo": msg["params"]["arguments"]})}]}
         sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": res}) + "\\n"); sys.stdout.flush()
 ''')
+TOOL_ERROR = HEALTHY.replace('res = {"content": [{"type": "text", "text": json.dumps({"echo": msg["params"]["arguments"]})}]}',
+                             'res = {"isError": True, "content": [{"type": "text", "text": "channel not found"}]}')
 EXIT = "import sys; sys.exit(7)\n"
 
 
@@ -69,6 +71,10 @@ class Deadline(unittest.TestCase):
         r = dispatch(fake(self.dir, "ok", HEALTHY), "search", {"q": "a"}, timeout=5.0)
         self.assertTrue(r["ok"], r)
         self.assertEqual(r["response"], {"echo": {"q": "a"}})
+
+    def test_tool_error_is_a_failure(self):
+        r = dispatch(fake(self.dir, "toolerr", TOOL_ERROR), "post_message", {}, timeout=5.0)
+        self.assertEqual((r["ok"], r["response"], r["error"]), (False, None, "channel not found"))
 
     def test_premature_exit(self):
         with self.assertRaises(DispatchError) as ctx:
