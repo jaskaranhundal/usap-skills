@@ -72,7 +72,7 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
     matrix.sort(key=lambda x: -x["rank"])
     items: List[dict] = []
     for a in [str(x).lower() for x in actions]:
-        cls, appr = ACTION.get(a, ("read_only", ""))
+        cls, appr = ACTION.get(a, ("mutating", "human approval (action not in the SKILL.md table)"))
         items.append({"action": a, "classification": cls, "approvals": appr})
     mutating = [x for x in items if x["classification"] == "mutating"]
     scope_change = [x for x in items if x["action"] == "modify_scope_active"]

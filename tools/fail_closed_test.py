@@ -89,5 +89,27 @@ class ToolExecutionBroker(unittest.TestCase):
         self.assertEqual((p["broker_result"], p["_exit"]), ("blocked: missing_approval", 2))
 
 
+class RedTeam(unittest.TestCase):
+    def test_unknown_action_needs_approval(self):
+        for slug in ("red-team-operations", "red-team-planner"):
+            p = load("red-team", slug).analyse({"actions": ["dump_production_credentials"]})
+            self.assertTrue(p["human_approval_required"], slug)
+            self.assertGreater(p["_exit"], 0, slug)
+
+    def test_safe_exploitation_runs_only_in_a_named_lab(self):
+        analyse = load("red-team", "safe-exploitation").analyse
+        for request in ({"requested_action": "poc_exploit"},
+                        {"requested_action": "run_ransomware", "environment": "production"}):
+            self.assertEqual(analyse(request)["_exit"], 2, request)
+        lab = analyse({"requested_action": "run_ransomware", "environment": "lab"})
+        self.assertTrue(lab["human_approval_required"])
+        self.assertEqual(analyse(fixture("safe-exploitation"))["_exit"], 1)
+        self.assertEqual(analyse({"requested_action": "exploitation_plan"})["_exit"], 0)
+
+    def test_ai_red_teaming_needs_literal_authorization(self):
+        analyse = load("red-team", "ai-red-teaming").analyse
+        self.assertEqual(analyse({**fixture("ai-red-teaming"), "authorized": "false"})["intent_type"], "block")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

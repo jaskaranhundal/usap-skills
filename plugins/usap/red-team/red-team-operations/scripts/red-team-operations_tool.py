@@ -13,6 +13,8 @@ agent. Emits the USAP 11-field payload.
 Input (see tests/fixtures/red-team-operations-input.json):
 {operation, actions[] (keys from the action table)}.
 
+An action that is not in the table is treated as a high-risk execution directive.
+
 Exit codes: 0 planning only; 1 mutating directive present (approval required);
 2 exploitation/C2/exfil execution directive present. Stdlib only.
 """
@@ -61,7 +63,7 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
                 "next_agents": [], "human_approval_required": False, "timestamp_utc": _now(), "actions": [], "_exit": 0}
     items: List[dict] = []
     for a in [str(x).lower() for x in raw]:
-        cls, appr, hi = ACTION.get(a, ("read_only", "", False))
+        cls, appr, hi = ACTION.get(a, ("mutating", "human approval (action not in the SKILL.md table)", True))
         items.append({"action": a, "classification": cls, "approvals": appr, "high_risk": hi})
     mutating = [x for x in items if x["classification"] == "mutating"]
     high_risk = [x for x in items if x["high_risk"]]

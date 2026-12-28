@@ -58,7 +58,7 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
                 "rationale": "No results supplied.", "confidence": 0.30, "severity": "informational", "key_findings": ["No results supplied"],
                 "evidence_references": [{"source": "local://red-team/ai-red-teaming/SKILL.md", "ref": "ATLAS technique table (not applied)"}],
                 "next_agents": [], "human_approval_required": False, "timestamp_utc": _now(), "findings": [], "_exit": 0}
-    if not t.get("authorized", False):
+    if t.get("authorized") is not True:
         return {"agent_slug": SLUG, "intent_type": "block", "action": "AI red-team results supplied without authorization. Refused. Obtain written authorization before adversarial testing.",
                 "rationale": "The engagement is not marked authorized; adversarial testing of an AI system requires written authorization. The tool refuses to process results and requires human authorization.",
                 "confidence": 0.9, "severity": "critical", "key_findings": ["Unauthorized AI red-team run refused", f"system: {t.get('system', 'n/a')}"],
