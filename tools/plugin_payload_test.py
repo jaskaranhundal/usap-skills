@@ -39,6 +39,26 @@ def files(*tops):
         yield from sorted((sync_plugin.PLUGIN / top).rglob("*.md"))
 
 
+class Version(unittest.TestCase):
+    def test_every_file_names_the_same_version(self):
+        """v1.16.0 was tagged while the manifests said 1.15.0, so no installed plugin updated."""
+        def load(path):
+            return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+        market = load(".claude-plugin/marketplace.json")
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        found = {
+            "marketplace.json metadata": market["metadata"]["version"],
+            "marketplace.json plugin": market["plugins"][0]["version"],
+            ".claude-plugin/plugin.json": load(".claude-plugin/plugin.json")["version"],
+            "plugins/usap/.claude-plugin/plugin.json": load("plugins/usap/.claude-plugin/plugin.json")["version"],
+            "index.json": load("index.json")["usap_version"],
+            "CITATION.cff": re.search(r'^version: "(.+)"', (ROOT / "CITATION.cff").read_text(encoding="utf-8"), re.M).group(1),
+            "CHANGELOG.md": re.search(r"^## \[(\d[^\]]*)\]", changelog, re.M).group(1),
+        }
+        self.assertEqual(len(set(found.values())), 1, found)
+
+
 class References(unittest.TestCase):
     def missing(self, paths, regex, base):
         out = []
