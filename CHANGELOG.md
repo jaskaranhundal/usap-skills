@@ -4,6 +4,10 @@ All notable changes to USAP are recorded here. Format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+_No unreleased changes yet._
+
+## [1.17.1] — 2026-12-28
+
 ### Security
 
 - **Approval records are private.** The folder that holds one-time approval tokens was readable by other accounts on the same computer, and the token was the file name. The folder and files are now owner-only, files are named by the token's hash, and used tokens are no longer written to the audit log.
@@ -445,8 +449,9 @@ Phase 1 is read-only discovery + load. Phase 2 — already scoped — turns this
 - Apache 2.0 license.
 - Tagged at commit `4e7622b`.
 
-[Unreleased]: https://github.com/jaskaranhundal/usap-skills/compare/v1.17.0...HEAD
-[1.17.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.16.0...v1.17.0
+[Unreleased]: https://github.com/jaskaranhundal/usap-skills/compare/v1.17.1...HEAD
+[1.17.1]: https://github.com/jaskaranhundal/usap-skills/compare/b5ace10...v1.17.1
+[1.17.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.16.0...b5ace10
 [1.16.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/jaskaranhundal/usap-skills/compare/v1.13.0...v1.14.0
