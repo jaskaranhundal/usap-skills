@@ -4,7 +4,13 @@ All notable changes to USAP are recorded here. Format follows [Keep a Changelog]
 
 ## [Unreleased]
 
-_No unreleased changes yet._
+### Security
+
+- **Approval records are private.** The folder that holds one-time approval tokens was readable by other accounts on the same computer, and the token was the file name. The folder and files are now owner-only, files are named by the token's hash, and used tokens are no longer written to the audit log.
+
+### Fixed
+
+- **A failed connector call is reported as failed.** `tools/mcp_dispatch.py` ignored the MCP `isError` flag, so a call that the connector rejected was reported as dispatched.
 
 ## [1.17.0] — 2026-12-28
 
