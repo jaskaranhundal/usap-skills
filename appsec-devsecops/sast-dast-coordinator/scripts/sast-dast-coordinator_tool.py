@@ -10,13 +10,16 @@ Emits the USAP 11-field payload.
   python3 sast-dast-coordinator_tool.py --output json    # no input: informational, exit 0
 
 Input (see tests/fixtures/sast-dast-coordinator-input.json):
-{findings[] {tool, kind (sast|dast|sca), owasp, location, severity}}.
+{owasp_edition? (default for bare codes), findings[] {tool, kind (sast|dast|sca),
+owasp ("A05", "A05:2025" or "A03:2021"), cwe?, location, severity}}. Codes are
+brought to OWASP Top 10:2025 first, so scanners on different editions deduplicate.
 
 Exit codes: 0 no finding above medium; 1 high; 2 critical. Stdlib only.
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import sys
 from datetime import datetime, timezone
@@ -26,6 +29,9 @@ from typing import Any, Dict, List, Optional
 SLUG = "sast-dast-coordinator"
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
+_spec = importlib.util.spec_from_file_location("owasp_top10", REPO_ROOT / "shared" / "scripts" / "owasp_top10.py")
+owasp_top10 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(owasp_top10)  # type: ignore[union-attr]
 SEV_RANK = {"critical": 4, "high": 3, "medium": 2, "low": 1, "informational": 0}
 
 
@@ -49,7 +55,7 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
     # Deduplicate by (owasp, location); merge tool list; DAST confirmation raises priority.
     merged: Dict[tuple, dict] = {}
     for f in raw:
-        owasp = str(f.get("owasp", "?")).upper()
+        owasp = owasp_top10.normalise(f.get("owasp"), t.get("owasp_edition"), f.get("cwe"))["code"]
         loc = str(f.get("location", "?"))
         kind = str(f.get("kind", "sast")).lower()
         sev = str(f.get("severity", "medium")).lower()

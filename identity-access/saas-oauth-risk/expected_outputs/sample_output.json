@@ -1,0 +1,102 @@
+{
+  "agent_slug": "saas-oauth-risk",
+  "timestamp_utc": "2026-12-26T16:03:55Z",
+  "intent_type": "respond",
+  "action": "Treat b.ortega@example.com as compromised: after approval, revoke sessions, refresh tokens and new app grants, then remove newly registered devices. A password reset alone does not end OAuth access.",
+  "rationale": "Reviewed 4 grant(s) and 4 event(s). A grant is judged by what its scopes reach, who published and approved it, whether anyone owns or uses it, and signs of misuse. An unusual event on its own is not reported as a takeover; the sequence is.",
+  "confidence": 0.85,
+  "severity": "critical",
+  "key_findings": [
+    "critical b.ortega@example.com: helpdesk_reset then device_registered then consent_grant within 24 hours",
+    "critical Chat assistant connector: the vendor reported a compromise; the token was used from a network it never used before",
+    "high PDF Tools Free: unverified publisher with content scopes (Mail.Read); nobody owns this integration, which has content scopes (Mail.Read)",
+    "medium Old backup job: unused for 210 days",
+    "medium setting: users can grant apps access without an administrator",
+    "medium setting: device code sign-in is open to everyone"
+  ],
+  "evidence_references": [
+    {
+      "source": "local://tests/fixtures/saas-oauth-risk-input.json",
+      "ref": "grants, settings and events"
+    },
+    {
+      "source": "local://identity-access/saas-oauth-risk/SKILL.md",
+      "ref": "scope tiers and takeover sequence"
+    }
+  ],
+  "next_agents": [
+    "incident-classification",
+    "identity-access-risk"
+  ],
+  "human_approval_required": true,
+  "mitre_ttps": [
+    "T1528",
+    "T1550.001",
+    "T1566.004",
+    "T1671",
+    "T1098.005"
+  ],
+  "affected_assets": [
+    "b.ortega@example.com",
+    "Chat assistant connector",
+    "PDF Tools Free"
+  ],
+  "grants": [
+    {
+      "app": "Chat assistant connector",
+      "platform": "salesforce",
+      "scope_tier": "content",
+      "severity": "critical",
+      "persistent": true,
+      "reasons": [
+        "the vendor reported a compromise",
+        "the token was used from a network it never used before"
+      ],
+      "recommendation": "revoke"
+    },
+    {
+      "app": "PDF Tools Free",
+      "platform": "microsoft365",
+      "scope_tier": "content",
+      "severity": "high",
+      "persistent": true,
+      "reasons": [
+        "unverified publisher with content scopes (Mail.Read)",
+        "nobody owns this integration, which has content scopes (Mail.Read)"
+      ],
+      "recommendation": "review"
+    },
+    {
+      "app": "Old backup job",
+      "platform": "google",
+      "scope_tier": "content",
+      "severity": "medium",
+      "persistent": false,
+      "reasons": [
+        "unused for 210 days"
+      ],
+      "recommendation": "revoke"
+    },
+    {
+      "app": "Meeting scheduler",
+      "platform": "microsoft365",
+      "scope_tier": "limited",
+      "severity": "informational",
+      "persistent": false,
+      "reasons": [],
+      "recommendation": "keep"
+    }
+  ],
+  "takeover_sequences": [
+    {
+      "user": "b.ortega@example.com",
+      "start": "2026-11-03T14:02:00Z",
+      "steps": [
+        "helpdesk_reset",
+        "device_registered",
+        "consent_grant"
+      ],
+      "severity": "critical"
+    }
+  ]
+}

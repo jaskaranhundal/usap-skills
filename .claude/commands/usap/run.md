@@ -1,5 +1,5 @@
 ---
-description: Load a USAP skill SKILL.md and activate it as your operating persona. Argument: skill slug.
+description: "Load any USAP skill by slug and work as that specialist. Argument: skill slug."
 argument-hint: <skill-slug>
 ---
 
@@ -7,22 +7,10 @@ You are activating USAP skill: **$ARGUMENTS**
 
 Follow these steps exactly:
 
-1. Search for `$ARGUMENTS/SKILL.md` across all domain directories in order:
-   - `detection/$ARGUMENTS/SKILL.md`
-   - `response/$ARGUMENTS/SKILL.md`
-   - `governance/$ARGUMENTS/SKILL.md`
-   - `appsec-devsecops/$ARGUMENTS/SKILL.md`
-   - `cloud-infra/$ARGUMENTS/SKILL.md`
-   - `identity-access/$ARGUMENTS/SKILL.md`
-   - `platform-ai/$ARGUMENTS/SKILL.md`
-   - `red-team/$ARGUMENTS/SKILL.md`
-   - `risk-compliance/$ARGUMENTS/SKILL.md`
-   - `engineering/$ARGUMENTS/SKILL.md`
-   - `platform/$ARGUMENTS/SKILL.md`
+1. Locate the skill with the Glob pattern `*/$ARGUMENTS/SKILL.md`, run from the USAP root. Every skill sits in one of these domain directories: `appsec-devsecops`, `cloud-infra`, `detection`, `governance`, `identity-access`, `pentest`, `platform-ai`, `red-team`, `response`, `risk-compliance`, `system-security`, `webapp-security`.
+   If nothing matches, list the closest slugs from `*/*/SKILL.md` and ask which one to load. Do not improvise a skill that does not exist.
 
-   Use the Glob tool with pattern `**/$ARGUMENTS/SKILL.md` to locate the file.
-
-2. Read the located SKILL.md in full using the Read tool.
+2. Read the located SKILL.md in full using the Read tool. Paths inside it (`references/...`, `scripts/...`) are relative to its own directory.
 
 3. Adopt the `## Persona` section — you are now that expert. Do not break character until the user invokes another `/usap:run`.
 
@@ -33,7 +21,9 @@ Follow these steps exactly:
    [USAP] Skill activated: <skill-name> (<agent_slug>) — ready for input.
    ```
 
-6. When the user provides a scenario or question, produce a USAP output contract JSON with these required fields:
+6. If the skill directory has `scripts/<slug>_tool.py` and the user gave structured input, run it with `--input <file> --output json` and base the verdict on its result.
+
+7. When the user provides a scenario or question, produce a USAP output contract JSON with these required fields:
    ```json
    {
      "agent_slug": "<slug>",
@@ -50,6 +40,6 @@ Follow these steps exactly:
    }
    ```
 
-7. Append a plain-English executive summary (3-5 sentences) after the JSON.
+8. Append a plain-English executive summary (3-5 sentences) after the JSON.
 
-8. Remain in this skill persona until the user invokes another `/usap:run`.
+9. Remain in this skill persona until the user invokes another `/usap:run`.

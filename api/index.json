@@ -4,14 +4,14 @@
   "spec": "agentskills.io 1.0",
   "repository": "https://github.com/jaskaranhundal/usap-skills",
   "counts": {
-    "skills": 81,
+    "skills": 89,
     "agents": 13,
     "domains": 12
   },
   "domains": [
     {
       "slug": "appsec-devsecops",
-      "skill_count": 14
+      "skill_count": 15
     },
     {
       "slug": "cloud-infra",
@@ -19,7 +19,7 @@
     },
     {
       "slug": "detection",
-      "skill_count": 9
+      "skill_count": 11
     },
     {
       "slug": "governance",
@@ -27,7 +27,7 @@
     },
     {
       "slug": "identity-access",
-      "skill_count": 4
+      "skill_count": 6
     },
     {
       "slug": "pentest",
@@ -35,7 +35,7 @@
     },
     {
       "slug": "platform-ai",
-      "skill_count": 7
+      "skill_count": 9
     },
     {
       "slug": "red-team",
@@ -47,7 +47,7 @@
     },
     {
       "slug": "risk-compliance",
-      "skill_count": 8
+      "skill_count": 9
     },
     {
       "slug": "system-security",
@@ -109,7 +109,7 @@
       "description": "USAP agent skill for AppSec finding triage. Use for reading VULN-FINDINGS.json from the vuln-scan skill, verifying each finding against the threat model, deduplicating across runs, ranking by exploitability + business impact, and emitting a TRIAGE.md hit list the patch-candidate skill consumes.",
       "license": "MIT",
       "category": "usap-appsec-devsecops",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "agent_slug": "finding-triage",
       "frameworks": {
         "mitre_attack": [
@@ -118,11 +118,29 @@
         ],
         "owasp_top10": [
           "A01",
-          "A03",
+          "A02",
           "A05"
         ]
       },
       "allowed-tools": "Read Glob Grep"
+    },
+    {
+      "name": "mobile-app-security",
+      "domain": "appsec-devsecops",
+      "path": "appsec-devsecops/mobile-app-security",
+      "description": "USAP agent skill for Mobile App Security. Use for reviewing an Android or iOS app before release: manifest, network config, Info.plist, token storage, exported components, deep links and embedded keys.",
+      "license": "MIT",
+      "category": "usap-appsec-devsecops",
+      "version": "1.0.0",
+      "agent_slug": "mobile-app-security",
+      "frameworks": {
+        "mitre_attack": [
+          "T1552.001",
+          "T1557",
+          "T1528"
+        ]
+      },
+      "allowed-tools": "Read Grep Glob"
     },
     {
       "name": "patch-candidate",
@@ -138,7 +156,7 @@
           "T1190"
         ],
         "owasp_top10": [
-          "A03",
+          "A02",
           "A05",
           "A07"
         ]
@@ -222,7 +240,7 @@
         ],
         "owasp_top10": [
           "A01",
-          "A04"
+          "A06"
         ]
       },
       "allowed-tools": "Read Glob Grep"
@@ -244,9 +262,9 @@
         ],
         "owasp_top10": [
           "A01",
+          "A02",
           "A03",
-          "A05",
-          "A06"
+          "A05"
         ]
       },
       "allowed-tools": "Read Glob Grep Bash(git:*) Bash(find:*) Bash(grep:*)"
@@ -382,7 +400,7 @@
           "T1059.001",
           "T1098.001",
           "T1110",
-          "T1562.008"
+          "T1685.002"
         ],
         "nist_csf": [
           "DE.AE-02",
@@ -393,6 +411,28 @@
       }
     },
     {
+      "name": "malware-triage",
+      "domain": "detection",
+      "path": "detection/malware-triage",
+      "description": "USAP agent skill for Malware Triage. Use for a first, static look at a suspicious file: real type, hashes, scripts and macros, reputation and sandbox results, and whether to isolate the device.",
+      "license": "MIT",
+      "category": "usap-detection",
+      "version": "1.0.0",
+      "agent_slug": "malware-triage",
+      "frameworks": {
+        "mitre_attack": [
+          "T1204.002",
+          "T1027",
+          "T1036.007",
+          "T1059.005",
+          "T1055",
+          "T1486",
+          "T1547.001"
+        ]
+      },
+      "allowed-tools": "Read Grep Glob"
+    },
+    {
       "name": "network-exposure",
       "domain": "detection",
       "path": "detection/network-exposure",
@@ -401,6 +441,28 @@
       "category": "usap-infrastructure",
       "version": "1.0.0",
       "agent_slug": "network-exposure"
+    },
+    {
+      "name": "phishing-triage",
+      "domain": "detection",
+      "path": "detection/phishing-triage",
+      "description": "USAP agent skill for Phishing Triage. Use for triaging a reported email or message: forged senders, look-alike domains, QR and device codes, payment fraud, and what to do after a click.",
+      "license": "MIT",
+      "category": "usap-detection",
+      "version": "1.0.0",
+      "agent_slug": "phishing-triage",
+      "frameworks": {
+        "mitre_attack": [
+          "T1566.001",
+          "T1566.002",
+          "T1684.001",
+          "T1684.002",
+          "T1528",
+          "T1657",
+          "T1204.002"
+        ]
+      },
+      "allowed-tools": "Read Grep Glob"
     },
     {
       "name": "secrets-exposure",
@@ -607,6 +669,27 @@
       "agent_slug": "vulnerability-management"
     },
     {
+      "name": "active-directory-security",
+      "domain": "identity-access",
+      "path": "identity-access/active-directory-security",
+      "description": "USAP agent skill for Active Directory Security. Use for reviewing on-premises Active Directory: Kerberoasting, delegation, certificate templates, replication rights and relay, or signs of takeover.",
+      "license": "MIT",
+      "category": "usap-identity-access",
+      "version": "1.0.0",
+      "agent_slug": "active-directory-security",
+      "frameworks": {
+        "mitre_attack": [
+          "T1558.003",
+          "T1558.004",
+          "T1649",
+          "T1003.006",
+          "T1557.001",
+          "T1558.001"
+        ]
+      },
+      "allowed-tools": "Read Grep Glob"
+    },
+    {
       "name": "cryptography-key-management",
       "domain": "identity-access",
       "path": "identity-access/cryptography-key-management",
@@ -650,6 +733,26 @@
       "category": "usap-governance",
       "version": "2.0.0",
       "agent_slug": "insider-physical-risk"
+    },
+    {
+      "name": "saas-oauth-risk",
+      "domain": "identity-access",
+      "path": "identity-access/saas-oauth-risk",
+      "description": "USAP agent skill for SaaS and OAuth Access Risk. Use for reviewing third-party app grants and integration tokens, vendor token theft, or takeover through help-desk resets and device codes.",
+      "license": "MIT",
+      "category": "usap-identity-access",
+      "version": "1.0.0",
+      "agent_slug": "saas-oauth-risk",
+      "frameworks": {
+        "mitre_attack": [
+          "T1528",
+          "T1550.001",
+          "T1566.004",
+          "T1671",
+          "T1098.005"
+        ]
+      },
+      "allowed-tools": "Read Grep Glob"
     },
     {
       "name": "pentest-reporting",
@@ -705,6 +808,26 @@
       "agent_slug": "ai-ethics-governance"
     },
     {
+      "name": "coding-agent-security",
+      "domain": "platform-ai",
+      "path": "platform-ai/coding-agent-security",
+      "description": "USAP agent skill for Coding Agent Security. Use for checking a repository before an AI coding agent opens it, and your own: instruction files, hooks, settings, and CI workflows that run agents.",
+      "license": "MIT",
+      "category": "usap-platform-ai",
+      "version": "1.0.0",
+      "agent_slug": "coding-agent-security",
+      "frameworks": {
+        "mitre_attack": [
+          "T1195.002",
+          "T1546",
+          "T1552.001",
+          "T1027",
+          "T1677"
+        ]
+      },
+      "allowed-tools": "Read Grep Glob"
+    },
+    {
       "name": "guardrail",
       "domain": "platform-ai",
       "path": "platform-ai/guardrail",
@@ -714,6 +837,24 @@
       "version": "2.0.0",
       "agent_slug": "guardrail",
       "allowed-tools": "Read Grep Glob Bash(git diff:*)"
+    },
+    {
+      "name": "mcp-server-security",
+      "domain": "platform-ai",
+      "path": "platform-ai/mcp-server-security",
+      "description": "USAP agent skill for MCP Server Security. Use for reviewing MCP servers and tool definitions before or after installation: poisoned or changed tools, missing auth, broad scopes, unapproved servers.",
+      "license": "MIT",
+      "category": "usap-platform-ai",
+      "version": "1.0.0",
+      "agent_slug": "mcp-server-security",
+      "frameworks": {
+        "mitre_attack": [
+          "T1190",
+          "T1195.002",
+          "T1528"
+        ]
+      },
+      "allowed-tools": "Read Grep Glob"
     },
     {
       "name": "orchestrator",
@@ -924,6 +1065,17 @@
       "agent_slug": "compliance-mapping"
     },
     {
+      "name": "cra-incident-reporting",
+      "domain": "risk-compliance",
+      "path": "risk-compliance/cra-incident-reporting",
+      "description": "USAP agent skill for EU Cyber Resilience Act reporting. Use for deciding whether an exploited vulnerability or severe incident in a product must be reported, and by when (24 h, 72 h, final).",
+      "license": "MIT",
+      "category": "usap-risk-compliance",
+      "version": "1.0.0",
+      "agent_slug": "cra-incident-reporting",
+      "allowed-tools": "Read Grep Glob"
+    },
+    {
       "name": "cyber-insurance",
       "domain": "risk-compliance",
       "path": "risk-compliance/cyber-insurance",
@@ -1020,7 +1172,7 @@
         ],
         "owasp_top10": [
           "A01",
-          "A03",
+          "A05",
           "A07"
         ]
       },
@@ -1063,7 +1215,7 @@
         ],
         "owasp_top10": [
           "A01",
-          "A03",
+          "A02",
           "A05",
           "A07"
         ]

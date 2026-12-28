@@ -135,6 +135,12 @@ jobs:
         run: |
           python3 tools/sync_plugin.py --check
 
+      - name: ATT&CK technique ID gate
+        # Fails on technique IDs that MITRE has retired or never issued, against
+        # mappings/mitre-attack/attack-ids.json. Offline; refresh it with
+        # `python3 tools/validate_attack_ids.py --refresh <enterprise-attack.json>`.
+        run: python3 tools/validate_attack_ids.py
+
       - name: Validate invocation-control frontmatter (Claude Code extensions)
         # Strict — all 18 originally WARN'd skills were backfilled with explicit
         # metadata.usap_level + invocation-control fields; the validator now

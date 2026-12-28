@@ -11,9 +11,9 @@ Webapp and API security skills for runtime triage and OWASP Top 10 / OWASP API T
 
 | Slug | Level | Intent | Frameworks (frontmatter) |
 |---|---|---|---|
-| `webapp-risk-triage` | L3 | analyze | OWASP A01, A03, A05, A07; MITRE T1190 |
-| `owasp-top10-classifier` | L3 | detect | OWASP A01–A08 |
-| `api-security-posture` | L3 | analyze | OWASP A01, A03, A07; MITRE T1078, T1190 |
+| `webapp-risk-triage` | L3 | analyze | OWASP A01, A02, A05, A07; MITRE T1190 |
+| `owasp-top10-classifier` | L3 | detect | OWASP A01–A10 |
+| `api-security-posture` | L3 | analyze | OWASP A01, A05, A07; MITRE T1078, T1190 |
 
 ## Orchestrator
 
@@ -29,13 +29,13 @@ Webapp and API security skills for runtime triage and OWASP Top 10 / OWASP API T
 
 ```bash
 # Triage the bundled sample finding
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --demo --output json
 
 # Classify a description into OWASP Top 10
-python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --output json
+python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --demo --output json
 
 # Score an API descriptor against the OWASP API Top 10
-python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --output json
+python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --demo --output json
 ```
 
 All three tools are stdlib only — no `pip install` required. Each emits a USAP 11-field contract payload.

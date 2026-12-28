@@ -139,8 +139,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/audit_control_mapping.md` — Regulatory control mapping reference
-- `references/audit_opinion_guide.md` — Opinion scale and evidence standards
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/internal-audit-assurance.yaml

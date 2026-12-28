@@ -1,0 +1,41 @@
+{
+  "active": true,
+  "name": "USAP: Credential Attacks",
+  "hubId": "usap-credential-attacks",
+  "schema": "skill-1.0.0",
+  "version": "1.0.0",
+  "description": "ARIA agent skill for credential attack reasoning. Use for deciding whether to spray vs brute-force, selecting wordlists, interpreting hydra results, and assessing account lockout risk before execution.",
+  "author": "USAP Team",
+  "license": "MIT",
+  "entrypoint": {
+    "file": "handler.js",
+    "params": {
+      "input": {
+        "description": "JSON input for the skill (findings, posture data, etc.)",
+        "type": "string",
+        "required": false
+      }
+    }
+  },
+  "setup_args": {
+    "USAP_REPO_PATH": {
+      "type": "string",
+      "required": true,
+      "input": {
+        "label": "USAP repo path",
+        "description": "Absolute path to your usap-skills repo",
+        "placeholder": "/Users/you/usap-skills"
+      }
+    }
+  },
+  "examples": [
+    {
+      "prompt": "Run the credential-attacks skill",
+      "call": "{}"
+    },
+    {
+      "prompt": "Analyze with credential-attacks using this data",
+      "call": "{\"input\": \"{}\"}"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ metadata:
   version: "2.0.0"
   author: USAP Team
   category: usap-executive
-  updated: 2026-09-05
+  updated: 2026-12-26
   agent_slug: "regulatory-horizon"
 ---
 
@@ -48,7 +48,9 @@ intent_classification:
 
 ---
 
-## Active Regulatory Landscape (2025-2027)
+## Active Regulatory Landscape
+
+Checked on 2026-12-26. These dates move: verify each one that a decision depends on, and say when you checked it.
 
 ### United States
 | Regulation | Status | Effective | Scope | Key Requirement |
@@ -57,22 +59,22 @@ intent_classification:
 | NIST CSF 2.0 | Published 2024 | Now | Federal + aligned sectors | Governance function added, supply chain emphasis |
 | NY DFS 23 NYCRR 500 (amended) | Phase 2 (2024) | Now | NY financial entities | CISO board reports, 72h notification, pentest annually |
 | FTC Safeguards Rule | In effect | Now | Financial institutions | Designate qualified CIS, encryption, MFA |
-| HIPAA Security Rule Proposed Updates | Proposed 2024 | 2026? | Healthcare | Mandatory MFA, asset inventory, encryption at rest |
-| PCI DSS 4.0 | In effect (March 2024) | Now | Payment processors | 12 revised requirements, targeted risk analysis |
+| HIPAA Security Rule update | Proposed; final rule planned for July 2027 | Not before 2027 | Healthcare | Mandatory MFA, asset inventory, encryption at rest |
+| PCI DSS 4.0.1 | In effect; all future-dated requirements mandatory since March 2025 | Now | Payment processors | 12 revised requirements, targeted risk analysis |
 
 ### European Union
 | Regulation | Status | Effective | Scope | Key Requirement |
 |-----------|--------|----------|-------|----------------|
 | NIS2 Directive | Member state transposition | Oct 2024 | Essential + important entities | Stricter incident reporting (24h), supply chain security |
 | DORA (Digital Operational Resilience Act) | In effect | Jan 2025 | EU financial entities | ICT risk management, third-party oversight, TIBER-EU tests |
-| AI Act | Enacted June 2024 | 2025-2027 phased | AI system providers | Risk classification, high-risk AI controls, transparency |
-| Cyber Resilience Act (CRA) | Enacted Oct 2024 | 2027 | Products with digital elements | Security by design, vulnerability disclosure, CE marking |
+| AI Act | Enacted June 2024, amended by Regulation (EU) 2026/1744 | Transparency (Article 50) since 2 Aug 2026; high-risk 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I) | AI system providers and deployers | Risk classification, high-risk AI controls, transparency |
+| Cyber Resilience Act (CRA) | Enacted Oct 2024 | Reporting since 11 Sep 2026; all other duties 11 Dec 2027 | Products with digital elements | Report exploited vulnerabilities and severe incidents (24h, 72h, final); security by design, CE marking. See `cra-incident-reporting` |
 | GDPR | In effect 2018 | Now | EU personal data processing | 72h breach notification, DPIA, DPO, data subject rights |
 
 ### United Kingdom
 | Regulation | Status | Effective | Scope | Key Requirement |
 |-----------|--------|----------|-------|----------------|
-| UK Cyber Security and Resilience Bill | Proposed 2025 | 2026? | Critical national infrastructure | Expanded incident reporting, supply chain |
+| UK Cyber Security and Resilience Act | Finalised by Parliament in 2026 | First duties expected late 2027 or 2028, set by commencement orders | Essential services, data centres, managed service providers, critical suppliers | Incident reporting in 24h and 72h, supply chain |
 | UK GDPR + Data Protection Act | In effect | Now | UK personal data processing | Post-Brexit GDPR equivalent |
 
 ### Global
@@ -92,7 +94,7 @@ intent_classification:
 | Requirement | Implemented? | Gap | Priority |
 |-------------|-------------|-----|---------|
 | Risk management measures | Assess | TBD | High |
-| Incident reporting (24h significant, 72h final) | Assess | TBD | Critical |
+| Incident reporting (24h early warning, 72h notification, final report after one month) | Assess | TBD | Critical |
 | Business continuity planning | Assess | TBD | High |
 | Supply chain security policy | Assess | TBD | High |
 | Vulnerability disclosure policy | Assess | TBD | Medium |

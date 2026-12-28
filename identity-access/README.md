@@ -12,6 +12,8 @@ Four skill packages covering IAM risk detection, data security classification, c
 | [Data Security Classification](data-security-classification/SKILL.md) | `data-security-classification` | L3 | `read_only` | Classifies data assets by sensitivity level (L1 Public through L4 Restricted). Maps findings to GDPR, HIPAA, PCI DSS, and SOC 2 control requirements. Recommends DLP controls by classification level. |
 | [Cryptography Key Management](cryptography-key-management/SKILL.md) | `cryptography-key-management` | L3 | `read_only` | Assesses cryptographic key lifecycle health: weak algorithm detection, key rotation age, HSM coverage gaps, certificate expiry windows. Covers AWS KMS, Azure Key Vault, GCP Cloud KMS, and on-premises PKI. |
 | [Insider Physical Risk](insider-physical-risk/SKILL.md) | `insider-physical-risk` | L3 | `read_only` | UEBA-driven insider threat scoring combining digital behavioral indicators with physical access anomalies. Produces per-entity risk scores and recommended review actions for human approval. |
+| [SaaS OAuth Risk](saas-oauth-risk/SKILL.md) | `saas-oauth-risk` | L3 | `read_only` | Third-party app grants and integration tokens in SaaS tenants; takeover through help-desk resets and device codes |
+| [Active Directory Security](active-directory-security/SKILL.md) | `active-directory-security` | L3 | `read_only` | Reviews on-premises Active Directory: crackable service accounts, delegation, certificate templates, replication rights, relay protection |
 
 ---
 
@@ -36,12 +38,10 @@ Run any skill tool directly from the repository root. All tools accept `--help` 
 python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --help
 
 # AWS account IAM risk scan, 7-day lookback
-python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py \
-  --account-id 123456789012 --lookback-days 7 --provider aws --output json
+python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input input.json --output json
 
 # Azure Entra ID scan
-python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py \
-  --provider azure --lookback-days 14 --output json
+python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py --input input.json --output json
 ```
 
 **data-security-classification**
@@ -49,12 +49,10 @@ python identity-access/identity-access-risk/scripts/identity-access-risk_tool.py
 python identity-access/data-security-classification/scripts/data-security-classification_tool.py --help
 
 # Classify all cloud storage with GDPR and HIPAA framework mapping
-python identity-access/data-security-classification/scripts/data-security-classification_tool.py \
-  --scope cloud-storage --regulatory-framework gdpr,hipaa --output json
+python identity-access/data-security-classification/scripts/data-security-classification_tool.py --input input.json --output json
 
 # Full scope scan with PCI DSS mapping
-python identity-access/data-security-classification/scripts/data-security-classification_tool.py \
-  --scope all --regulatory-framework pci-dss --output json
+python identity-access/data-security-classification/scripts/data-security-classification_tool.py --input input.json --output json
 ```
 
 **cryptography-key-management**
@@ -62,12 +60,10 @@ python identity-access/data-security-classification/scripts/data-security-classi
 python identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py --help
 
 # AWS KMS key rotation audit
-python identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py \
-  --provider aws --key-store kms --rotation-threshold-days 90 --output json
+python identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py --input input.json --output json
 
 # On-premises PKI and HSM assessment
-python identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py \
-  --provider on-prem --key-store pki --rotation-threshold-days 365 --output json
+python identity-access/cryptography-key-management/scripts/cryptography-key-management_tool.py --input input.json --output json
 ```
 
 **insider-physical-risk**
@@ -75,12 +71,10 @@ python identity-access/cryptography-key-management/scripts/cryptography-key-mana
 python identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py --help
 
 # Score all privileged entities against 30-day baseline
-python identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py \
-  --baseline-days 30 --risk-threshold 75 --output json
+python identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py --input input.json --output json
 
 # Score a specific entity with physical access data included
-python identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py \
-  --entity jsmith --baseline-days 30 --risk-threshold 60 --include-physical true --output json
+python identity-access/insider-physical-risk/scripts/insider-physical-risk_tool.py --input input.json --output json
 ```
 
 ---

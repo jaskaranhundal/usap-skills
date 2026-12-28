@@ -89,5 +89,5 @@ A customization plan is only complete when it documents:
 `scripts/appsec-customize_tool.py` accepts a forcing-question response JSON via `--input`, validates that the three questions are answered, writes `CUSTOMIZE.md`, emits the 11-field contract.
 
 ```bash
-python3 appsec-devsecops/appsec-customize/scripts/appsec-customize_tool.py --output json
+python3 appsec-devsecops/appsec-customize/scripts/appsec-customize_tool.py --demo --output json
 ```

@@ -241,7 +241,7 @@ def analyse(target: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
         "posture": {"provider": provider, "account": account, "resources_scanned": len(resources), "counts": counts, "data_stale": stale, "drift_events": drifts},
         "findings": findings, "mitre_ttps": sorted({"T1530" for f in findings if f["check_id"] in ("AWS-01", "AWS-02", "AWS-19", "AZ-01", "GCP-01")} |
                                                    {"T1078.004" for f in findings if f["check_id"] in ("AWS-08", "AWS-09", "AWS-12", "AZ-04", "GCP-05")} |
-                                                   {"T1562.008" for f in findings if f["check_id"] in ("AWS-07", "AZ-08", "GCP-06")} |
+                                                   {"T1685.002" for f in findings if f["check_id"] in ("AWS-07", "AZ-08", "GCP-06")} |
                                                    {"T1133" for f in findings if f["check_id"] in ("AWS-04", "AWS-05", "AWS-06", "AZ-02", "AZ-03", "GCP-02", "GCP-03")}),
         "affected_assets": sorted({str(f["resource_id"]) for f in findings}),
     }

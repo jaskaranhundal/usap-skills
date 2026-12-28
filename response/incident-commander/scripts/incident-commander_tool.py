@@ -30,7 +30,7 @@ REPO_ROOT = HERE.parents[2]
 FLOORS = {
     "ransomware": ("SEV1", "remediation_action", "T1486"), "destructive_malware": ("SEV1", "remediation_action", "T1485"),
     "data_exfiltration": ("SEV1", "credential_operation", "T1041"), "domain_controller_compromise": ("SEV1", "network_change", "T1003"),
-    "ad_compromise": ("SEV1", "network_change", "T1003"), "defense_evasion": ("SEV1", "network_change", "T1562"),
+    "ad_compromise": ("SEV1", "network_change", "T1003"), "defense_evasion": ("SEV1", "network_change", "T1685"),
     "credential_compromise_privesc": ("SEV2", "credential_operation", "T1078"), "lateral_movement": ("SEV2", "network_change", "T1021"),
     "single_account_compromise": ("SEV3", "credential_operation", "T1078"), "security_alert": ("SEV4", None, None),
 }

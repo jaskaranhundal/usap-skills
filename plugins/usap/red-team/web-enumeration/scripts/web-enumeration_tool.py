@@ -19,7 +19,7 @@ out of scope or unauthorized. Read-only analysis. Stdlib only.
 from __future__ import annotations
 
 import argparse
-import fnmatch
+import importlib.util
 import json
 import re
 import sys
@@ -30,6 +30,9 @@ from typing import Any, Dict, List, Optional, Tuple
 SLUG = "web-enumeration"
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
+_scope_spec = importlib.util.spec_from_file_location("scope_match", REPO_ROOT / "shared" / "scripts" / "scope_match.py")
+scope_match = importlib.util.module_from_spec(_scope_spec)
+_scope_spec.loader.exec_module(scope_match)  # type: ignore[union-attr]
 
 # SKILL.md Path Priority Classification: (regex, priority, why)
 PRIORITY_RULES: List[Tuple[re.Pattern, str, str]] = [
@@ -50,17 +53,6 @@ PRIO_RANK = {"P1": 3, "P2": 2, "P3": 1, "P4": 0}
 
 def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def _in_scope(target: str, rules: List[str]) -> bool:
-    if not rules:
-        return False
-    t = str(target).strip().lower().replace("https://", "").replace("http://", "").split("/")[0]
-    for r in rules:
-        r = str(r).strip().lower()
-        if r == t or fnmatch.fnmatch(t, r) or t.endswith(r.lstrip("*.")):
-            return True
-    return False
 
 
 def _classify(path: str) -> Tuple[str, str]:
@@ -106,7 +98,7 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
                 "rationale": "SKILL.md requires explicit authorization and scope validation before ranking enumeration for probing.", "confidence": 1.0, "severity": "informational",
                 "key_findings": [f"Refuse: {target} unauthorized"], "evidence_references": [{"source": "local://shared/scripts/bb_scope_enforcer.py", "ref": "authorization prerequisite"}],
                 "next_agents": [], "human_approval_required": False, "timestamp_utc": _now(), "ranked_targets": [], "_exit": 2}
-    if not _in_scope(target, scope):
+    if not scope_match.in_scope(target, scope, (t.get("scope") or {}).get("out_of_scope")):
         return {"agent_slug": SLUG, "intent_type": "block", "action": f"Refuse: {target} is not in the engagement scope.",
                 "rationale": "bb_scope_enforcer rules do not match the target; out-of-scope hosts are never probed.", "confidence": 1.0, "severity": "informational",
                 "key_findings": [f"Refuse: {target} out of scope"], "evidence_references": [{"source": "local://shared/scripts/bb_scope_enforcer.py", "ref": f"{target} not in scope"}],

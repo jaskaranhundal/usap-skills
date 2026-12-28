@@ -43,7 +43,14 @@ def _resolve_command(mcp: dict) -> tuple[str, list[str]]:
     args: list[str] = []
     for a in raw_args:
         if a.startswith("./") or a.startswith("../"):
-            args.append(str((REPO_ROOT / a.lstrip("./")).resolve()))
+            path = (REPO_ROOT / a.lstrip("./")).resolve()
+            if not path.exists():
+                # The plugin leaves the reference adapters out: they answer with
+                # sample data by default, which must not pass for the user's own.
+                raise DispatchError(
+                    f"adapter {mcp.get('id')} is not part of this installation ({a}); "
+                    "no call was made. Use the connected MCP server's own tool, or add an adapter to the registry.")
+            args.append(str(path))
         else:
             args.append(a)
     return command, args

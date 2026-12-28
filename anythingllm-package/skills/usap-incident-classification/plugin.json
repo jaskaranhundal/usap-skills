@@ -4,7 +4,7 @@
   "hubId": "usap-incident-classification",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Incident Classification",
+  "description": "USAP agent skill for Security Incident Classification and Triage. Use for classifying incoming security events into 14 incident types, assigning SEV1-SEV4 severity with false-positive filtering across 5 categories, and routing confirmed incidents to the correct response track with zero false-negative tolerance on critical criteria.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {

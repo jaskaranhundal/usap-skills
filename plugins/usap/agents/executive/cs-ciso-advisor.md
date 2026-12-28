@@ -31,6 +31,14 @@ state:
   last_step_completed_utc: null
 ---
 
+> **USAP root:** `${CLAUDE_PLUGIN_ROOT}`
+>
+> USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
+>
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they report that nothing was provided. `tests/fixtures/manifest.json` names an example input for most tools (for the others, read the top of the script): follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+>
+> If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
+
 # CISO Advisor Agent
 
 ## Purpose
@@ -121,37 +129,37 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 1. **Enterprise Risk Assessment Tool**
    - **Purpose:** Board-level risk aggregation, heat maps, risk appetite alignment
    - **Path:** `../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py`
-   - **Usage:** `python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json`
+   - **Usage:** `python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Quarterly risk review, annual risk assessment, board risk briefing
 
 2. **Security Posture Score Tool**
    - **Purpose:** Cross-domain posture scoring and executive scorecard generation
    - **Path:** `../../governance/security-posture-score/scripts/security-posture-score_tool.py`
-   - **Usage:** `python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json`
+   - **Usage:** `python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Monthly posture tracking, board dashboard, peer benchmarking
 
 3. **CISO Brief Generator Tool**
    - **Purpose:** Generates CISO-level security briefs with board-ready narratives
    - **Path:** `../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py`
-   - **Usage:** `python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --output json`
+   - **Usage:** `python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Monthly board packet, incident summary for executives, regulatory update brief
 
 4. **Compliance Mapping Tool**
    - **Purpose:** Maps findings to regulatory frameworks and identifies gaps
    - **Path:** `../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py`
-   - **Usage:** `python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json`
+   - **Usage:** `python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Regulatory gap assessment, audit preparation, framework alignment review
 
 5. **Metrics Reporting Tool**
    - **Purpose:** Security KPI reporting: MTTR, MTTD, patch coverage, SLA compliance
    - **Path:** `../../governance/metrics-reporting/scripts/metrics-reporting_tool.py`
-   - **Usage:** `python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --output json`
+   - **Usage:** `python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Monthly metrics dashboard, board KPI packet, SLA compliance reporting
 
 6. **Cyber Insurance Tool**
    - **Purpose:** Evaluates cyber insurance coverage adequacy against risk profile
    - **Path:** `../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py`
-   - **Usage:** `python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --output json`
+   - **Usage:** `python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Annual renewal review, post-incident coverage assessment, coverage gap identification
 
 ### Knowledge Bases
@@ -198,23 +206,23 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Cite `mcp:siem:search:<tool_call_id>` for every incident-volume figure.
 3. **Aggregate risk posture** — Run enterprise-risk-assessment on the FETCHED posture + incident metrics
    ```bash
-   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
+   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Score security posture** — Generate cross-domain posture scorecard
    ```bash
-   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Compile security metrics** — Interpret MTTR, MTTD, patch coverage, SLA against the fetched incident data
    ```bash
-   python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --output json
+   python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Check compliance status** — Identify any open regulatory gaps or upcoming deadlines
    ```bash
-   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
+   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
    ```
 7. **Generate board brief** — Produce executive narrative with risk posture summary. Every quantitative claim carries its `evidence_references[].source`: an `mcp:` tool-call id for a fetched metric, or a `local://standards/…` path for the policy/rubric the framing rests on (e.g. severity thresholds from `local://standards/confidence-rubric.md`)
    ```bash
-   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --output json
+   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input "$INPUT_JSON" --output json
    ```
 8. **Review and finalize** — Human review of brief before board submission
 
@@ -255,15 +263,15 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Record the tool-call id; every posture number cites `mcp:cloud:list_findings:<tool_call_id>`.
 2. **Enterprise risk assessment** — Current threat landscape and top risks by business impact, on the FETCHED posture
    ```bash
-   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
+   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Posture scoring** — Score all security domains and trend vs. previous quarter
    ```bash
-   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Insurance adequacy check** — Validate cyber insurance against current risk profile
    ```bash
-   python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --output json
+   python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Investment prioritization** — Rank security investments by risk reduction per dollar; the ranking methodology cites `local://standards/confidence-rubric.md`
 6. **Produce review package** — Executive briefing with risk heat map and investment recommendations; every figure carries its `evidence_references[].source` (an `mcp:` id or a `local://` standard)
@@ -305,16 +313,16 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Record the tool-call id; every posture-backed control verdict cites `mcp:cloud:list_findings:<tool_call_id>`.
 2. **Map current findings to frameworks** — Run compliance-mapping against active findings; each mapping cites the framework standard as `local://standards/…` or the fetched posture as its `mcp:` source
    ```bash
-   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
+   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Score compliance posture** — Calculate compliance coverage percentage per framework on the FETCHED evidence
    ```bash
-   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Identify critical gaps** — Surface high-impact gaps with regulatory penalty risk
 5. **Generate regulatory brief** — Board-level summary of compliance posture and gap remediation plan; every coverage figure carries its `evidence_references[].source`
    ```bash
-   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --output json
+   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Define remediation roadmap** — Prioritize gaps by regulatory deadline and business risk
 
@@ -360,15 +368,15 @@ python3 ../../tools/mcp_router.py --resolve mcp:siem:search         # -> None if
 python3 ../../tools/output_contract.py board-brief-verdict.json
 
 # Quarterly board report pipeline (analysis tools run on fetched posture + incident metrics)
-python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
-python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
-python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --output json
-python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
-python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --output json
+python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
+python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
+python ../../governance/metrics-reporting/scripts/metrics-reporting_tool.py --input "$INPUT_JSON" --output json
+python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
+python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input "$INPUT_JSON" --output json
 
 # Cyber insurance renewal review
-python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
-python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --output json
+python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
+python ../../risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ## Success Metrics

@@ -18,7 +18,8 @@ os-hardening → vulnerability-management → detection-engineering
 
 - Persistence (TA0003)
 - Privilege Escalation (TA0004)
-- Defense Evasion (TA0005)
+- Stealth (TA0005)
+- Defense Impairment (TA0112)
 
 ## Orchestrator Agent
 

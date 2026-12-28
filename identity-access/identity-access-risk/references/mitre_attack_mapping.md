@@ -124,9 +124,9 @@ Always trace the full chain back to the originating credentials.
 
 ---
 
-### T1562 — Impair Defenses
+### T1685 — Disable or Modify Tools
 
-#### T1562.008 — Disable or Modify Cloud Logs
+#### T1685.002 — Disable or Modify Cloud Log
 
 **This is the highest-urgency indicator. Always escalate to SEV1.**
 
@@ -203,7 +203,7 @@ T1098.001   Account Manipulation: Additional Cloud Credentials
 T1550.001   Use Alternate Authentication Material: Application Access Token
 T1110.004   Brute Force: Credential Stuffing
 T1556.006   Modify Authentication Process: Multi-Factor Authentication
-T1562.008   Impair Defenses: Disable or Modify Cloud Logs
+T1685.002   Disable or Modify Tools: Disable or Modify Cloud Log
 T1530       Data from Cloud Storage
 T1619       Cloud Storage Object Discovery
 T1087.004   Account Discovery: Cloud Account

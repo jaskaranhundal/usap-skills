@@ -4,7 +4,7 @@
   "hubId": "usap-identity-access-risk",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Identity Access Risk",
+  "description": "USAP agent skill for Identity and Access Risk Assessment. Use for IAM anomaly detection, privilege escalation path analysis, over-permissioned role scoring, CloudTrail behavioral review, dormant credential identification, and transitive permission chain mapping across AWS, Azure, and GCP.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {

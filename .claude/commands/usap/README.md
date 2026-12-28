@@ -54,23 +54,23 @@ The skill's `## Persona` and `## Reasoning Procedure` sections become Claude's a
 
 Skills are organized by domain. Use the slug (directory name) with `/usap:run`:
 
-**Detection:** `threat-hunting`, `secrets-exposure`, `behavioral-analytics`, `telemetry-signal-quality`, `network-exposure`, `attack-surface-management`, `deception-honeypot`, `detection-engineering`, `threat-intelligence`
+**Detection:** `threat-hunting`, `secrets-exposure`, `behavioral-analytics`, `telemetry-signal-quality`, `network-exposure`, `attack-surface-management`, `deception-honeypot`, `detection-engineering`, `threat-intelligence`, `malware-triage`, `phishing-triage`
 
 **Response:** `zero-day-response`, `containment-advisor`, `incident-classification`, `forensics`, `zero-day-response-governance`
 
 **Governance:** `security-architecture`, `security-policy-control`, `security-awareness`, `findings-tracker`, `vulnerability-management`, `metrics-reporting`, `security-posture-score`, `ciso-brief-generator`, `knowledge-management`, `security-roadmap-planner`, `security-debt-tracker`
 
-**AppSec/DevSecOps:** `appsec-code-review`, `sast-dast-coordinator`, `supply-chain-risk`, `supply-chain-simulation`, `build-integrity`, `devsecops-pipeline`, `secure-sdlc`, `security-requirements-review`
+**AppSec/DevSecOps:** `appsec-code-review`, `sast-dast-coordinator`, `supply-chain-risk`, `supply-chain-simulation`, `build-integrity`, `devsecops-pipeline`, `secure-sdlc`, `security-requirements-review`, `mobile-app-security`
 
 **Cloud/Infra:** `cloud-security-posture`, `iac-security`, `cloud-workload-protection`, `endpoint-os-security`, `ot-iot-device-security`
 
-**Identity/Access:** `identity-access-risk`, `data-security-classification`, `cryptography-key-management`, `insider-physical-risk`
+**Identity/Access:** `identity-access-risk`, `data-security-classification`, `cryptography-key-management`, `insider-physical-risk`, `saas-oauth-risk`, `active-directory-security`
 
-**Platform/AI:** `orchestrator`, `tool-execution-broker`, `guardrail`, `ai-agent-security`, `ai-ethics-governance`, `agent-integrity-monitor`, `third-party-vendor-risk`
+**Platform/AI:** `orchestrator`, `tool-execution-broker`, `guardrail`, `ai-agent-security`, `mcp-server-security`, `ai-ethics-governance`, `agent-integrity-monitor`, `third-party-vendor-risk`, `coding-agent-security`
 
 **Red Team:** `red-team-planner`, `red-team-operations`, `safe-exploitation`, `attack-path-analysis`, `ai-red-teaming`, `security-research`
 
-**Risk/Compliance:** `enterprise-risk-assessment`, `risk-threat-modeling`, `compliance-mapping`, `privacy-dpia`, `quantum-security-readiness`, `regulatory-horizon`, `cyber-insurance`, `internal-audit-assurance`
+**Risk/Compliance:** `enterprise-risk-assessment`, `risk-threat-modeling`, `compliance-mapping`, `privacy-dpia`, `quantum-security-readiness`, `cra-incident-reporting`, `regulatory-horizon`, `cyber-insurance`, `internal-audit-assurance`
 
 ---
 

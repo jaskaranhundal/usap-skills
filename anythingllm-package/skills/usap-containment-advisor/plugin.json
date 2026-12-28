@@ -4,7 +4,7 @@
   "hubId": "usap-containment-advisor",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Containment Advisor",
+  "description": "USAP agent skill for Incident Containment Strategy. Use for selecting the most targeted containment action for confirmed threats, blast-radius assessment across 10 threat types, production impact quantification, and preparing human-approval-gated containment plans for network isolation, credential revocation, or firewall changes.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {

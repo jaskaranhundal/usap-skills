@@ -35,12 +35,12 @@ All five skills are `read_only` for discovery and analysis. Configuration change
 
 | Tool | Location | Key Flags | Output |
 |---|---|---|---|
-| `cloud-security-posture_tool.py` | `cloud-security-posture/scripts/` | `--provider aws\|azure\|gcp`, `--account-id`, `--output json\|table` | CSPM findings with CIS check IDs, severity, compliance mapping, drift flag |
-| `iac-security_tool.py` | `iac-security/scripts/` | `--target terraform\|cloudformation\|kubernetes\|helm`, `--dir`, `--output json` | Misconfiguration findings with `block_pr` flag, compliance score |
+| `cloud-security-posture_tool.py` | `cloud-security-posture/scripts/` | `--input`, `--output json` | CSPM findings with CIS check IDs, severity, compliance mapping, drift flag |
+| `iac-security_tool.py` | `iac-security/scripts/` | `--input`, `--output json` | Misconfiguration findings with `block_pr` flag, compliance score |
 | `container-image-scan_tool.py` | `container-image-scan/scripts/` | `--image`, `--scanner trivy\|grype\|snyk`, `--output json\|table` | 11-field contract payload with per-finding component classification (base-image OS package / application dependency / unexpected layer) and block-deploy/fix-by-sla-window/track/accept action |
-| `endpoint-os-security_tool.py` | `endpoint-os-security/scripts/` | `--os windows\|linux\|macos`, `--host`, `--output json` | Hardening score, EDR coverage status, CIS drift, patch priority matrix |
-| `ot-iot-device-security_tool.py` | `ot-iot-device-security/scripts/` | `--zone 0-5`, `--env ot\|iot\|mixed`, `--output json` | Purdue zone risk assessment, segmentation gaps, compensating controls |
-| `cloud-workload-protection_tool.py` | `cloud-workload-protection/scripts/` | `--target containers\|serverless`, `--cluster`, `--output json` | CWPP coverage gaps, runtime anomalies, escape indicators |
+| `endpoint-os-security_tool.py` | `endpoint-os-security/scripts/` | `--input`, `--output json` | Hardening score, EDR coverage status, CIS drift, patch priority matrix |
+| `ot-iot-device-security_tool.py` | `ot-iot-device-security/scripts/` | `--input`, `--output json` | Purdue zone risk assessment, segmentation gaps, compensating controls |
+| `cloud-workload-protection_tool.py` | `cloud-workload-protection/scripts/` | `--input`, `--output json` | CWPP coverage gaps, runtime anomalies, escape indicators |
 
 All tools accept `--help` for full usage and `--output json` for machine-readable output.
 
@@ -155,8 +155,7 @@ Trigger: PR opened or IaC file changed in CI/CD pipeline.
 Action: Scan Terraform, CloudFormation, Kubernetes manifests, and Helm charts for misconfigurations. Block the PR if any Critical finding (public S3, IAM wildcard, secret in code, SSH open to 0.0.0.0/0) is present. Cascade passing results with compliance score to `findings-tracker`.
 
 ```bash
-python cloud-infra/iac-security/scripts/iac-security_tool.py \
-  --target terraform --dir ./infrastructure --output json
+python cloud-infra/iac-security/scripts/iac-security_tool.py --input input.json --output json
 ```
 
 **Step 2 — Cloud Posture Scan (cloud-security-posture)**
@@ -164,8 +163,7 @@ Trigger: Deployment event, daily scheduled scan, or IaC drift detected.
 Action: Collect current cloud resource configurations for all accounts, subscriptions, and projects. Run all CIS Benchmark checks. Apply severity modifiers. Detect drift against last baseline. Map findings to CIS, NIST 800-53, SOC 2, PCI DSS, HIPAA. Cascade Critical production findings to the USAP orchestrator immediately.
 
 ```bash
-python cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py \
-  --provider aws --account-id 123456789012 --output json
+python cloud-infra/cloud-security-posture/scripts/cloud-security-posture_tool.py --input input.json --output json
 ```
 
 **Step 3 — Workload Runtime Assessment (cloud-workload-protection)**
@@ -173,8 +171,7 @@ Trigger: Completion of Step 2 or new container workload deployed.
 Action: Assess CWPP tool coverage across all pods and serverless functions. Detect runtime anomalies and container escape indicators. Evaluate Lambda/Function permission sprawl. Escalate container escape events to `incident-commander` (SEV1) immediately.
 
 ```bash
-python cloud-infra/cloud-workload-protection/scripts/cloud-workload-protection_tool.py \
-  --target containers --cluster prod-eks --output json
+python cloud-infra/cloud-workload-protection/scripts/cloud-workload-protection_tool.py --input input.json --output json
 ```
 
 **Step 4 — Endpoint Hardening Check (endpoint-os-security)**
@@ -182,8 +179,7 @@ Trigger: Completion of Step 3 or new endpoint enrolled.
 Action: Evaluate hardening baseline compliance (CIS Level 1/2, DISA STIG). Assess EDR coverage and alert on gaps. Identify missing patches by CVSS score and CISA KEV status. Produce patch priority matrix with SLA windows.
 
 ```bash
-python cloud-infra/endpoint-os-security/scripts/endpoint-os-security_tool.py \
-  --os linux --host prod-bastion-01 --output json
+python cloud-infra/endpoint-os-security/scripts/endpoint-os-security_tool.py --input input.json --output json
 ```
 
 **Step 5 — OT Environment Assessment (ot-iot-device-security)** (if in scope)
@@ -191,8 +187,7 @@ Trigger: Scheduled quarterly OT assessment or OT incident.
 Action: Map all Purdue model zones. Identify segmentation gaps in the IT/OT DMZ. Assess default credentials on IoT devices. Flag safety-system risks as Critical regardless of other severity modifiers. All recommended actions include compensating controls and require co-approval.
 
 ```bash
-python cloud-infra/ot-iot-device-security/scripts/ot-iot-device-security_tool.py \
-  --zone 3 --env ot --output json
+python cloud-infra/ot-iot-device-security/scripts/ot-iot-device-security_tool.py --input input.json --output json
 ```
 
 **Step 6 — Aggregate and Report**
@@ -210,8 +205,8 @@ The skills in this domain map to the MITRE ATT&CK Enterprise and ICS matrices as
 |---|---|---|
 | Valid Accounts — Cloud | T1078.004 | cloud-security-posture (IAM anomaly → cascade to identity-access-risk) |
 | Exploit Public-Facing Application | T1190 | cloud-security-posture (internet-facing resources), cloud-workload-protection, container-image-scan (vulnerable base-image/dependency component reachable from a public-facing image) |
-| Drive-by Compromise (HMI) | T1817 (ICS) | ot-iot-device-security |
-| Default Credentials (IoT) | T1812 (ICS) | ot-iot-device-security |
+| Drive-by Compromise (HMI) | T0817 (ICS) | ot-iot-device-security |
+| Default Credentials (IoT) | T0812 (ICS) | ot-iot-device-security |
 
 ### Execution
 
@@ -240,13 +235,13 @@ The skills in this domain map to the MITRE ATT&CK Enterprise and ICS matrices as
 | Escape to Host | T1611 | cloud-workload-protection (privileged container detection) |
 | Exploitation for Privilege Escalation | T1068 | endpoint-os-security (patch priority matrix) |
 
-### Defense Evasion
+### Defense Impairment
 
 | Technique | ID | Detecting Skill |
 |---|---|---|
 | Modify Cloud Compute Infrastructure | T1578 | cloud-security-posture (drift detection) |
-| Impair Defenses — Disable Cloud Logs | T1562.008 | cloud-security-posture (CloudTrail / Azure Monitor checks) |
-| Impair Defenses — Disable or Modify Tools | T1562.001 | endpoint-os-security (EDR agent offline detection) |
+| Disable or Modify Cloud Log | T1685.002 | cloud-security-posture (CloudTrail / Azure Monitor checks) |
+| Disable or Modify Tools | T1685 | endpoint-os-security (EDR agent offline detection) |
 
 ### Credential Access
 

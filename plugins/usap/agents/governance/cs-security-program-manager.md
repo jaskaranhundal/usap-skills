@@ -13,6 +13,14 @@ state:
   last_step_completed_utc: null
 ---
 
+> **USAP root:** `${CLAUDE_PLUGIN_ROOT}`
+>
+> USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
+>
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they report that nothing was provided. `tests/fixtures/manifest.json` names an example input for most tools (for the others, read the top of the script): follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+>
+> If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
+
 # Security Program Manager Agent
 
 ## Purpose
@@ -108,28 +116,28 @@ If a required input document is not found, announce the gap and proceed with ava
 
 ```bash
 # Posture baseline
-python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
 
 # Roadmap construction
-python ../../governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py --output json
+python ../../governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py --input "$INPUT_JSON" --output json
 
 # Debt aging
-python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --output json
+python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --input "$INPUT_JSON" --output json
 
 # Risk quantification
-python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
+python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
 
 # Compliance gaps
-python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
+python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
 
 # Attack surface
-python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --output json
+python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --input "$INPUT_JSON" --output json
 
 # Vulnerability SLA
-python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py --output json
+python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py --input "$INPUT_JSON" --output json
 
 # Behavioral drift
-python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ---
@@ -154,27 +162,27 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 1. **Assess current posture**
    ```bash
-   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --output json
+   python ../../governance/security-posture-score/scripts/security-posture-score_tool.py --input "$INPUT_JSON" --output json
    ```
 
 2. **Quantify enterprise risk**
    ```bash
-   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --output json
+   python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" --output json
    ```
 
 3. **Map compliance gaps**
    ```bash
-   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --output json
+   python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" --output json
    ```
 
 4. **Build roadmap** — Run security-roadmap-planner on combined posture + risk + compliance data
    ```bash
-   python ../../governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py --output json
+   python ../../governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py --input "$INPUT_JSON" --output json
    ```
 
 5. **Produce program plan** — 12-month roadmap with quarterly milestones, investment priorities, and named owners for each initiative; route to cs-ciso-advisor for board-ready framing
    ```bash
-   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --audience board --format narrative --output json
+   python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input /tmp/brief-input.json --output json
    ```
 
 **Expected Output:** 12-month security program roadmap with: posture gap list, risk-prioritized initiative list, quarterly milestones, investment requirements, and success metrics per initiative.
@@ -209,22 +217,22 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 1. **Surface aging security debt**
    ```bash
-   python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --output json
+   python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --input "$INPUT_JSON" --output json
    ```
 
 2. **Check attack surface for drift**
    ```bash
-   python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --output json
+   python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --input "$INPUT_JSON" --output json
    ```
 
 3. **Sweep vulnerability SLA status**
    ```bash
-   python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py --output json
+   python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py --input "$INPUT_JSON" --output json
    ```
 
 4. **Check behavioral baselines for passive anomalies** (no alert trigger — look for slow drift)
    ```bash
-   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --output json
+   python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" --output json
    ```
 
 5. **Compile scan digest** — aggregate all signals; deduplicate; produce findings by severity; assign each finding to a next agent:
@@ -321,14 +329,14 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 ```bash
 # Step 1: Posture baseline
 python ../../governance/security-posture-score/scripts/security-posture-score_tool.py \
-  --domains all --period last-quarter --output json > /tmp/posture.json
+  --input /tmp/posture-input.json --output json > /tmp/posture.json
 
 # Step 2: Risk quantification
-python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py \
+python ../../risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/risk.json
 
 # Step 3: Compliance gaps
-python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py \
+python ../../risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/compliance.json
 
 # Step 4: Build roadmap from combined inputs
@@ -338,27 +346,27 @@ python ../../governance/security-roadmap-planner/scripts/security-roadmap-planne
 
 # Step 5: Board-ready framing
 python ../../governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py \
-  --audience board --format narrative --output json
+  --input /tmp/brief-input.json --output json
 ```
 
 ### Proactive Scan Run
 
 ```bash
 # Step 1: Debt aging (primary passive signal)
-python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py \
+python ../../governance/security-debt-tracker/scripts/security-debt-tracker_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/debt.json
 echo "Debt tracker exit code: $?"
 
 # Step 2: ASM drift
-python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py \
+python ../../detection/attack-surface-management/scripts/attack-surface-management_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/asm.json
 
 # Step 3: Vulnerability SLA sweep
 python ../../governance/vulnerability-management/scripts/vulnerability-management_tool.py \
-  --scope enterprise --cvss-floor 4.0 --output json > /tmp/vulns.json
+  --input /tmp/findings.json --output json > /tmp/vulns.json
 
 # Step 4: Behavioral drift (passive mode — no alert trigger)
-python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py \
+python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py --input "$INPUT_JSON" \
   --output json > /tmp/behavior.json
 ```
 
@@ -366,16 +374,16 @@ python ../../detection/behavioral-analytics/scripts/behavioral-analytics_tool.py
 
 ```bash
 # Security requirements baseline
-python ../../appsec-devsecops/security-requirements-review/scripts/security-requirements-review_tool.py \
+python ../../appsec-devsecops/security-requirements-review/scripts/security-requirements-review_tool.py --input "$INPUT_JSON" \
   --output json
 
 # Threat model construction
-python ../../risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py \
+python ../../risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py --input "$INPUT_JSON" \
   --output json
 
 # Architecture control coverage
 python ../../governance/security-architecture/scripts/security-architecture_tool.py \
-  --architecture zero-trust --framework nist-sp-800-207 --output json
+  --input /tmp/architecture.json --output json
 ```
 
 ---

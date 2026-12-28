@@ -1,0 +1,12 @@
+{
+  "app": "Example Shop",
+  "build": "release",
+  "manifest": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\" package=\"com.example.shop\">\n  <uses-sdk android:minSdkVersion=\"26\" android:targetSdkVersion=\"35\"/>\n  <application android:debuggable=\"true\" android:networkSecurityConfig=\"@xml/net\">\n    <activity android:name=\".Main\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity>\n    <activity android:name=\".Login\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.VIEW\"/><category android:name=\"android.intent.category.BROWSABLE\"/><data android:scheme=\"exampleshop\"/></intent-filter></activity>\n    <provider android:name=\".OrdersProvider\" android:authorities=\"com.example.shop.orders\" android:exported=\"true\"/>\n  </application>\n</manifest>",
+  "network_config": "<network-security-config>\n  <base-config cleartextTrafficPermitted=\"false\"><trust-anchors><certificates src=\"system\"/><certificates src=\"user\"/></trust-anchors></base-config>\n</network-security-config>",
+  "facts": {
+    "server_enforces_authorization": true,
+    "accepts_any_certificate": false,
+    "tokens_in_plain_storage": true,
+    "secrets_in_app": false
+  }
+}

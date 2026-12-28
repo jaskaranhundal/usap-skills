@@ -1,0 +1,1 @@
+../../../platform-ai/mcp-server-security/SKILL.md

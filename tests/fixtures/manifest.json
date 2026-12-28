@@ -426,6 +426,84 @@
       "input": "tests/fixtures/risk-threat-modeling-input.json",
       "expect_exit": 2,
       "note": "risk-threat-modeling real-tool fixture"
+    },
+    {
+      "tool": "appsec-devsecops/appsec-customize/scripts/appsec-customize_tool.py",
+      "input": "tests/fixtures/appsec-customize-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
+    },
+    {
+      "tool": "appsec-devsecops/threat-model/scripts/threat-model_tool.py",
+      "input": "tests/fixtures/threat-model-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
+    },
+    {
+      "tool": "webapp-security/api-security-posture/scripts/api-security-posture_tool.py",
+      "input": "tests/fixtures/api-security-posture-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
+    },
+    {
+      "tool": "webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py",
+      "input": "tests/fixtures/owasp-top10-classifier-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
+    },
+    {
+      "tool": "webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py",
+      "input": "tests/fixtures/webapp-risk-triage-input.json",
+      "expect_exit": 0,
+      "note": "the tool's demo input"
+    },
+    {
+      "tool": "platform-ai/mcp-server-security/scripts/mcp-server-security_tool.py",
+      "input": "tests/fixtures/mcp-server-security-input.json",
+      "expect_exit": 2,
+      "note": "one clean server and one with a poisoned, changed tool: block with approval required"
+    },
+    {
+      "tool": "identity-access/saas-oauth-risk/scripts/saas-oauth-risk_tool.py",
+      "input": "tests/fixtures/saas-oauth-risk-input.json",
+      "expect_exit": 2,
+      "note": "compromised vendor token, risky consent and a help-desk takeover sequence: respond with approval required"
+    },
+    {
+      "tool": "risk-compliance/cra-incident-reporting/scripts/cra-incident-reporting_tool.py",
+      "input": "tests/fixtures/cra-incident-reporting-input.json",
+      "expect_exit": 2,
+      "note": "one deadline missed, one running, one event not reportable: escalate"
+    },
+    {
+      "tool": "detection/phishing-triage/scripts/phishing-triage_tool.py",
+      "input": "tests/fixtures/phishing-triage-input.json",
+      "expect_exit": 2,
+      "note": "look-alike sender and link, user entered a password: respond with approval required"
+    },
+    {
+      "tool": "detection/malware-triage/scripts/malware-triage_tool.py",
+      "input": "tests/fixtures/malware-triage-input.json",
+      "expect_exit": 2,
+      "note": "known-bad hash with damaging behaviour that ran: respond with approval required"
+    },
+    {
+      "tool": "platform-ai/coding-agent-security/scripts/coding-agent-security_tool.py",
+      "input": "tests/fixtures/coding-agent-security-input.json",
+      "expect_exit": 2,
+      "note": "unknown repository with a start hook, a poisoned AGENTS.md and an open workflow: block"
+    },
+    {
+      "tool": "identity-access/active-directory-security/scripts/active-directory-security_tool.py",
+      "input": "tests/fixtures/active-directory-security-input.json",
+      "expect_exit": 2,
+      "note": "crackable admin service account, DCSync right and an ESC1 template"
+    },
+    {
+      "tool": "appsec-devsecops/mobile-app-security/scripts/mobile-app-security_tool.py",
+      "input": "tests/fixtures/mobile-app-security-input.json",
+      "expect_exit": 1,
+      "note": "debuggable release build with an open provider and user certificates: hold"
     }
   ]
 }

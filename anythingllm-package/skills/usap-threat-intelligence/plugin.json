@@ -4,7 +4,7 @@
   "hubId": "usap-threat-intelligence",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Threat Intelligence",
+  "description": "USAP agent skill for Threat Intelligence Enrichment and Attribution. Use for IOC enrichment, adversary TTP mapping to MITRE ATT&CK, threat actor attribution, intelligence-driven detection prioritization, and converting raw indicators into actionable detection or control recommendations.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {
