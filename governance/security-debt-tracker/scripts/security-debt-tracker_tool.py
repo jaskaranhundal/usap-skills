@@ -8,7 +8,8 @@ rate, and debt bucket classification (current / overdue / critical_debt).
 Exit codes:
   0 — Debt stable (no overdue items, accumulation_rate <= 0)
   1 — Debt accumulating (overdue items present OR positive accumulation rate)
-  2 — Critical debt (critical/high finding with SLA breached 2x+)
+  2 — Critical debt (critical/high finding with SLA breached 2x+), or an input
+      error: a message on stderr and no payload
 
 Usage:
   python security-debt-tracker_tool.py --output json
@@ -20,6 +21,10 @@ import argparse
 import json
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 # SLA bands in days keyed by severity (normal, epss_escalated)
 SLA_BANDS = {
@@ -72,7 +77,7 @@ def compute_accumulation_rate(findings: list) -> float:
 
         if opened_str:
             try:
-                opened = datetime.fromisoformat(opened_str.replace("Z", "+00:00"))
+                opened = parse_date(opened_str)
                 if (now - opened).days <= 30:
                     new_count += 1
             except ValueError:
@@ -80,7 +85,7 @@ def compute_accumulation_rate(findings: list) -> float:
 
         if closed_str:
             try:
-                closed = datetime.fromisoformat(closed_str.replace("Z", "+00:00"))
+                closed = parse_date(closed_str)
                 if (now - closed).days <= 30:
                     closed_count += 1
             except ValueError:
@@ -91,7 +96,7 @@ def compute_accumulation_rate(findings: list) -> float:
     return round((new_count - closed_count) / weeks, 2)
 
 
-def analyze_debt(findings: list) -> dict:
+def analyze_debt(findings: list, input_path: Optional[str] = None) -> dict:
     """Run full debt analysis on a list of findings."""
     classified = [classify_finding(f) for f in findings]
 
@@ -146,7 +151,9 @@ def analyze_debt(findings: list) -> dict:
         key_findings.append(
             f"Debt accumulation rate: {accumulation_rate:+.2f} net new findings/week ({accumulation_direction})"
         )
-    if not key_findings:
+    if not total:
+        key_findings.append("No findings supplied; debt was not assessed.")
+    elif not key_findings:
         key_findings.append(
             f"All {total} finding(s) within SLA; accumulation rate stable. Debt health: GOOD."
         )
@@ -161,6 +168,15 @@ def analyze_debt(findings: list) -> dict:
     if not next_agents:
         next_agents = []
 
+    evidence = [{"source": "local://governance/security-debt-tracker/SKILL.md",
+                 "ref": "SLA reference bands and debt classification table"}]
+    if input_path:
+        try:
+            rel = Path(input_path).resolve().relative_to(REPO_ROOT).as_posix()
+            evidence.insert(0, {"source": f"local://{rel}", "ref": "findings input"})
+        except ValueError:  # outside the repository, so not a resolvable local:// source
+            pass
+
     return {
         "agent_slug": "security-debt-tracker",
         "intent_type": "analyze",
@@ -169,16 +185,18 @@ def analyze_debt(findings: list) -> dict:
             if exit_code == 2
             else "Accelerate remediation for overdue findings via vulnerability-management"
             if exit_code == 1
+            else "Supply findings; nothing was provided."
+            if not total
             else "Debt stable — document clean digest; no routing required"
         ),
         "rationale": (
             f"Security debt analysis of {total} finding(s): "
             f"{current_count} current, {overdue_count} overdue, {critical_debt_count} critical_debt"
         ),
-        "confidence": 0.90 if total > 0 else 0.50,
+        "confidence": 0.90 if total > 0 else 0.30,
         "severity": severity,
         "key_findings": key_findings,
-        "evidence_references": [],
+        "evidence_references": evidence,
         "debt_summary": {
             "total_findings": total,
             "current_count": current_count,
@@ -207,33 +225,28 @@ def analyze_debt(findings: list) -> dict:
 
 
 def load_input(args) -> list:
-    """Load findings from --input file, stdin, or return empty list."""
-    raw = None
-
-    if args.input:
-        with open(args.input, "r") as fh:
-            raw = json.load(fh)
-    elif not sys.stdin.isatty():
-        # stdin is a pipe but may be empty (CI, subprocess). Treat empty or
-        # unparseable stdin as "no findings supplied", not as a crash.
-        piped = sys.stdin.read().strip()
-        if piped:
-            try:
-                raw = json.loads(piped)
-            except json.JSONDecodeError as exc:
-                print(f"error: stdin is not valid JSON: {exc}", file=sys.stderr)
-                return []
-
-    if raw is None:
-        return []
+    """Load findings from --input or stdin. No input gives an empty list; input that
+    cannot be read raises ValueError, so it is never reported as "debt stable"."""
+    try:
+        if args.input:
+            text = Path(args.input).read_text(encoding="utf-8")
+        else:
+            text = "" if sys.stdin.isatty() else sys.stdin.read()
+        raw = json.loads(text) if args.input or text.strip() else {}
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"cannot read findings: {exc}") from exc
 
     # Accept either a top-level list or {"findings": [...]}
-    if isinstance(raw, list):
-        return raw
-    if isinstance(raw, dict):
-        return raw.get("findings", [])
+    findings = raw.get("findings") if isinstance(raw, dict) and raw else [] if raw == {} else raw
+    if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
+        raise ValueError('input must be a list of findings or {"findings": [...]}')
+    return findings
 
-    return []
+
+def parse_date(value: str) -> datetime:
+    """Parse an ISO 8601 date; one without a time zone is taken as UTC."""
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
 def main():
@@ -252,8 +265,12 @@ def main():
     )
     args = parser.parse_args()
 
-    findings = load_input(args)
-    result = analyze_debt(findings)
+    try:
+        findings = load_input(args)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        sys.exit(2)
+    result = analyze_debt(findings, args.input)
 
     if args.output == "json":
         print(json.dumps(result, indent=2))

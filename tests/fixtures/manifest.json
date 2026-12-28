@@ -98,6 +98,12 @@
       "note": "registry with a critical KEV finding overdue and a closed-without-verification finding"
     },
     {
+      "tool": "governance/security-debt-tracker/scripts/security-debt-tracker_tool.py",
+      "input": "tests/fixtures/security-debt-tracker-input.json",
+      "expect_exit": 2,
+      "note": "critical finding at three times its SLA, one high overdue, one medium current; one date without a time zone"
+    },
+    {
       "tool": "governance/metrics-reporting/scripts/metrics-reporting_tool.py",
       "input": "tests/fixtures/metrics-reporting-input.json",
       "expect_exit": 2,

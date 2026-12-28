@@ -1,0 +1,4 @@
+{"findings":[
+ {"id":"F-2001","title":"Unpatched VPN appliance","severity":"critical","age_days":45,"sla_days":15,"epss":0.92,"opened_date":"2026-07-22","status":"open"},
+ {"id":"F-2002","title":"Stale admin access key","severity":"high","age_days":38,"epss":0.0,"opened_date":"2026-07-29T00:00:00Z","status":"open"},
+ {"id":"F-2003","title":"Missing log retention policy","severity":"medium","age_days":12,"epss":0.0,"opened_date":"2026-08-24T00:00:00Z","status":"open"}]}

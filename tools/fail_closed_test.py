@@ -126,7 +126,7 @@ class UnreadableInput(unittest.TestCase):
         "incident-commander", "os-hardening", "owasp-top10-classifier", "patch-candidate",
         "persona-coverage-audit", "sast-dast-coordinator", "secrets-exposure", "threat-model",
         "vuln-scan", "web-app-pentest", "web-enumeration", "webapp-risk-triage",
-        "security-debt-tracker", "security-roadmap-planner",
+        "security-roadmap-planner",
     }
     # Reads design documents in any format, so any text is valid input.
     FREE_TEXT = {"security-requirements-review"}
