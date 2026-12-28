@@ -126,6 +126,10 @@ class UnreadableInput(unittest.TestCase):
         "incident-commander", "os-hardening", "owasp-top10-classifier", "patch-candidate",
         "persona-coverage-audit", "sast-dast-coordinator", "secrets-exposure", "threat-model",
         "vuln-scan", "web-app-pentest", "web-enumeration", "webapp-risk-triage",
+        # added by the feat/self-contained-plugin branch
+        "active-directory-security", "coding-agent-security", "cra-incident-reporting",
+        "malware-triage", "mcp-server-security", "mobile-app-security", "phishing-triage",
+        "saas-oauth-risk",
     }
     # Reads design documents in any format, so any text is valid input.
     FREE_TEXT = {"security-requirements-review"}
