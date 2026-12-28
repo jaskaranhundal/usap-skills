@@ -35,7 +35,7 @@ COMPLIANCE_MAP: Dict[str, List[str]] = {
     "open_security_group": ["CIS 5.2", "PCI DSS 1.3", "NIST AC-17"],
     "cloudtrail_disabled": ["CIS 3.1", "SOC2 CC7.2", "PCI DSS 10.1"],
     "mfa_disabled_root": ["CIS 1.5", "PCI DSS 8.3.2", "SOC2 CC6.3"],
-    "encryption_disabled": ["CIS 2.2", "PCI DSS 3.4", "HIPAA 164.312(e)"],
+    "encryption_disabled": ["CIS 2.2", "PCI DSS 3.5.1", "HIPAA 164.312(e)"],
     "root_access_key_active": ["CIS 1.4", "PCI DSS 7.1"],
     "unrestricted_ssh": ["CIS 5.2", "PCI DSS 1.3.1"],
     "unrestricted_rdp": ["CIS 5.3", "PCI DSS 1.3.1"],

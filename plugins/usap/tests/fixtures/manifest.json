@@ -98,6 +98,12 @@
       "note": "registry with a critical KEV finding overdue and a closed-without-verification finding"
     },
     {
+      "tool": "governance/security-debt-tracker/scripts/security-debt-tracker_tool.py",
+      "input": "tests/fixtures/security-debt-tracker-input.json",
+      "expect_exit": 2,
+      "note": "critical finding at three times its SLA, one high overdue, one medium current; one date without a time zone"
+    },
+    {
       "tool": "governance/metrics-reporting/scripts/metrics-reporting_tool.py",
       "input": "tests/fixtures/metrics-reporting-input.json",
       "expect_exit": 2,
@@ -108,6 +114,12 @@
       "input": "tests/fixtures/security-posture-score-input.json",
       "expect_exit": 1,
       "note": "seven-domain scorecard, composite 72 fair, rising vs prior"
+    },
+    {
+      "tool": "governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py",
+      "input": "tests/fixtures/security-roadmap-planner-input.json",
+      "expect_exit": 0,
+      "note": "four-domain posture score, three below the 65 threshold; the risk and compliance inputs used for the sample sit beside it"
     },
     {
       "tool": "governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py",
