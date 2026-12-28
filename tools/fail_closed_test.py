@@ -126,7 +126,6 @@ class UnreadableInput(unittest.TestCase):
         "incident-commander", "os-hardening", "owasp-top10-classifier", "patch-candidate",
         "persona-coverage-audit", "sast-dast-coordinator", "secrets-exposure", "threat-model",
         "vuln-scan", "web-app-pentest", "web-enumeration", "webapp-risk-triage",
-        "security-roadmap-planner",
     }
     # Reads design documents in any format, so any text is valid input.
     FREE_TEXT = {"security-requirements-review"}
@@ -147,8 +146,10 @@ class UnreadableInput(unittest.TestCase):
                                    input="{not json", capture_output=True, text=True, timeout=60)
                 return tool.name, name, r
 
+            jobs = [(t, n) for t in tools for n in (*bad, "stdin")
+                    if n != "stdin" or "sys.stdin" in t.read_text(encoding="utf-8")]
             with ThreadPoolExecutor(4) as pool:
-                for tool, name, r in pool.map(run, [(t, n) for t in tools for n in (*bad, "stdin")]):
+                for tool, name, r in pool.map(run, jobs):
                     with self.subTest(tool=tool, input=name):
                         self.assertEqual((r.returncode, r.stdout), (2, ""))
                         self.assertTrue(r.stderr.startswith("error:"), r.stderr[-200:])

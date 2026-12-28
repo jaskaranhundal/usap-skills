@@ -116,6 +116,12 @@
       "note": "seven-domain scorecard, composite 72 fair, rising vs prior"
     },
     {
+      "tool": "governance/security-roadmap-planner/scripts/security-roadmap-planner_tool.py",
+      "input": "tests/fixtures/security-roadmap-planner-input.json",
+      "expect_exit": 0,
+      "note": "four-domain posture score, three below the 65 threshold; the risk and compliance inputs used for the sample sit beside it"
+    },
+    {
       "tool": "governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py",
       "input": "tests/fixtures/ciso-brief-generator-input.json",
       "expect_exit": 0,
