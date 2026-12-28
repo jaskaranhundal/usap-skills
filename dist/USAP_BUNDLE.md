@@ -5655,7 +5655,7 @@ metadata:
   version: "1.0.0"
   author: USAP Team
   category: usap-devsecops
-  updated: 2026-03-10
+  updated: 2026-12-28
   agent_slug: "security-requirements-review"
 mitre_attack: [T1005, T1059, T1133, T1190, T1210, T1530, T1552.001]
 ---
@@ -5783,12 +5783,12 @@ python scripts/security-requirements-review_tool.py --input <path/to/doc> --outp
   "agent_slug": "security-requirements-review",
   "intent_type": "analyze",
   "action": "Escalate to risk-threat-modeling. Critical gap: admin API endpoint described without authentication requirement. PCI cardholder data storage without tokenization mentioned.",
-  "rationale": "Document classified as PRD. Extracted 3 critical gaps: unauthenticated admin endpoint (T1190), plaintext cardholder data storage (T1005), no rate limiting on payment API (T1190). PCI DSS Req 3.4 and 6.2 obligations identified without matching control descriptions.",
+  "rationale": "Document classified as PRD. Extracted 3 critical gaps: unauthenticated admin endpoint (T1190), plaintext cardholder data storage (T1005), no rate limiting on payment API (T1190). PCI DSS v4.0.1 Req 3.5.1 and 6.3.3 obligations identified without matching control descriptions.",
   "confidence": 0.87,
   "severity": "critical",
   "key_findings": [
     "Admin endpoint described without authentication requirement — maps to T1190",
-    "Cardholder data stored without tokenization — PCI DSS Req 3.4 violation",
+    "Cardholder data stored without tokenization — PCI DSS v4.0.1 Req 3.5.1 violation",
     "No rate limiting described on payment API — abuse vector"
   ],
   "evidence_references": [
@@ -7148,7 +7148,7 @@ metadata:
   version: "2.0.0"
   author: USAP Team
   category: usap-devsecops
-  updated: 2026-09-04
+  updated: 2026-12-28
   agent_slug: "iac-security"
 compatibility: "Requires the IaC source tree on disk (Terraform / CloudFormation / Kubernetes manifests / Helm charts). Read-only static analysis."
 allowed-tools: "checkov tfsec trivy kube-bench semgrep"
@@ -7262,7 +7262,7 @@ subjects:
 ## Compliance Framework Mapping
 | Control | CIS AWS | CIS K8s | NIST 800-53 | PCI DSS |
 |---------|---------|---------|------------|---------|
-| Encryption at rest | 2.1.1 | 3.1.2 | SC-28 | 3.4 |
+| Encryption at rest | 2.1.1 | 3.1.2 | SC-28 | 3.5.1 |
 | Least privilege IAM | 1.1-1.22 | 5.1.1 | AC-6 | 7.1 |
 | Network segmentation | 5.1-5.6 | 5.2.1 | SC-7 | 1.1 |
 | Audit logging | 3.1-3.14 | 3.2.1 | AU-2 | 10.1 |

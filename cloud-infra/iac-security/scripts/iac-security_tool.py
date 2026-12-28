@@ -35,7 +35,7 @@ REPO_ROOT = HERE.parents[2]
 
 # SKILL.md "Compliance Framework Mapping" rows, keyed by control class.
 COMPLIANCE = {
-    "encryption": {"CIS AWS": "2.1.1", "CIS K8s": "3.1.2", "NIST 800-53": "SC-28", "PCI DSS": "3.4"},
+    "encryption": {"CIS AWS": "2.1.1", "CIS K8s": "3.1.2", "NIST 800-53": "SC-28", "PCI DSS": "3.5.1"},
     "least_privilege": {"CIS AWS": "1.1-1.22", "CIS K8s": "5.1.1", "NIST 800-53": "AC-6", "PCI DSS": "7.1"},
     "network": {"CIS AWS": "5.1-5.6", "CIS K8s": "5.2.1", "NIST 800-53": "SC-7", "PCI DSS": "1.1"},
     "logging": {"CIS AWS": "3.1-3.14", "CIS K8s": "3.2.1", "NIST 800-53": "AU-2", "PCI DSS": "10.1"},
