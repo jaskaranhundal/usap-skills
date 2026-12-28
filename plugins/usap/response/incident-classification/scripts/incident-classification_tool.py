@@ -198,8 +198,10 @@ def main() -> int:
         raw = "" if sys.stdin.isatty() else sys.stdin.read()
         try:
             fact = json.loads(raw) if raw.strip() else {}
-        except json.JSONDecodeError:
-            fact = {}
+        except json.JSONDecodeError as exc:
+            print(f"error: stdin is not valid JSON: {exc}", file=sys.stderr); return 2
+    if not isinstance(fact, dict):
+        print("error: input must be a JSON object", file=sys.stderr); return 2
     p = analyse(fact, args.input)
     if args.output == "json":
         print(json.dumps(p, indent=2))

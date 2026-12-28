@@ -8,7 +8,11 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -109,6 +113,45 @@ class RedTeam(unittest.TestCase):
     def test_ai_red_teaming_needs_literal_authorization(self):
         analyse = load("red-team", "ai-red-teaming").analyse
         self.assertEqual(analyse({**fixture("ai-red-teaming"), "authorized": "false"})["intent_type"], "block")
+
+
+class UnreadableInput(unittest.TestCase):
+    """A crash exits 1, which most tools document as a real finding, so a bad input
+    file must be reported as an error: exit 2, a message on stderr, no payload."""
+
+    # Not converted yet. Remove a name once its tool passes.
+    PENDING = {
+        "api-security-posture", "appsec-code-review", "appsec-customize", "cloud-security-posture",
+        "container-image-scan", "credential-attacks", "detection-engineering", "finding-triage",
+        "incident-commander", "os-hardening", "owasp-top10-classifier", "patch-candidate",
+        "persona-coverage-audit", "sast-dast-coordinator", "secrets-exposure", "threat-model",
+        "vuln-scan", "web-app-pentest", "web-enumeration", "webapp-risk-triage",
+        "security-debt-tracker", "security-roadmap-planner",
+    }
+    # Reads design documents in any format, so any text is valid input.
+    FREE_TEXT = {"security-requirements-review"}
+
+    def test_bad_input_is_an_error_not_a_verdict(self):
+        tools = [t for t in sorted(REPO.glob("*/*/scripts/*_tool.py"))
+                 if t.parts[-3] not in self.PENDING | self.FREE_TEXT]
+        self.assertGreater(len(tools), 50)
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = {"string": '"x"', "null": "null", "malformed": "{not json"}
+            for name, text in bad.items():
+                (Path(tmp) / name).write_text(text, encoding="utf-8")
+
+            def run(job):
+                tool, name = job
+                source = ["--input", str(Path(tmp) / name)] if name != "stdin" else []
+                r = subprocess.run([sys.executable, str(tool), "--output", "json", *source], cwd=REPO,
+                                   input="{not json", capture_output=True, text=True, timeout=60)
+                return tool.name, name, r
+
+            with ThreadPoolExecutor(4) as pool:
+                for tool, name, r in pool.map(run, [(t, n) for t in tools for n in (*bad, "stdin")]):
+                    with self.subTest(tool=tool, input=name):
+                        self.assertEqual((r.returncode, r.stdout), (2, ""))
+                        self.assertTrue(r.stderr.startswith("error:"), r.stderr[-200:])
 
 
 if __name__ == "__main__":
