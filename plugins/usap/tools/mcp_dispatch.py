@@ -174,8 +174,17 @@ def dispatch(
                 "error": call_resp["error"].get("message", "unknown adapter error"),
             }
 
-        content = call_resp.get("result", {}).get("content", [])
+        result = call_resp.get("result", {})
+        content = result.get("content", [])
         text = content[0].get("text", "") if content else ""
+        if result.get("isError"):  # MCP reports a failed tool here, not as a JSON-RPC error
+            return {
+                "ok": False,
+                "adapter": mcp.get("id"),
+                "capability": capability_id,
+                "response": None,
+                "error": text or "the adapter reported a tool error without a message",
+            }
         # The adapter returns JSON-stringified content; parse for the caller.
         try:
             parsed = json.loads(text)

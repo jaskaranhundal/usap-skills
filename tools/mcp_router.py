@@ -50,6 +50,7 @@ from mcp_audit import audit_dir  # noqa: E402
 # TTL. A free-text token was the gate's bypass (Codex review on PR #149,
 # comment 3936208945); design review docs/design/2026-09-04-approval-token-and-audit-lock-dr.md.
 import hashlib as _hashlib
+import os as _os
 import re as _re
 import secrets as _secrets
 import time as _time
@@ -60,8 +61,14 @@ _TOKEN_RE = _re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 
 def _approvals_dir() -> Path:
     d = audit_dir() / "approvals"
-    d.mkdir(parents=True, exist_ok=True)
+    d.mkdir(mode=0o700, parents=True, exist_ok=True)
+    d.chmod(0o700)  # mkdir leaves an existing directory's mode alone
     return d
+
+
+def _token_path(token: str) -> Path:
+    """The record is named by the token's hash, so a listing reveals no usable token."""
+    return _approvals_dir() / f"{_token_sha256(token)}.json"
 
 
 def _args_sha256(arguments: dict | None) -> str:
@@ -78,7 +85,9 @@ def issue_approval_token(mcp_id: str, capability_id: str | None, arguments: dict
     now = _time.time()
     rec = {"mcp": mcp_id, "capability": capability_id, "arguments_sha256": _args_sha256(arguments),
            "issued_epoch": now, "expires_epoch": now + APPROVAL_TTL_SECONDS}
-    (_approvals_dir() / f"{token}.json").write_text(json.dumps(rec), encoding="utf-8")
+    fd = _os.open(_token_path(token), _os.O_WRONLY | _os.O_CREAT | _os.O_EXCL, 0o600)
+    with _os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(rec, f)
     return token
 
 
@@ -87,7 +96,7 @@ def consume_approval_token(token: str | None, mcp_id: str, capability_id: str | 
     """Validate and consume a token. Returns (ok, reason). Single use."""
     if not token or not isinstance(token, str) or not _TOKEN_RE.match(token):
         return False, "approval token missing or malformed"
-    path = _approvals_dir() / f"{token}.json"
+    path = _token_path(token)
     if not path.is_file():
         return False, "approval token unknown or already used"
     try:
@@ -389,7 +398,7 @@ def dispatch_after_approval(
     }
     write_audit({
         "event": "dispatch",
-        "approval_token": approval_token,
+        "approval_token_sha256": _token_sha256(approval_token),
         "decision": result,
     })
     return result

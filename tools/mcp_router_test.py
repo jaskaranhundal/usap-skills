@@ -11,6 +11,7 @@ capabilities that require approval.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -52,6 +53,20 @@ class ApprovalTokens(unittest.TestCase):
         self.assertNotIn(d["approval_token"], text)
         self.assertIn("approval_token_sha256", text)
 
+    def test_other_accounts_cannot_find_a_token(self):
+        folder = Path(self.tmp.name) / "approvals"
+        folder.mkdir(mode=0o755)
+        folder.chmod(0o755)  # as left behind by 1.17.0 and earlier
+        d = self._route()
+        self.assertEqual([f.name for f in folder.iterdir() if d["approval_token"] in f.name], [])
+        self.assertEqual(folder.stat().st_mode & 0o777, 0o700)
+        self.assertEqual({f.stat().st_mode & 0o777 for f in folder.iterdir()}, {0o600})
+
+    def test_used_token_is_not_logged_in_clear(self):
+        d = self._route()
+        self.r.dispatch_after_approval(d["selected_mcp"], d["selected_capability"], self.args, d["approval_token"])
+        self.assertNotIn(d["approval_token"], "".join(f.read_text() for f in Path(self.tmp.name).glob("*.jsonl")))
+
     def test_token_dispatches_once(self):
         d = self._route()
         first = self.r.dispatch_after_approval(d["selected_mcp"], d["selected_capability"], self.args, d["approval_token"])
@@ -80,7 +95,7 @@ class ApprovalTokens(unittest.TestCase):
 
     def test_expired_token_rejected(self):
         d = self._route()
-        rec_path = Path(self.tmp.name) / "approvals" / f"{d['approval_token']}.json"
+        rec_path = Path(self.tmp.name) / "approvals" / f"{hashlib.sha256(d['approval_token'].encode()).hexdigest()}.json"
         rec = json.loads(rec_path.read_text()); rec["expires_epoch"] = time.time() - 1
         rec_path.write_text(json.dumps(rec))
         res = self.r.dispatch_after_approval(d["selected_mcp"], d["selected_capability"], self.args, d["approval_token"])
