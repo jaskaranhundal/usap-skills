@@ -4,22 +4,22 @@ The Claude Code plugin payload for [USAP](https://github.com/jaskaranhundal/usap
 
 ## What this directory is
 
-Marketplace install reads from here. `commands/` and `skills/` follow the Claude Code plugin layout — directly under the plugin root, not under a nested `.claude/`.
+Marketplace install copies this directory, and nothing else, to the user's machine. It is therefore self-contained:
 
 ```
-plugins/usap-skills/
-├── .claude-plugin/
-│   └── plugin.json        # plugin manifest
-├── commands/
-│   └── usap/              # 7 slash commands (usap:run, usap:fortigate, …)
-└── skills/                # 6 user-invocable orchestrator skills
-    ├── usap-alex/
-    ├── usap-ciso/
-    ├── usap-devsecops/
-    ├── usap-incident-responder/
-    ├── usap-program-manager/
-    └── usap-red-teamer/
+plugins/usap/
+├── .claude-plugin/plugin.json   # plugin manifest (hand-written)
+├── hooks/                       # persona gate (hand-written)
+├── skills/                      # 6 user-invocable orchestrator skills
+├── commands/                    # 6 slash commands (/usap:run, /usap:fortigate, …)
+├── agents/                      # 12 cs-* orchestrators, available as subagents
+├── <domain>/<skill>/            # all 89 skills: SKILL.md, scripts, references, assets
+└── shared/ standards/ tools/ mappings/ registry/ tests/   # what the skills use at run time
 ```
+
+Everything except `.claude-plugin/`, `hooks/` and this README is generated from the repository root by `python3 tools/sync_plugin.py`. Edit the source and run that command; CI rejects a payload that is out of date. `tools/plugin_payload_test.py` copies the plugin to an unrelated directory, checks that every file it mentions exists, and runs every tool there.
+
+Commands, skills and agents start with a note that gives Claude the plugin's directory, because the user's project does not contain these files. `cs-usap-next` is not shipped: it advises maintainers on the state of a checkout.
 
 ## Persona gate hooks
 
@@ -39,13 +39,11 @@ Passes are recorded in the hash-chained audit log under `~/.usap/audit/` (overri
 
 ```
 /plugin marketplace add jaskaranhundal/usap-skills
-/plugin install usap-skills@usap
+/plugin install usap@usap
 ```
 
-The marketplace manifest sits at the repo root (`/.claude-plugin/marketplace.json`) and points here via `source: "./plugins/usap-skills"`.
+The marketplace manifest sits at the repo root (`/.claude-plugin/marketplace.json`) and points here via `source: "./plugins/usap"`.
 
-## Source of truth
+## Source
 
-The skills, agents, and standards the orchestrator commands operate on all live at the **repo root** (`appsec-devsecops/`, `detection/`, `agents/security/`, etc.). This plugin directory only carries the Claude Code surface — the slash commands and orchestrator-skill loaders. When a command reads a domain skill, it walks back to the repo root via the relative paths in the agent definitions.
-
-For the full project — 81 skills across 12 domains, 13 `cs-*` orchestrator agents, the typed 11-field output contract, framework mappings, validators, the design system, and the docs site — see the parent repo's [`README.md`](../../README.md).
+For the full project — 89 skills across 12 domains, 13 `cs-*` orchestrator agents, the typed 11-field output contract, framework mappings, validators, the design system, and the docs site — see the parent repo's [`README.md`](../../README.md).

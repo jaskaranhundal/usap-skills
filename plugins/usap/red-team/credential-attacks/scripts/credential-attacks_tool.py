@@ -21,7 +21,7 @@ lockout, CAPTCHA or MFA); 2 refused out of scope or unauthorized. Stdlib only.
 from __future__ import annotations
 
 import argparse
-import fnmatch
+import importlib.util
 import json
 import sys
 from datetime import datetime, timezone
@@ -31,21 +31,13 @@ from typing import Any, Dict, List, Optional
 SLUG = "credential-attacks"
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
+_scope_spec = importlib.util.spec_from_file_location("scope_match", REPO_ROOT / "shared" / "scripts" / "scope_match.py")
+scope_match = importlib.util.module_from_spec(_scope_spec)
+_scope_spec.loader.exec_module(scope_match)  # type: ignore[union-attr]
 
 
 def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def _in_scope(target: str, rules: List[str]) -> bool:
-    if not rules:
-        return False
-    t = str(target).strip().lower().replace("https://", "").replace("http://", "").split("/")[0]
-    for r in rules:
-        r = str(r).strip().lower()
-        if r == t or fnmatch.fnmatch(t, r) or t.endswith(r.lstrip("*.")):
-            return True
-    return False
 
 
 def _refuse(action: str, rationale: str, target: str, rel: Optional[str], exit_code: int) -> Dict[str, Any]:
@@ -74,7 +66,7 @@ def analyse(t: dict, input_path: Optional[str] = None) -> Dict[str, Any]:
     scope = (t.get("scope") or {}).get("in_scope") or []
     if not t.get("authorized"):
         return _refuse(f"Refuse: no written authorization recorded for {target}.", "SKILL.md requires explicit written authorization before any credential test.", target, rel, 2)
-    if not _in_scope(target, scope):
+    if not scope_match.in_scope(target, scope, (t.get("scope") or {}).get("out_of_scope")):
         return _refuse(f"Refuse: {target} is not in the engagement scope.", "bb_scope_enforcer rules do not match the target; out-of-scope targets are never attacked.", target, rel, 2)
 
     login = t.get("login") or {}

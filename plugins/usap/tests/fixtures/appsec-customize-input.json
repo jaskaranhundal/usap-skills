@@ -1,0 +1,25 @@
+{
+  "ecosystem_name": "RustMicroserviceStack",
+  "language": "rust",
+  "runtime": "actix",
+  "file_extensions": [
+    ".rs",
+    ".toml"
+  ],
+  "top_three_classes": [
+    {
+      "class": "unsafe-deserial",
+      "rationale": "serde untagged enums can be coerced"
+    },
+    {
+      "class": "use-after-free",
+      "rationale": "concentrated in unsafe blocks; rare elsewhere"
+    },
+    {
+      "class": "panic-in-handler",
+      "rationale": "unwrap/expect in async handlers is a DoS vector"
+    }
+  ],
+  "deployment_surface": "production",
+  "target_path": "/tmp/rust-microservices"
+}

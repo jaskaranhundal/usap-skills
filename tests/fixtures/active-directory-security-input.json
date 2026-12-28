@@ -1,0 +1,25 @@
+{
+  "domain": "corp.example.com",
+  "as_of": "2026-12-01",
+  "krbtgt_password_set": "2021-03-14",
+  "machine_account_quota": 10,
+  "ldap_signing_required": false,
+  "ldap_channel_binding": false,
+  "smb_signing_required": true,
+  "ntlmv1_allowed": false,
+  "spooler_on_domain_controllers": true,
+  "gpp_passwords_in_sysvol": false,
+  "laps_deployed": true,
+  "accounts": [
+    {"name": "svc-backup", "privileged": true, "spn": true, "managed": false, "password_length": 12, "password_set": "2019-06-02", "rc4_allowed": true},
+    {"name": "svc-web", "spn": true, "managed": true},
+    {"name": "WEB01$", "unconstrained_delegation": true},
+    {"name": "DC01$", "domain_controller": true, "unconstrained_delegation": true, "dcsync": true},
+    {"name": "old-sync", "dcsync": true, "dcsync_expected": false}
+  ],
+  "certificate_templates": [
+    {"name": "WebUser", "published": true, "low_privileged_enroll": true, "low_privileged_write": false, "requester_supplies_subject": true, "client_authentication": true, "manager_approval": false},
+    {"name": "WebServer", "published": true, "low_privileged_enroll": true, "low_privileged_write": false, "requester_supplies_subject": true, "client_authentication": false, "manager_approval": false}
+  ],
+  "observations": []
+}

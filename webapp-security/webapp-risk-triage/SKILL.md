@@ -11,7 +11,7 @@ metadata:
   usap_level: "L3"
   frameworks:
     mitre_attack: [T1190]
-    owasp_top10: [A01, A03, A05, A07]
+    owasp_top10: [A01, A02, A05, A07]
 user-invocable: true
 allowed-tools: "Read Grep Glob"
 disallowed-tools: "Bash(rm:*) Bash(sudo:*)"
@@ -55,7 +55,7 @@ A triage is only complete when every output field below is populated with corrob
 ## Reasoning Procedure
 
 1. **Read the finding payload.** Required fields: `finding_type` (string), `target_url` (string), `auth_state` (`anonymous` / `authenticated` / `admin`), `evidence` (array of source records).
-2. **Classify the OWASP category.** Use keyword heuristics first (`sql` → A03, `auth` → A07, `redirect` → A01), then refine with the finding body. If ambiguous, emit two candidates with confidences.
+2. **Classify the OWASP category.** Use keyword heuristics first OWASP Top 10:2025 (`sql` → A05, `auth` → A07, `redirect` → A01), then refine with the finding body. If ambiguous, emit two candidates with confidences.
 3. **Score severity.** Multiply (data sensitivity tier) × (auth state weight) × (exploit availability). `admin` + `critical-data` + `public-exploit` is `critical`; `anonymous` + `low-data` + `theoretical` is `informational`.
 4. **Scope blast radius.** Identify the affected route, asset, and downstream service. Note any tenant boundaries crossed.
 5. **Recommend next agent.** Use the routing table below. Pick exactly one when confidence ≥ 0.7, two when confidence is 0.5–0.7.
@@ -98,7 +98,7 @@ Optional fields populated when applicable: `mitre_ttps` (`T1190` for exploit cas
 `scripts/webapp-risk-triage_tool.py` is the runnable triage. It accepts a JSON finding via `--input`, prints a 11-field payload to stdout. Run with no input for a sample finding:
 
 ```bash
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --demo --output json
 ```
 
 The default sample finding is a high-severity SQL-injection in an authenticated API route. The tool routes it to `response/incident-classification` with a confidence of 0.92.

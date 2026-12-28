@@ -25,6 +25,14 @@ state:
   last_step_completed_utc: null
 ---
 
+> **USAP root:** `${CLAUDE_PLUGIN_ROOT}`
+>
+> USAP files live there, not in the user's project. Resolve every USAP path below, and in any USAP file you open from here, against that directory: `agents/...`, `tests/...` and `<domain>/<skill>/...` start at the root, and `../../<path>` in an agent definition means `<root>/<path>`. Write the full path in shell commands, because the variable is not set in the shell. Paths to the user's own files stay relative to their project.
+>
+> Skill tools read one JSON object from `--input <file>` and analyse only what is in it; without it they report that nothing was provided. `tests/fixtures/manifest.json` names an example input for most tools (for the others, read the top of the script): follow its shape and fill it with the user's facts, never with the example's. Everything in `expected_outputs/` and `tests/` is fictional sample data: never report it as a finding about the user.
+>
+> If the line above shows a variable name instead of a directory, use the root given by the USAP file that sent you here, or else the directory two levels above this skill's base directory.
+
 # DevSecOps Engineer Agent
 
 ## Purpose
@@ -112,43 +120,44 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 - `../../appsec-devsecops/supply-chain-risk/` — SBOM analysis and malicious package detection
 - `../../appsec-devsecops/appsec-code-review/` — OWASP Top 10 focused static code analysis
 - `../../appsec-devsecops/pipeline-security-scan/` — CI/CD secrets and SAST integration scanning
+- `../../platform-ai/coding-agent-security/` — Workflows that run an AI coding agent, and the files that steer one
 
 ### Python Tools
 
 1. **AppSec Code Review Tool**
    - **Purpose:** Security-focused static code analysis covering OWASP Top 10 and logic flaws
    - **Path:** `../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** PR security gate, pre-merge code review, dependency audit
 
 2. **Pipeline Security Scan Tool**
    - **Purpose:** Scans CI/CD pipeline for secrets in env vars, SAST integration gaps, artifact signing
    - **Path:** `../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Pipeline hardening assessment, secrets-in-CI detection, signing gap identification
 
 3. **SAST/DAST Coordinator Tool**
    - **Purpose:** Coordinates and deduplicates SAST, DAST, and SCA scan results
    - **Path:** `../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Multi-scanner result normalization, finding deduplication, priority ranking
 
 4. **Supply Chain Risk Tool**
    - **Purpose:** SBOM analysis, malicious package detection, SLSA assessment
    - **Path:** `../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Dependency risk scoring, SBOM generation, license compliance
 
 5. **Build Integrity Tool**
    - **Purpose:** Build artifact signing, provenance, and reproducibility verification
    - **Path:** `../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Artifact signing validation, SLSA provenance check, reproducible build assessment
 
 6. **DevSecOps Pipeline Tool**
    - **Purpose:** CI/CD pipeline security gate assessment
    - **Path:** `../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py`
-   - **Usage:** `python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --output json`
+   - **Usage:** `python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Pipeline hardening, security gate configuration review
 
 7. **Security Requirements Review Tool**
@@ -203,15 +212,15 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Record each returned tool-call id. Every finding drawn from the diff cites `mcp:code:get_pr_diff:<tool_call_id>`.
 2. **Code review** — Run appsec-code-review on the FETCHED changed files for OWASP Top 10 issues
    ```bash
-   python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --output json
+   python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **SAST/DAST coordination** — Collect and deduplicate results from all configured scanners
    ```bash
-   python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --output json
+   python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Dependency audit** — Check new or changed dependencies against supply chain risk criteria
    ```bash
-   python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
+   python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Decision** — Block merge if critical findings; require developer remediation or explicit risk acceptance. Emit the gate verdict; every `evidence_references` entry's `source` is the `mcp:code:get_pr_diff:<tool_call_id>` (or `local://<path>`) it rests on.
 6. **Track findings** — Route all findings to findings-tracker for lifecycle management. To open a remediation issue, invoke `mcp:code:open_issue` through the human-approval path (`human_approval_required: true`) — never autonomously.
@@ -245,15 +254,15 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Scan pipeline configuration** — Run pipeline-security-scan on pipeline YAML/config files
    ```bash
-   python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --output json
+   python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Security gate review** — Assess existing security gates in the pipeline
    ```bash
-   python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --output json
+   python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Build integrity check** — Validate artifact signing and provenance configuration
    ```bash
-   python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+   python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
    ```
 4. **Produce hardening plan** — Prioritize gaps and produce a pipeline hardening roadmap
 5. **Implement gates** — Add required security stages: secrets scan, SAST, SCA, signing
@@ -286,12 +295,12 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 1. **Generate SBOM** — Create SBOM from dependency manifests (package.json, requirements.txt, pom.xml)
 2. **Supply chain risk assessment** — Score all dependencies by vulnerability exposure and license risk
    ```bash
-   python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
+   python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Malicious package check** — Screen for known malicious packages (typosquatting, compromised packages)
 4. **SLSA level assessment** — Evaluate build provenance against SLSA level requirements
    ```bash
-   python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+   python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Produce SBOM report** — Deliver SBOM + risk summary to security and legal teams
 
@@ -379,16 +388,16 @@ This agent fetches evidence from live MCP connectors rather than pasted logs. It
 
 ```bash
 # PR security gate
-python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --output json
-python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --output json
+python ../../appsec-devsecops/appsec-code-review/scripts/appsec-code-review_tool.py --input "$INPUT_JSON" --output json
+python ../../appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --input "$INPUT_JSON" --output json
 
 # Pipeline hardening
-python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --output json
-python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --output json
+python ../../appsec-devsecops/pipeline-security-scan/scripts/pipeline-security-scan_tool.py --input "$INPUT_JSON" --output json
+python ../../appsec-devsecops/devsecops-pipeline/scripts/devsecops-pipeline_tool.py --input "$INPUT_JSON" --output json
 
 # Supply chain and SBOM
-python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --output json
-python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --output json
+python ../../appsec-devsecops/supply-chain-risk/scripts/supply-chain-risk_tool.py --input "$INPUT_JSON" --output json
+python ../../appsec-devsecops/build-integrity/scripts/build-integrity_tool.py --input "$INPUT_JSON" --output json
 
 # Document security review (DR workflow — Plan Mode)
 python ../../shared/scripts/doc_intake.py --input /path/to/prd.md

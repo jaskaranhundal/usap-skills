@@ -99,7 +99,7 @@
       "name": "Ransomware Detonation — BlackCat Successor Variant",
       "confirmed": true,
       "actor_type": "ransomware_gang",
-      "mitre_ttps": ["T1486", "T1490", "T1489", "T1562.001"],
+      "mitre_ttps": ["T1486", "T1490", "T1489", "T1685"],
       "indicators": {
         "encrypted_hosts_confirmed": 142,
         "total_windows_endpoints": 710,

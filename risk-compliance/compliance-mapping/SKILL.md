@@ -156,8 +156,7 @@ All outputs
 
 ## Knowledge Sources
 
-- `references/regulatory_frameworks.md` — Full framework requirements and notification rules
-- `references/control_failure_matrix.md` — Control failure to framework mapping
+- `references/workflow.md` — Step-by-step procedure for this skill
 
 ## Runtime Contract
 - ../../agents/compliance-mapping.yaml

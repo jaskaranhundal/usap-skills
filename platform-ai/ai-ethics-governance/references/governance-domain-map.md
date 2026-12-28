@@ -37,7 +37,7 @@ High-risk AI systems must provide human-intelligible explanations for decisions 
 
 **SHAP/LIME integration check**: model endpoints must expose a `/explain` interface or equivalent side-channel producing feature attribution scores.
 
-**Right to explanation**: any decision made about an individual must be explainable in plain language within 72 hours of request (EU AI Act Article 13, GDPR Article 22).
+**Right to explanation**: any decision made about an individual must be explainable in plain language on request (EU AI Act Article 86, GDPR Article 22). The law sets no 72-hour limit; agree a response time internally.
 
 **Counterfactual explanations**: systems making adverse decisions must be capable of generating "what would need to change for a different outcome" responses.
 

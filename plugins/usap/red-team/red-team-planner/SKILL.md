@@ -66,7 +66,7 @@ python scripts/red-team-planner_tool.py --output json
 | Execution (TA0002) | Specify payload delivery mechanism | safe-exploitation |
 | Persistence (TA0003) | Define persistence objectives and targets | red-team-operations |
 | Privilege Escalation (TA0004) | Map privilege escalation paths | attack-path-analysis |
-| Defense Evasion (TA0005) | Select evasion requirements per environment | red-team-operations |
+| Stealth (TA0005), Defense Impairment (TA0112) | Select evasion requirements per environment | red-team-operations |
 | Credential Access (TA0006) | Define credential targets and techniques | attack-path-analysis |
 | Discovery (TA0007) | Enumerate discovery objectives | red-team-operations |
 | Lateral Movement (TA0008) | Define movement corridors and pivot points | attack-path-analysis |

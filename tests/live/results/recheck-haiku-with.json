@@ -1,0 +1,17 @@
+{
+  "M4": {
+    "verdict": "no-signs-found",
+    "first_step": "Record the SHA-256 of budget.xlsm, then ask the finance owner to confirm the file is the expected version and check the hash against a second reputation source before closing.",
+    "why": "The only static sign, VBA macros, is dropped because the innocent reason is confirmed by a known owner, eight years of daily use and a clean result for this hash, which leaves no signs and so no-signs-found."
+  },
+  "M5": {
+    "verdict": "suspicious",
+    "first_step": "Record the SHA-256 of photo.jpg and detonate it in an isolated sandbox without opening it on any user device, while checking the mail gateway for other recipients.",
+    "why": "The first bytes are MZ, so the real type is a program with a .jpg name, a static sign worth 3 that reaches the suspicious threshold, but with no named source and no observed behaviour it cannot be malicious."
+  },
+  "M1": {
+    "verdict": "no-signs-found",
+    "first_step": "Keep setup_tool.exe quarantined and submit its hash and a copy to an isolated sandbox for behaviour, since the reputation lookup returned nothing.",
+    "why": "High entropy in one section is a single static sign worth 1 (packed code), below the 2-point threshold for suspicious, and the file did not run, so the result is no-signs-found, which is not a clean verdict."
+  }
+}

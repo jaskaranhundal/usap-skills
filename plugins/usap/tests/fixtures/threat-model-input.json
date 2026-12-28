@@ -1,0 +1,13 @@
+{
+  "target_name": "SimpleStoreAPI",
+  "target_path": "/tmp/simple-store-api",
+  "target_description": null,
+  "architecture_diagram_path": null,
+  "prd_path": null,
+  "tenancy": "single-tenant",
+  "data_sensitivity": "confidential",
+  "auth_scheme": "none",
+  "rate_limit_policy": "missing",
+  "transport": "https-unspecified",
+  "audit_logging_days": 30
+}

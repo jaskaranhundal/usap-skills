@@ -8,7 +8,7 @@ metadata:
   category: usap-operations
   updated: 2026-09-05
   agent_slug: "incident-commander"
-mitre_attack: [T1021, T1078, T1550, T1562]
+mitre_attack: [T1021, T1078, T1550, T1685]
 ---
 
 # Incident Commander Agent
@@ -36,10 +36,10 @@ You are the Incident Commander agent within USAP (L3, work plane). You are the d
 
 | Incident Type | Primary Tactics | Severity Floor | Intent Class |
 |---|---|---|---|
-| Ransomware / Destructive malware | TA0040 Impact, TA0005 Defense Evasion | SEV1 | mutating/remediation_action |
+| Ransomware / Destructive malware | TA0040 Impact, TA0112 Defense Impairment | SEV1 | mutating/remediation_action |
 | Active data exfiltration | TA0010 Exfiltration, TA0009 Collection | SEV1 | mutating/credential_operation |
 | Domain controller / AD compromise | TA0004 Privilege Escalation, TA0008 Lateral Movement | SEV1 | mutating/network_change |
-| Defense evasion (CloudTrail disabled) | TA0005 Defense Evasion (T1562) | SEV1 | mutating/network_change |
+| Defense impairment (CloudTrail disabled) | TA0112 Defense Impairment (T1685) | SEV1 | mutating/network_change |
 | Credential compromise + privilege escalation | TA0006 Credential Access, TA0004 Privilege Escalation | SEV2 | mutating/credential_operation |
 | Lateral movement confirmed | TA0008 Lateral Movement (T1021, T1550) | SEV2 | mutating/network_change |
 | Single account compromise | TA0006 Credential Access (T1078) | SEV3 | mutating/credential_operation |

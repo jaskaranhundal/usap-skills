@@ -11,7 +11,7 @@ USAP runs anywhere an LLM runs. Every skill is a self-contained `SKILL.md` syste
 /plugin install usap@usap
 ```
 
-Activates 7 slash commands (`/usap:run`, `/usap:fortigate`, `/usap:orchestrate`, `/usap:challenge`, `/usap:compare`, `/usap:test`, `/usap:README`), 6 orchestrator personas (`@usap-alex`, `@usap-ciso`, `@usap-devsecops`, `@usap-incident-responder`, `@usap-program-manager`, `@usap-red-teamer`), and the bundled MCP server (Splunk/GitHub/Slack reference adapters in safe fixture mode).
+Activates 6 slash commands (`/usap:run`, `/usap:fortigate`, `/usap:orchestrate`, `/usap:challenge`, `/usap:compare`, `/usap:test`), 6 orchestrator personas (`@usap-alex`, `@usap-ciso`, `@usap-devsecops`, `@usap-incident-responder`, `@usap-program-manager`, `@usap-red-teamer`), and the bundled MCP server (Splunk/GitHub/Slack reference adapters in safe fixture mode).
 
 ---
 
@@ -53,7 +53,7 @@ python3 tools/mcp_server.py                 # run USAP as an MCP server over std
 python3 tools/mcp_server_test.py            # 32-assertion end-to-end smoke test
 python3 tools/output_contract.py <payload>  # validate a payload against the contract + evidence gate
 python3 shared/scripts/epss_scorer.py --cve CVE-2021-44228   # reproducible EPSS from the FIRST feed
-python3 tools/validate_skill.py --all       # validate all 81 skills
+python3 tools/validate_skill.py --all       # validate all 89 skills
 ```
 
 ---

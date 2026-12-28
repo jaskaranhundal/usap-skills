@@ -36,7 +36,7 @@ Assesses Linux, Windows, and macOS system configurations against CIS Benchmarks,
 | World-writable system files | Critical | T1222 |
 | Unpatched local privilege-escalation CVE | Critical | T1068 |
 | Weak SSH configuration | High | T1021.004 |
-| Missing audit logging (auditd / Windows Event Log) | High | T1562.002 |
+| Missing audit logging (auditd / Windows Event Log) | High | T1685.001 |
 | SUID/SGID binary outside baseline | High | T1548.001 |
 | Cleartext protocol service (Telnet, FTP, rsh) | High | T1040 |
 | SELinux / AppArmor disabled or permissive | High | T1068 |

@@ -16,6 +16,7 @@ Skills in the Risk & Compliance domain quantify enterprise risk, model threats a
 | cyber-insurance | Evaluates cyber insurance policy coverage adequacy against a library of incident scenarios. Identifies sublimit exposures, exclusion risks, and coverage gaps relative to the organization's current risk profile. | Annual policy renewal preparation, post-incident coverage review, M&A insurance due diligence |
 | internal-audit-assurance | Collects, organizes, and validates controls evidence for audit engagements. Tests control operating effectiveness and identifies exceptions for SOC 2, ISO 27001, SOX IT general controls, and FedRAMP. | SOC 2 Type II audit evidence package, ISO 27001 surveillance audit prep, FedRAMP annual assessment |
 | quantum-security-readiness | Assesses the organization's cryptographic asset inventory against NIST PQC standards (FIPS 203, FIPS 204, FIPS 205). Scores migration readiness and produces a prioritized cryptographic migration register. | PQC migration program initiation, cryptographic inventory baseline, board-level quantum risk brief |
+| cra-incident-reporting | EU Cyber Resilience Act: whether an event must be reported, and the 24-hour, 72-hour and final deadlines. | An exploited vulnerability or severe incident in a product sold in the EU |
 
 ---
 
@@ -44,49 +45,49 @@ Run any skill tool directly from the repository root. All tools accept `--help` 
 **enterprise-risk-assessment**
 ```bash
 python risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --help
-python risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --scope enterprise --risk-appetite board-approved-2024 --output json
+python risk-compliance/enterprise-risk-assessment/scripts/enterprise-risk-assessment_tool.py --input input.json --output json
 ```
 
 **risk-threat-modeling**
 ```bash
 python risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py --help
-python risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py --model payment-service-dfd-v3 --methodology stride --output json
+python risk-compliance/risk-threat-modeling/scripts/risk-threat-modeling_tool.py --input input.json --output json
 ```
 
 **compliance-mapping**
 ```bash
 python risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --help
-python risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --frameworks gdpr,pci-dss,iso27001 --control-inventory current --output json
+python risk-compliance/compliance-mapping/scripts/compliance-mapping_tool.py --input input.json --output json
 ```
 
 **regulatory-horizon**
 ```bash
 python risk-compliance/regulatory-horizon/scripts/regulatory-horizon_tool.py --help
-python risk-compliance/regulatory-horizon/scripts/regulatory-horizon_tool.py --region eu,us --sector financial --lookahead-days 180 --output json
+python risk-compliance/regulatory-horizon/scripts/regulatory-horizon_tool.py --input input.json --output json
 ```
 
 **privacy-dpia**
 ```bash
 python risk-compliance/privacy-dpia/scripts/privacy-dpia_tool.py --help
-python risk-compliance/privacy-dpia/scripts/privacy-dpia_tool.py --processing-activity customer-analytics --data-categories personal,behavioral --output json
+python risk-compliance/privacy-dpia/scripts/privacy-dpia_tool.py --input input.json --output json
 ```
 
 **cyber-insurance**
 ```bash
 python risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --help
-python risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --policy current --scenario-set ransomware,data-breach,cloud-outage --output json
+python risk-compliance/cyber-insurance/scripts/cyber-insurance_tool.py --input input.json --output json
 ```
 
 **internal-audit-assurance**
 ```bash
 python risk-compliance/internal-audit-assurance/scripts/internal-audit-assurance_tool.py --help
-python risk-compliance/internal-audit-assurance/scripts/internal-audit-assurance_tool.py --framework soc2 --control-domain security --period 2024-q4 --output json
+python risk-compliance/internal-audit-assurance/scripts/internal-audit-assurance_tool.py --input input.json --output json
 ```
 
 **quantum-security-readiness**
 ```bash
 python risk-compliance/quantum-security-readiness/scripts/quantum-security-readiness_tool.py --help
-python risk-compliance/quantum-security-readiness/scripts/quantum-security-readiness_tool.py --scope enterprise --nist-pqc-set fips203,fips204,fips205 --output json
+python risk-compliance/quantum-security-readiness/scripts/quantum-security-readiness_tool.py --input input.json --output json
 ```
 
 ---

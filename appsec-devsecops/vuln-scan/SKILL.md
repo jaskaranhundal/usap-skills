@@ -10,7 +10,7 @@ metadata:
   agent_slug: "vuln-scan"
   frameworks:
     mitre_attack: [T1190, T1078, T1552.001]
-    owasp_top10: [A01, A03, A05, A06]
+    owasp_top10: [A01, A02, A03, A05]
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: "Read Glob Grep Bash(git:*) Bash(find:*) Bash(grep:*)"
@@ -104,7 +104,7 @@ Output payload conforms to `standards/output-contract.md`. Required fields popul
 `scripts/vuln-scan_tool.py` accepts a target path JSON via `--input`, reads the threat model at `<target_path>/THREAT_MODEL.md`, emits findings.
 
 ```bash
-python3 appsec-devsecops/vuln-scan/scripts/vuln-scan_tool.py --output json
+python3 appsec-devsecops/vuln-scan/scripts/vuln-scan_tool.py --demo --output json
 ```
 
 ## References

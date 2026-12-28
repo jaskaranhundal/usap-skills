@@ -4,7 +4,7 @@
   "hubId": "usap-secrets-exposure",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Secrets Exposure",
+  "description": "USAP agent skill for Secrets and Credential Exposure Detection. Use for scanning repositories, pipelines, and runtime environments for exposed secrets, API keys, tokens, and credentials — includes entropy analysis, blast-radius estimation, and revocation prioritization.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {

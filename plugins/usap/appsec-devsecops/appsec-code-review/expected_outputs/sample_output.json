@@ -7,9 +7,9 @@
   "severity": "critical",
   "key_findings": [
     "acme/payments: 4 finding(s) (2 critical, 1 high, 1 medium)",
-    "critical A03 SQLi in report query [CWE-89] @ src/reports.py:88",
+    "critical A05 SQLi in report query [CWE-89] @ src/reports.py:88",
     "critical A07 JWT alg=none accepted [CWE-287] @ src/auth.py:42",
-    "high A05 DEBUG=True in prod config [CWE-16] @ config/prod.py:3",
+    "high A02 DEBUG=True in prod config [CWE-16] @ config/prod.py:3",
     "medium A09 Card PAN written to log [CWE-778] @ src/pay.py:210"
   ],
   "evidence_references": [
@@ -18,8 +18,8 @@
       "ref": "code-review findings"
     },
     {
-      "source": "https://owasp.org/Top10/",
-      "ref": "OWASP Top 10:2021"
+      "source": "https://owasp.org/Top10/2025/",
+      "ref": "OWASP Top 10:2025"
     },
     {
       "source": "local://appsec-devsecops/appsec-code-review/SKILL.md",
@@ -33,7 +33,8 @@
   "timestamp_utc": "2026-09-05T08:47:43Z",
   "findings": [
     {
-      "owasp": "A03",
+      "owasp": "A05",
+      "owasp_note": "read as 2021 because CWE-89 maps to A05 in 2025",
       "name": "SQLi in report query",
       "cwe": "CWE-89",
       "file": "src/reports.py",
@@ -43,6 +44,7 @@
     },
     {
       "owasp": "A07",
+      "owasp_note": null,
       "name": "JWT alg=none accepted",
       "cwe": "CWE-287",
       "file": "src/auth.py",
@@ -51,22 +53,24 @@
       "approach": "Session management, JWT validation, password storage"
     },
     {
-      "owasp": "A05",
+      "owasp": "A02",
+      "owasp_note": null,
       "name": "DEBUG=True in prod config",
       "cwe": "CWE-16",
       "file": "config/prod.py",
       "line": 3,
       "severity": "high",
-      "approach": "Default credentials, debug flags, exposed admin endpoints"
+      "approach": "Default credentials, debug flags, exposed admin endpoints, XML external entities"
     },
     {
       "owasp": "A09",
+      "owasp_note": null,
       "name": "Card PAN written to log",
       "cwe": "CWE-778",
       "file": "src/pay.py",
       "line": 210,
       "severity": "medium",
-      "approach": "Sensitive data in logs, missing security-event logging"
+      "approach": "Sensitive data in logs, missing security-event logging and alerting"
     }
   ],
   "mitre_ttps": [],

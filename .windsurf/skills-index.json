@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at_utc": "2026-09-04T20:22:06Z",
+  "generated_at_utc": "2026-12-27T09:26:24Z",
   "target": ".windsurf",
   "skills": [
     {
@@ -42,6 +42,14 @@
       "description": "USAP agent skill for AppSec finding triage. Use for reading VULN-FINDINGS.json from the vuln-scan skill, verifying each finding against the threat model, deduplicating across runs, ranking by exploitability + business impact, and emitting a TRIAGE.md hit list the patch-candidate skill consumes.",
       "path": ".windsurf/skills/finding-triage.md",
       "target_path": "appsec-devsecops/finding-triage/SKILL.md"
+    },
+    {
+      "slug": "mobile-app-security",
+      "domain": "appsec-devsecops",
+      "name": "mobile-app-security",
+      "description": "USAP agent skill for Mobile App Security. Use for reviewing an Android or iOS app before release: manifest, network config, Info.plist, token storage, exported components, deep links and embedded keys.",
+      "path": ".windsurf/skills/mobile-app-security.md",
+      "target_path": "appsec-devsecops/mobile-app-security/SKILL.md"
     },
     {
       "slug": "patch-candidate",
@@ -196,12 +204,28 @@
       "target_path": "detection/detection-engineering/SKILL.md"
     },
     {
+      "slug": "malware-triage",
+      "domain": "detection",
+      "name": "malware-triage",
+      "description": "USAP agent skill for Malware Triage. Use for a first, static look at a suspicious file: real type, hashes, scripts and macros, reputation and sandbox results, and whether to isolate the device.",
+      "path": ".windsurf/skills/malware-triage.md",
+      "target_path": "detection/malware-triage/SKILL.md"
+    },
+    {
       "slug": "network-exposure",
       "domain": "detection",
       "name": "network-exposure",
       "description": "USAP agent skill for Network Exposure. Use for Identify network segmentation and exposure weaknesses.",
       "path": ".windsurf/skills/network-exposure.md",
       "target_path": "detection/network-exposure/SKILL.md"
+    },
+    {
+      "slug": "phishing-triage",
+      "domain": "detection",
+      "name": "phishing-triage",
+      "description": "USAP agent skill for Phishing Triage. Use for triaging a reported email or message: forged senders, look-alike domains, QR and device codes, payment fraud, and what to do after a click.",
+      "path": ".windsurf/skills/phishing-triage.md",
+      "target_path": "detection/phishing-triage/SKILL.md"
     },
     {
       "slug": "secrets-exposure",
@@ -332,6 +356,14 @@
       "target_path": "governance/vulnerability-management/SKILL.md"
     },
     {
+      "slug": "active-directory-security",
+      "domain": "identity-access",
+      "name": "active-directory-security",
+      "description": "USAP agent skill for Active Directory Security. Use for reviewing on-premises Active Directory: Kerberoasting, delegation, certificate templates, replication rights and relay, or signs of takeover.",
+      "path": ".windsurf/skills/active-directory-security.md",
+      "target_path": "identity-access/active-directory-security/SKILL.md"
+    },
+    {
       "slug": "cryptography-key-management",
       "domain": "identity-access",
       "name": "cryptography-key-management",
@@ -362,6 +394,14 @@
       "description": "USAP agent skill for Insider & Physical Risk. Evaluate insider threat indicators, analyze behavioral signals, and assess physical access security controls.",
       "path": ".windsurf/skills/insider-physical-risk.md",
       "target_path": "identity-access/insider-physical-risk/SKILL.md"
+    },
+    {
+      "slug": "saas-oauth-risk",
+      "domain": "identity-access",
+      "name": "saas-oauth-risk",
+      "description": "USAP agent skill for SaaS and OAuth Access Risk. Use for reviewing third-party app grants and integration tokens, vendor token theft, or takeover through help-desk resets and device codes.",
+      "path": ".windsurf/skills/saas-oauth-risk.md",
+      "target_path": "identity-access/saas-oauth-risk/SKILL.md"
     },
     {
       "slug": "pentest-reporting",
@@ -404,12 +444,28 @@
       "target_path": "platform-ai/ai-ethics-governance/SKILL.md"
     },
     {
+      "slug": "coding-agent-security",
+      "domain": "platform-ai",
+      "name": "coding-agent-security",
+      "description": "USAP agent skill for Coding Agent Security. Use for checking a repository before an AI coding agent opens it, and your own: instruction files, hooks, settings, and CI workflows that run agents.",
+      "path": ".windsurf/skills/coding-agent-security.md",
+      "target_path": "platform-ai/coding-agent-security/SKILL.md"
+    },
+    {
       "slug": "guardrail",
       "domain": "platform-ai",
       "name": "guardrail",
       "description": "USAP agent skill for Guardrail. Enforce approval gates, RBAC role policies, intent_type boundaries, and safety rules for the USAP control plane.",
       "path": ".windsurf/skills/guardrail.md",
       "target_path": "platform-ai/guardrail/SKILL.md"
+    },
+    {
+      "slug": "mcp-server-security",
+      "domain": "platform-ai",
+      "name": "mcp-server-security",
+      "description": "USAP agent skill for MCP Server Security. Use for reviewing MCP servers and tool definitions before or after installation: poisoned or changed tools, missing auth, broad scopes, unapproved servers.",
+      "path": ".windsurf/skills/mcp-server-security.md",
+      "target_path": "platform-ai/mcp-server-security/SKILL.md"
     },
     {
       "slug": "orchestrator",
@@ -562,6 +618,14 @@
       "description": "USAP agent skill for Multi-Framework Compliance Mapping. Use for mapping organizational controls to NIST, ISO 27001, SOC 2, PCI-DSS, HIPAA, GDPR, and NIS2 simultaneously, identifying coverage gaps, producing rationalized control cross-walk tables, and reducing duplicate evidence collection across frameworks.",
       "path": ".windsurf/skills/compliance-mapping.md",
       "target_path": "risk-compliance/compliance-mapping/SKILL.md"
+    },
+    {
+      "slug": "cra-incident-reporting",
+      "domain": "risk-compliance",
+      "name": "cra-incident-reporting",
+      "description": "USAP agent skill for EU Cyber Resilience Act reporting. Use for deciding whether an exploited vulnerability or severe incident in a product must be reported, and by when (24 h, 72 h, final).",
+      "path": ".windsurf/skills/cra-incident-reporting.md",
+      "target_path": "risk-compliance/cra-incident-reporting/SKILL.md"
     },
     {
       "slug": "cyber-insurance",

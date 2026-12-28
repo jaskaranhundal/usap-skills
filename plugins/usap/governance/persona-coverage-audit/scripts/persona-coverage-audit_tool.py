@@ -44,7 +44,9 @@ from typing import Dict, List, Optional
 
 SLUG = "persona-coverage-audit"
 REPO_ROOT = Path(__file__).resolve().parents[3]
-GATE = REPO_ROOT / "plugins" / "usap" / "hooks" / "usap_gate.py"
+# In the repository the gate sits inside the plugin; in an installed plugin REPO_ROOT is the plugin.
+GATE = next((p for p in (REPO_ROOT / "plugins" / "usap" / "hooks" / "usap_gate.py", REPO_ROOT / "hooks" / "usap_gate.py")
+             if p.exists()), REPO_ROOT / "hooks" / "usap_gate.py")
 WRITE_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 
 

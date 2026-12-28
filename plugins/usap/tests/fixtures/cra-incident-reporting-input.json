@@ -1,0 +1,38 @@
+{
+  "as_of": "2026-11-05T12:00:00Z",
+  "product": {
+    "name": "Example Gateway 4",
+    "on_eu_market": true,
+    "in_scope": true
+  },
+  "role": "manufacturer",
+  "events": [
+    {
+      "id": "VULN-17",
+      "kind": "vulnerability",
+      "actively_exploited": true,
+      "aware": "2026-11-03T08:30:00Z",
+      "fix_available": null,
+      "users_informed": false,
+      "filed": {
+        "early_warning": "2026-11-04T07:50:00Z"
+      }
+    },
+    {
+      "id": "INC-4",
+      "kind": "incident",
+      "severe": true,
+      "aware": "2026-11-01T10:00:00Z",
+      "users_informed": true,
+      "filed": {
+        "early_warning": "2026-11-02T09:00:00Z"
+      }
+    },
+    {
+      "id": "VULN-18",
+      "kind": "vulnerability",
+      "actively_exploited": false,
+      "aware": "2026-11-04T08:00:00Z"
+    }
+  ]
+}

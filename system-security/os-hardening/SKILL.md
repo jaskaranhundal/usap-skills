@@ -40,7 +40,7 @@ You NEVER execute changes. You ALWAYS produce structured JSON output conforming 
 |---|---|---|---|
 | World-writable system files | Critical | detect | T1222 |
 | Weak SSH configuration | High | detect | T1021.004 |
-| Missing audit logging (auditd/WEL) | High | detect | T1562.002 |
+| Missing audit logging (auditd/WEL) | High | detect | T1685.001 |
 | SUID/SGID binaries outside baseline | High | detect | T1548.001 |
 | Unneeded services running | Medium | analyze | T1203 |
 | Missing kernel hardening (ASLR, NX, Seccomp) | High | detect | T1055 |

@@ -4,7 +4,7 @@
   "hubId": "usap-agent-integrity-monitor",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Agent Integrity Monitor",
+  "description": "USAP agent skill for AI Agent Integrity Monitoring. Use for detecting prompt injection attempts, instruction override, goal drift, and behavioral deviation in autonomous AI agents — monitors production agent sessions against behavioral baselines and raises integrity violations before they produce harmful outputs.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {

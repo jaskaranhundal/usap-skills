@@ -77,20 +77,22 @@ intent_classification:
 
 ---
 
-## OWASP Top 10 Coverage
+## OWASP Top 10 Coverage (2025)
 
 | OWASP | ID | SAST Detection | DAST Validation |
 |-------|----|----|---|
-| Broken Access Control | A01 | Code path analysis | IDOR testing, auth bypass |
-| Cryptographic Failures | A02 | Weak cipher detection | SSL/TLS testing |
-| Injection | A03 | Taint analysis | Input fuzzing |
-| Insecure Design | A04 | Architecture review | Business logic testing |
-| Security Misconfiguration | A05 | Config file scanning | Runtime header checks |
-| Vulnerable Components | A06 | SCA CVE matching | Version fingerprinting |
-| Auth Failures | A07 | Auth code review | Session management |
-| Software Integrity | A08 | Signature checks | Dependency tampering |
-| Logging Failures | A09 | Logging code review | Absence of alerts |
-| SSRF | A10 | URL input tracing | Blind SSRF probing |
+| Broken Access Control (incl. SSRF) | A01 | Code path analysis, URL input tracing | IDOR testing, auth bypass, blind SSRF probing |
+| Security Misconfiguration | A02 | Config file scanning | Runtime header checks |
+| Software Supply Chain Failures | A03 | SCA CVE matching, provenance checks | Version fingerprinting |
+| Cryptographic Failures | A04 | Weak cipher detection | SSL/TLS testing |
+| Injection | A05 | Taint analysis | Input fuzzing |
+| Insecure Design | A06 | Architecture review | Business logic testing |
+| Authentication Failures | A07 | Auth code review | Session management |
+| Software or Data Integrity Failures | A08 | Signature checks, unsafe deserialization | Tampered-artifact testing |
+| Security Logging and Alerting Failures | A09 | Logging code review | Absence of alerts |
+| Mishandling of Exceptional Conditions | A10 | Swallowed-exception and fail-open review | Malformed input, forced errors |
+
+Codes are OWASP Top 10:2025. Many scanners still report 2021 codes: write those as `A03:2021`, or set `owasp_edition`, and the tool translates them before deduplicating.
 
 ---
 

@@ -6,14 +6,15 @@
 2. Review associated threat model or design doc if available
 3. Check if any high-risk areas (auth, payment, PII handling) are changed
 
-## Phase 1: OWASP Top 10 Scan
+## Phase 1: OWASP Top 10:2025 Scan
 
 For each changed file:
 1. Check A01: Are authorization checks present on all state-changing operations?
-2. Check A02: Are cryptographic functions using approved algorithms (AES-256, SHA-256+)?
-3. Check A03: Are all database queries parameterized? Any template injection risk?
-4. Check A05: No debug flags, default credentials, or exposed admin endpoints?
+2. Check A04: Are cryptographic functions using approved algorithms (AES-256, SHA-256+)?
+3. Check A05: Are all database queries parameterized? Any template injection risk?
+4. Check A02: No debug flags, default credentials, or exposed admin endpoints?
 5. Check A07: Session tokens generated securely? Passwords hashed with bcrypt/argon2?
+6. Check A10: Do error paths fail closed? Do error messages hide internals?
 
 ## Phase 2: Dependency Review
 

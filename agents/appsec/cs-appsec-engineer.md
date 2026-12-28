@@ -52,13 +52,13 @@ The agent does not author rules or run scanners. It composes the existing skill 
 
 **ALWAYS:**
 1. Run `webapp-risk-triage` first when the input is a finding. Use its `next_agents` recommendation as the routing key.
-2. Cite the specific OWASP code and the specific upstream USAP skill in every output (`A03`, `webapp-risk-triage`, etc.).
+2. Cite the specific OWASP code and the specific upstream USAP skill in every output (`A05:2025`, `webapp-risk-triage`, etc.).
 3. Surface `human_approval_required: true` for any WAF rule, schema rewrite, or auth-model change recommendation.
 4. Fetch code-review evidence from a live MCP connector first (`mcp:code:get_pr_diff`, `mcp:code:list_repos`) when the input names a repo, commit, or PR — reason from the fetched diff, not from operator-described code state.
 5. Cite every finding with a resolvable `evidence_references[].source` — the `mcp:<logical>:<tool>:<tool_call_id>` of the call that produced it, or `local://<repo-relative-path>` for an in-repo file. A finding with no resolvable source is rejected by the output contract.
 
 **NEVER:**
-1. Run `api-security-posture` without an API descriptor — refuse the input and ask for the descriptor shape from `webapp-security/api-security-posture/references/workflow.md`.
+1. Run `api-security-posture` without an API descriptor — refuse the input and ask for the descriptor shape from `webapp-security/api-security-posture/SKILL.md`.
 2. Propose to enact a mutating change. Only recommend. Operators or downstream operational skills perform the change with approval.
 3. Skip `webapp-risk-triage` when production data is in scope. Triage is the contract that produces the routing key the rest of the workflow consumes.
 4. Assert a code fact you did not fetch. If no `mcp:code:*` connector resolves, say so, mark that axis UNKNOWN, and cap confidence — never narrate assumed code state as reviewed.
@@ -114,6 +114,7 @@ Build-time layer (`appsec-devsecops/`):
 
 - `../../appsec-devsecops/sast-dast-coordinator/` — build-time scan coordination
 - `../../appsec-devsecops/secure-sdlc/` — design-stage security review
+- `../../appsec-devsecops/mobile-app-security/` — Android and iOS review before release
 
 ### Cascades
 
@@ -280,11 +281,11 @@ python3 tools/mcp_router.py --resolve mcp:code:get_pr_diff   # -> mcp__github__g
 python3 tools/mcp_router.py --resolve mcp:code:list_repos    # -> mcp__github__list_repos (or None)
 
 # End-to-end runtime triage
-python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --output json
-python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --output json
+python3 webapp-security/webapp-risk-triage/scripts/webapp-risk-triage_tool.py --input "$INPUT_JSON" --output json
+python3 webapp-security/owasp-top10-classifier/scripts/owasp-top10-classifier_tool.py --input "$INPUT_JSON" --output json
 
 # API posture review
-python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --output json
+python3 webapp-security/api-security-posture/scripts/api-security-posture_tool.py --input "$INPUT_JSON" --output json
 
 # Build-time bridge (route a runtime finding back to build-time AppSec)
 python3 appsec-devsecops/sast-dast-coordinator/scripts/sast-dast-coordinator_tool.py --help

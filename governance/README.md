@@ -45,55 +45,55 @@ Run any skill tool directly from the repository root. All tools accept `--help` 
 **security-architecture**
 ```bash
 python governance/security-architecture/scripts/security-architecture_tool.py --help
-python governance/security-architecture/scripts/security-architecture_tool.py --architecture cloud-migration --framework zero-trust --output json
+python governance/security-architecture/scripts/security-architecture_tool.py --input input.json --output json
 ```
 
 **security-policy-control**
 ```bash
 python governance/security-policy-control/scripts/security-policy-control_tool.py --help
-python governance/security-policy-control/scripts/security-policy-control_tool.py --policy-set enterprise --framework iso27001 --output json
+python governance/security-policy-control/scripts/security-policy-control_tool.py --input input.json --output json
 ```
 
 **security-awareness**
 ```bash
 python governance/security-awareness/scripts/security-awareness_tool.py --help
-python governance/security-awareness/scripts/security-awareness_tool.py --program enterprise --period last-quarter --output json
+python governance/security-awareness/scripts/security-awareness_tool.py --input input.json --output json
 ```
 
 **findings-tracker**
 ```bash
 python governance/findings-tracker/scripts/findings-tracker_tool.py --help
-python governance/findings-tracker/scripts/findings-tracker_tool.py --source all --sla-band critical --output json
+python governance/findings-tracker/scripts/findings-tracker_tool.py --input input.json --output json
 ```
 
 **vulnerability-management**
 ```bash
 python governance/vulnerability-management/scripts/vulnerability-management_tool.py --help
-python governance/vulnerability-management/scripts/vulnerability-management_tool.py --scope enterprise --cvss-floor 7.0 --epss-threshold 0.3 --output json
+python governance/vulnerability-management/scripts/vulnerability-management_tool.py --input input.json --output json
 ```
 
 **metrics-reporting**
 ```bash
 python governance/metrics-reporting/scripts/metrics-reporting_tool.py --help
-python governance/metrics-reporting/scripts/metrics-reporting_tool.py --period last-30-days --metrics all --audience board --output json
+python governance/metrics-reporting/scripts/metrics-reporting_tool.py --input input.json --output json
 ```
 
 **knowledge-management**
 ```bash
 python governance/knowledge-management/scripts/knowledge-management_tool.py --help
-python governance/knowledge-management/scripts/knowledge-management_tool.py --incident-id INC-2024-0042 --output json
+python governance/knowledge-management/scripts/knowledge-management_tool.py --input input.json --output json
 ```
 
 **security-posture-score**
 ```bash
 python governance/security-posture-score/scripts/security-posture-score_tool.py --help
-python governance/security-posture-score/scripts/security-posture-score_tool.py --domains all --period last-quarter --output json
+python governance/security-posture-score/scripts/security-posture-score_tool.py --input input.json --output json
 ```
 
 **ciso-brief-generator**
 ```bash
 python governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --help
-python governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --audience board --period last-quarter --format narrative --output json
+python governance/ciso-brief-generator/scripts/ciso-brief-generator_tool.py --input input.json --output json
 ```
 
 ---

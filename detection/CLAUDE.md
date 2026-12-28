@@ -24,6 +24,8 @@ Subdomains covered by this domain:
 | Skill | Slug | Primary Tool | MITRE Coverage |
 |---|---|---|---|
 | threat-hunting | detection/threat-hunting | threat-hunting_tool.py | TA0009, TA0006, TA0007 |
+| phishing-triage | detection/phishing-triage | phishing-triage_tool.py | T1566, T1684.001, T1528, T1657 |
+| malware-triage | detection/malware-triage | malware-triage_tool.py | T1204.002, T1027, T1036, T1486 |
 | secrets-exposure | detection/secrets-exposure | secrets-exposure_tool.py | T1552, T1078 |
 | behavioral-analytics | detection/behavioral-analytics | behavioral-analytics_tool.py | TA0006, T1078, T1133 |
 | telemetry-signal-quality | detection/telemetry-signal-quality | telemetry-signal-quality_tool.py | (Data Quality) |
@@ -41,17 +43,19 @@ All skill paths are relative from the repository root as `detection/<slug>/`. Fo
 
 | Tool | Path | Purpose | Key Args |
 |---|---|---|---|
-| threat-hunting_tool.py | detection/threat-hunting/scripts/threat-hunting_tool.py | Executes hunt playbooks, scores hypotheses, estimates dwell time | `--playbook`, `--lookback-days`, `--output` |
+| threat-hunting_tool.py | detection/threat-hunting/scripts/threat-hunting_tool.py | Executes hunt playbooks, scores hypotheses, estimates dwell time | `--input`, `--output json` |
+| phishing-triage_tool.py | detection/phishing-triage/scripts/phishing-triage_tool.py | Triages reported messages: forged senders, look-alike domains, QR and device codes, payment fraud, and the first step after a click | `--eml`, `--input`, `--output json` |
+| malware-triage_tool.py | detection/malware-triage/scripts/malware-triage_tool.py | First static look at a suspicious file: real type, hashes, macros and scripts, reputation, and whether to isolate the device | `--file`, `--input`, `--output json` |
 | secrets-exposure_tool.py | detection/secrets-exposure/scripts/secrets-exposure_tool.py | Analyses one SecurityFact: secret type, false-positive indicators, confidence factors, blast radius, attacker timeline, recommendation; exits 0/1/2 | `--input`, `--output` |
 | scan_for_secrets.py | detection/secrets-exposure/scripts/scan_for_secrets.py | Raw secrets scan runner invoked by secrets-exposure_tool | `--path`, `--format` |
 | pre_analysis.py | detection/secrets-exposure/scripts/pre_analysis.py | Pre-scan validation and context setup for secrets exposure | `--target`, `--config` |
-| behavioral-analytics_tool.py | detection/behavioral-analytics/scripts/behavioral-analytics_tool.py | UEBA entity risk scoring, insider threat pattern detection, account takeover identification | `--entity`, `--baseline-days`, `--risk-threshold`, `--output` |
-| telemetry-signal-quality_tool.py | detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py | Assesses data source health, dedup confidence, normalization error rates | `--source`, `--window`, `--output` |
-| network-exposure_tool.py | detection/network-exposure/scripts/network-exposure_tool.py | Open port enumeration, firewall rule analysis, internet-facing service inventory | `--target`, `--ports`, `--output` |
-| attack-surface-management_tool.py | detection/attack-surface-management/scripts/attack-surface-management_tool.py | Discovers public-facing assets: domains, IPs, ports, web properties | `--org`, `--scope`, `--output` |
-| threat-intelligence_tool.py | detection/threat-intelligence/scripts/threat-intelligence_tool.py | IOC enrichment, actor attribution, TTP mapping to ATT&CK | `--ioc`, `--type`, `--output` |
-| detection-engineering_tool.py | detection/detection-engineering/scripts/detection-engineering_tool.py | Rule authoring, coverage gap analysis, alert fidelity scoring | `--rule`, `--coverage-map`, `--output` |
-| deception-honeypot_tool.py | detection/deception-honeypot/scripts/deception-honeypot_tool.py | Honeypot placement strategy, canary token generation, lateral movement trap design | `--environment`, `--density`, `--output` |
+| behavioral-analytics_tool.py | detection/behavioral-analytics/scripts/behavioral-analytics_tool.py | UEBA entity risk scoring, insider threat pattern detection, account takeover identification | `--input`, `--output json` |
+| telemetry-signal-quality_tool.py | detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py | Assesses data source health, dedup confidence, normalization error rates | `--input`, `--output json` |
+| network-exposure_tool.py | detection/network-exposure/scripts/network-exposure_tool.py | Open port enumeration, firewall rule analysis, internet-facing service inventory | `--input`, `--output json` |
+| attack-surface-management_tool.py | detection/attack-surface-management/scripts/attack-surface-management_tool.py | Discovers public-facing assets: domains, IPs, ports, web properties | `--input`, `--output json` |
+| threat-intelligence_tool.py | detection/threat-intelligence/scripts/threat-intelligence_tool.py | IOC enrichment, actor attribution, TTP mapping to ATT&CK | `--input`, `--output json` |
+| detection-engineering_tool.py | detection/detection-engineering/scripts/detection-engineering_tool.py | Rule authoring, coverage gap analysis, alert fidelity scoring | `--input`, `--output json` |
+| deception-honeypot_tool.py | detection/deception-honeypot/scripts/deception-honeypot_tool.py | Honeypot placement strategy, canary token generation, lateral movement trap design | `--input`, `--output json` |
 
 ---
 
@@ -160,7 +164,7 @@ This gate runs before every scheduled hunt sprint and before any reactive hunt t
 | Execution | TA0002 | threat-hunting, behavioral-analytics, detection-engineering |
 | Persistence | TA0003 | deception-honeypot, threat-hunting, behavioral-analytics |
 | Privilege Escalation | TA0004 | behavioral-analytics, secrets-exposure, threat-hunting |
-| Defense Evasion | TA0005 | threat-hunting, detection-engineering, behavioral-analytics |
+| Stealth, Defense Impairment | TA0005, TA0112 | threat-hunting, detection-engineering, behavioral-analytics |
 | Credential Access | TA0006 | secrets-exposure, threat-hunting, behavioral-analytics |
 | Discovery | TA0007 | threat-hunting, deception-honeypot, network-exposure |
 | Lateral Movement | TA0008 | threat-hunting, behavioral-analytics, deception-honeypot |
@@ -232,7 +236,7 @@ python detection/<slug>/scripts/<tool>.py --help
 Example:
 
 ```bash
-python detection/threat-hunting/scripts/threat-hunting_tool.py --playbook wmi-lateral-movement --lookback-days 30 --output json
+python detection/threat-hunting/scripts/threat-hunting_tool.py --input input.json --output json
 python detection/secrets-exposure/scripts/secrets-exposure_tool.py --input tests/fixtures/secrets-exposure-input.json --output json
-python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --source all --window 24h --output json
+python detection/telemetry-signal-quality/scripts/telemetry-signal-quality_tool.py --input input.json --output json
 ```

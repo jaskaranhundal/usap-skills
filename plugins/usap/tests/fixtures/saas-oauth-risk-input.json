@@ -1,0 +1,90 @@
+{
+  "tenant": "example.com",
+  "settings": {
+    "user_consent": "allowed",
+    "device_code_flow": "allowed"
+  },
+  "grants": [
+    {
+      "app": "Chat assistant connector",
+      "platform": "salesforce",
+      "scopes": [
+        "api",
+        "refresh_token"
+      ],
+      "consent": "admin",
+      "publisher_verified": true,
+      "owner": "revops@example.com",
+      "users": 140,
+      "last_used_days": 0,
+      "vendor_compromised": true,
+      "new_network_use": true
+    },
+    {
+      "app": "PDF Tools Free",
+      "platform": "microsoft365",
+      "scopes": [
+        "Mail.Read",
+        "offline_access"
+      ],
+      "consent": "user",
+      "publisher_verified": false,
+      "owner": null,
+      "users": 1,
+      "last_used_days": 0,
+      "vendor_compromised": false,
+      "new_network_use": false
+    },
+    {
+      "app": "Old backup job",
+      "platform": "google",
+      "scopes": [
+        "https://www.googleapis.com/auth/drive"
+      ],
+      "consent": "admin",
+      "publisher_verified": true,
+      "owner": "it@example.com",
+      "users": 0,
+      "last_used_days": 210,
+      "vendor_compromised": false,
+      "new_network_use": false
+    },
+    {
+      "app": "Meeting scheduler",
+      "platform": "microsoft365",
+      "scopes": [
+        "Calendars.ReadWrite"
+      ],
+      "consent": "admin",
+      "publisher_verified": true,
+      "owner": "it@example.com",
+      "users": 320,
+      "last_used_days": 0,
+      "vendor_compromised": false,
+      "new_network_use": false
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-11-03T14:02:00Z",
+      "user": "b.ortega@example.com",
+      "type": "helpdesk_reset"
+    },
+    {
+      "time": "2026-11-03T14:09:00Z",
+      "user": "b.ortega@example.com",
+      "type": "device_registered"
+    },
+    {
+      "time": "2026-11-03T14:31:00Z",
+      "user": "b.ortega@example.com",
+      "type": "consent_grant",
+      "app": "PDF Tools Free"
+    },
+    {
+      "time": "2026-11-03T09:00:00Z",
+      "user": "k.lind@example.com",
+      "type": "mfa_reset"
+    }
+  ]
+}

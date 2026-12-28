@@ -104,6 +104,12 @@ validate:plugin-mirror:
     - changes: ["agents/**/*", "plugins/usap/**/*", "tools/sync_plugin.py", ".gitlab-ci.yml"]
     - if: '$CI_COMMIT_BRANCH =~ /^(dev|main)$/'
 
+validate:attack-ids:
+  # Retired or unknown MITRE ATT&CK technique IDs. MEASURED 2026-12-26: exit 0. BLOCKING.
+  stage: validate
+  script:
+    - python3 tools/validate_attack_ids.py
+
 validate:invocation:
   # MEASURED on the merged tree 2026-08-14: 80 total, 79 OK, 1 WARN, 0 FAIL,
   # exit 1. --strict treats WARN as failure. The single WARN is

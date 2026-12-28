@@ -4,7 +4,7 @@
   "hubId": "usap-devsecops-pipeline",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Devsecops Pipeline",
+  "description": "USAP agent skill for DevSecOps Pipeline Security. Use for assessing security gate completeness in CI/CD pipelines, pipeline configuration review, SAST/DAST integration gaps, secret scanning in pipeline YAML, and security toolchain hardening.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {

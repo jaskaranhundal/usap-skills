@@ -4,7 +4,7 @@
   "hubId": "usap-internal-audit-assurance",
   "schema": "skill-1.0.0",
   "version": "1.0.0",
-  "description": "USAP skill for Internal Audit Assurance",
+  "description": "USAP agent skill for Internal Audit and Controls Assurance. Use for planning and executing internal security audits, collecting admissible controls evidence for SOC 2, ISO 27001, SOX, and FedRAMP, testing control operating effectiveness, and producing board-ready audit findings with root cause analysis and management responses.",
   "author": "USAP Team",
   "license": "MIT",
   "entrypoint": {

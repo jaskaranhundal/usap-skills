@@ -10,7 +10,7 @@ metadata:
   agent_slug: "threat-model"
   frameworks:
     mitre_attack: [T1190, T1059, T1078]
-    owasp_top10: [A01, A04]
+    owasp_top10: [A01, A06]
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: "Read Glob Grep"
@@ -113,7 +113,7 @@ Output payload conforms to `standards/output-contract.md`. Required fields:
 `scripts/threat-model_tool.py` is the runnable model builder. Accepts a target descriptor JSON via `--input` and emits both the THREAT_MODEL.md artifact AND the 11-field contract payload.
 
 ```bash
-python3 appsec-devsecops/threat-model/scripts/threat-model_tool.py --output json
+python3 appsec-devsecops/threat-model/scripts/threat-model_tool.py --demo --output json
 ```
 
 ## References

@@ -8,12 +8,12 @@
   "key_findings": [
     "DE-REVIEW-2026-Q3: 5 technique(s) required, 4 rule(s) reviewed, 4 coverage gap(s) (2 critical), 3 designed, 3 tuning item(s)",
     "GAP critical: no rule for T1098.001 -> template 'IAM User Created Then Given Admin Policy'",
-    "GAP critical: rules exist but none in production with available telemetry for T1562.008 -> template 'CloudTrail Logging Stopped'",
+    "GAP critical: rules exist but none in production with available telemetry for T1685.002 -> template 'CloudTrail Logging Stopped'",
     "GAP high: rules exist but none in production with available telemetry for T1110 -> template 'Multiple Failed Logins Followed by Success'",
     "GAP medium: no rule for T1047",
     "SIEM-0142 (T1110, production): noisy but complete -> Tune precision first",
     "EDR-0210 (T1059.001, production): partial coverage -> Deploy, document the recall gap",
-    "SIEM-0301 (T1562.008, draft): unmeasured -> Measure precision and recall against a clean baseline and an attack replay before production",
+    "SIEM-0301 (T1685.002, draft): unmeasured -> Measure precision and recall against a clean baseline and an attack replay before production",
     "SIEM-0088 (T1204, production): useless -> Redesign",
     "SIEM-0142: false-positive rate 11% over 7 days exceeds the 5% SLA; add exclusions for documented automation and re-baseline",
     "SIEM-0142: required telemetry not available: Windows Security Log; rule cannot fire",
@@ -30,8 +30,8 @@
       "ref": "T1098.001"
     },
     {
-      "source": "https://attack.mitre.org/techniques/T1562/008/",
-      "ref": "T1562.008"
+      "source": "https://attack.mitre.org/techniques/T1685/002/",
+      "ref": "T1685.002"
     },
     {
       "source": "https://attack.mitre.org/techniques/T1110/",
@@ -70,9 +70,9 @@
       "note": "production deployment is a mutating change (device_config_change); approval by soc_lead"
     },
     {
-      "rule_id": "DE-T1562-008",
+      "rule_id": "DE-T1685-002",
       "title": "CloudTrail Logging Stopped",
-      "technique": "T1562.008",
+      "technique": "T1685.002",
       "format": "sigma",
       "logic": "eventName in (StopLogging, DeleteTrail); false positives: authorised infrastructure changes (verify with change management)",
       "precision_estimate": 0.85,
@@ -134,7 +134,7 @@
     },
     {
       "rule_id": "SIEM-0301",
-      "technique": "T1562.008",
+      "technique": "T1685.002",
       "status": "draft",
       "precision": null,
       "recall": null,
@@ -142,7 +142,7 @@
       "fidelity": "unmeasured",
       "recommended_action": "Measure precision and recall against a clean baseline and an attack replay before production",
       "missing_telemetry": [],
-      "note": "SIEM-0301 (T1562.008, draft): unmeasured -> Measure precision and recall against a clean baseline and an attack replay before production"
+      "note": "SIEM-0301 (T1685.002, draft): unmeasured -> Measure precision and recall against a clean baseline and an attack replay before production"
     },
     {
       "rule_id": "SIEM-0088",
@@ -164,8 +164,8 @@
       "priority": "critical"
     },
     {
-      "technique": "T1562.008",
-      "gap_description": "rules exist but none in production with available telemetry for T1562.008",
+      "technique": "T1685.002",
+      "gap_description": "rules exist but none in production with available telemetry for T1685.002",
       "priority": "critical"
     },
     {
@@ -190,7 +190,7 @@
     "T1098.001",
     "T1110",
     "T1204",
-    "T1562.008"
+    "T1685.002"
   ],
   "affected_assets": []
 }

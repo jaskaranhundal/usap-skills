@@ -2,7 +2,7 @@
 name: detection-engineering
 description: USAP agent skill for Detection Engineering. Design, validate, and tune detection rules across SIEM, EDR, and cloud telemetry to minimize dwell time and maximize detection fidelity.
 license: MIT
-mitre_attack: [T1059.001, T1098.001, T1110, T1562.008]
+mitre_attack: [T1059.001, T1098.001, T1110, T1685.002]
 nist_csf: [DE.AE-02, DE.AE-07, DE.CM-01, DE.CM-09]
 metadata:
   version: "2.0.0"
@@ -11,7 +11,7 @@ metadata:
   updated: 2026-09-04
   agent_slug: "detection-engineering"
   frameworks:
-    mitre_attack: [T1059.001, T1098.001, T1110, T1562.008]
+    mitre_attack: [T1059.001, T1098.001, T1110, T1685.002]
     nist_csf: [DE.AE-02, DE.AE-07, DE.CM-01, DE.CM-09]
 ---
 
@@ -89,7 +89,7 @@ detection:
 level: critical
 ```
 
-### Defense Evasion — CloudTrail Disabled (T1562.008)
+### Defense Impairment — CloudTrail Disabled (T1685.002)
 ```sigma
 title: CloudTrail Logging Stopped
 logsource:

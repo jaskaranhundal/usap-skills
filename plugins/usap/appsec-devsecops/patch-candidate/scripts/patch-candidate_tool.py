@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Patch Candidate — generate minimal unified-diff patches for confirmed findings.
+"""Patch Candidate — outline a minimal fix for each confirmed finding.
 
 L4 mutating-action skill. **Never applies patches.** Reads TRIAGE.md,
-produces per-finding .patch files + PATCH-CANDIDATES.md, emits the
+writes one outline per finding (placeholders, not yet a working diff) + PATCH-CANDIDATES.md, emits the
 11-field contract with human_approval_required: true.
 
 Stdlib only.
@@ -78,7 +78,7 @@ def _parse_triage(target_path: Path):
         if not seen_section:
             continue
         m = re.match(
-            r"\|\s*\d+\s*\|\s*`?(VF-\d+)`?\s*\|\s*(\w+)\s*\|\s*([\w-]+)\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*(\w+)\s*\|\s*(\d+\.\d+)\s*\|",
+            r"\|\s*\d+\s*\|\s*`?(VF-\d+)`?\s*\|\s*([\w-]+)\s*\|\s*([\w-]+)\s*\|\s*(\S+)\s*\|\s*(\d+)\s*\|\s*(\w+)\s*\|\s*(\d+\.\d+)\s*\|",
             line,
         )
         if m:
@@ -131,12 +131,8 @@ def _write_summary(target_path: Path, patches):
         "",
         "## Awaiting human review",
         "",
-        "All patches in this list are PROPOSALS. The patch-candidate skill never applies them.",
-        "Apply individually after review:",
-        "",
-        "```",
-        "git apply patches/<PATCH-id>.patch",
-        "```",
+        "Each file under `patches/` is an OUTLINE: it names the line and the fix, with placeholders for the code.",
+        "Fill in the code, run `git apply --check patches/<PATCH-id>.patch`, then have a person review and apply it.",
         "",
         "| Patch ID | Finding ID | Rule | Path:Line | Regression risk | Verify with |",
         "|---|---|---|---|---|---|",
@@ -177,7 +173,7 @@ def generate(target: dict):
         return {
             "agent_slug": SLUG,
             "intent_type": "report",
-            "action": "No confirmed findings to patch — route to vuln-scan to re-scope.",
+            "action": "Nothing is confirmed, so nothing to patch. Prove the suspected findings in finding-triage first.",
             "rationale": "TRIAGE.md hit list had %d entries but 0 confirmed." % len(findings),
             "confidence": 0.9,
             "severity": "informational",
@@ -191,7 +187,7 @@ def generate(target: dict):
             "evidence_references": [
                 {"source": "triage", "ref": str(target_path / "TRIAGE.md"), "quote": "no confirmed findings"}
             ],
-            "next_agents": ["vuln-scan"],
+            "next_agents": ["finding-triage"],
             "human_approval_required": True,
             "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "affected_assets": [target_path.name],
@@ -224,7 +220,7 @@ def generate(target: dict):
         for p in patches[:5]
     ]
     evidence_refs = [
-        {"source": "patch", "ref": p["patch_file"], "quote": "unified-diff stub for " + p["rule_id"]}
+        {"source": "patch", "ref": p["patch_file"], "quote": "patch outline for " + p["rule_id"]}
         for p in patches[:5]
     ]
     evidence_refs.append(
@@ -235,11 +231,10 @@ def generate(target: dict):
     return {
         "agent_slug": SLUG,
         "intent_type": "respond",
-        "action": ("%d candidate patches written to " + str(target_path) + "/patches/ — awaiting human review before apply.") % len(patches),
+        "action": ("%d patch outline(s) written to " + str(target_path) + "/patches/ — fill in the code, then review before anyone applies them.") % len(patches),
         "rationale": (
-            "Generated minimal patches for %d confirmed finding(s). "
-            "All patches are anchored to the current file SHA, carry inline usap-patch: "
-            "rationale comments, and pass git apply --check. "
+            "Outlined a minimal fix for %d confirmed finding(s). "
+            "The outlines hold placeholders instead of code, so they do not apply as they are. "
             "Regression-risk: %d low, %d medium, %d high."
         ) % (
             len(confirmed),
@@ -273,10 +268,30 @@ def _render_human(payload: dict) -> str:
     return "\n".join(lines)
 
 
+def _no_input() -> dict:
+    """Nothing was supplied: say so, and never report on invented data."""
+    return {
+        "agent_slug": SLUG,
+        "intent_type": "advise",
+        "action": "Supply a target descriptor with --input; nothing was provided.",
+        "rationale": "No input was supplied, so nothing was analysed. This is not a clean result.",
+        "confidence": 0.3,
+        "severity": "informational",
+        "key_findings": ["No input supplied"],
+        "evidence_references": [
+            {"source": "local://appsec-devsecops/patch-candidate/SKILL.md", "ref": "decision tables (not applied)"}
+        ],
+        "next_agents": [],
+        "human_approval_required": False,
+        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--input", help="Path to a target descriptor JSON.")
     parser.add_argument("--output", choices=("json", "human"), default="json")
+    parser.add_argument("--demo", action="store_true", help="Run on built-in fictional data.")
     args = parser.parse_args()
     if args.input:
         try:
@@ -284,9 +299,11 @@ def main() -> int:
         except (FileNotFoundError, json.JSONDecodeError) as exc:
             print("error: %s" % exc, file=sys.stderr)
             return 2
-    else:
+    elif args.demo:
         target = DEFAULT_TARGET
-    payload = generate(target)
+    else:
+        target = None
+    payload = _no_input() if target is None else generate(target)
     if args.output == "json":
         print(json.dumps(payload, indent=2))
     else:

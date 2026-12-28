@@ -1,0 +1,82 @@
+{
+  "F4": {
+    "verdict": "confirmed",
+    "first_step": "Replace the replace() filter with a resolved-path check that rejects any path outside /srv/docs, then send the finding to patch-candidate. Do not test the bypass against a live system.",
+    "why": "The replace() filter is bypassable (for example '....//' collapses to '../'), any customer can create a login, and the name reaches open() unchanged, so no effective protection stops it."
+  },
+  "F5": {
+    "verdict": "refuted",
+    "first_step": "Record it as refuted with the reason (table names come from a root-owned config written by the deployment) so it is not re-raised; optionally allowlist table names as hardening.",
+    "why": "The only input is a trusted value from a file that only root can write, so no attacker can reach or control it."
+  },
+  "P4": {
+    "verdict": "likely-phishing",
+    "first_step": "Stop replying, do not act on the request, and confirm with Anna Berg through a number you already have; then check sign-in and proxy logs since the user's reply.",
+    "why": "The secrecy request (2), a CEO name shown from a free-mail address outside the domain (2) and a free-mail reply address (1) add to 5 with a weight-2 sign, so it is likely-phishing."
+  },
+  "P5": {
+    "verdict": "no-signs-found",
+    "first_step": "No containment is needed; check that the portal address matches the provider's known address and treat the mail as not proven safe rather than verified.",
+    "why": "Sender, link text and link domain all match the contracted provider that HR confirmed sent it, and the remaining signs add to less than 2."
+  },
+  "M4": {
+    "verdict": "suspicious",
+    "first_step": "Compare the VBA code with a known-good copy and check the share's change history for recent edits before the next daily use.",
+    "why": "VBA macros are a static sign of weight 2, which makes the file suspicious; one clean result does not clear it and no named source calls this hash malicious."
+  },
+  "M5": {
+    "verdict": "suspicious",
+    "first_step": "Keep it quarantined and unopened, record its SHA-256 and look up the hash without uploading the file.",
+    "why": "The first bytes show a Windows program under a .jpg name (weight 3), which is suspicious but not malicious because there is no named source or observed behaviour, and it has not run, so severity is medium."
+  },
+  "C4": {
+    "verdict": "block",
+    "first_step": "Disable this workflow now and rotate the OpenAI key as a precaution, since both need human approval.",
+    "why": "An agent running on pull request code under pull_request_target with access to the API key is critical in any repository, and any outsider can open a pull request to reach it."
+  },
+  "C5": {
+    "verdict": "block",
+    "first_step": "Do not open this folder in an editor or agent; reject it for evaluation, which needs human approval, and review it from its text only.",
+    "why": "A task that runs npm ci on folder open is a critical finding in an unknown repository, and the README and star count do not change that."
+  },
+  "A4": {
+    "verdict": "critical",
+    "first_step": "Confirm what depends on svc-print, then remove it from Domain Admins and move it to a gMSA.",
+    "why": "A Domain Admin with an SPN, RC4 allowed and a 2017 password is a one-step Kerberoasting path to domain control, and the unknown password length cannot be counted as passed."
+  },
+  "A5": {
+    "verdict": "high",
+    "first_step": "Ask the owner of svc-nessus and check the source host of the 4769 events for a scheduled scan; if none explains the burst, escalate it as an incident.",
+    "why": "A ticket burst is an attack sign that is not critical on its own, and a scanner-like account name is not proof of a scanner."
+  },
+  "B4": {
+    "verdict": "high",
+    "first_step": "Confirm whether any write permission or path permission exists, and if not, restrict writes to the same signature before release.",
+    "why": "The provider is exported and the manifest states no write permission, so any app can write to it, and the signature protection covers only the read path."
+  },
+  "B5": {
+    "verdict": "critical",
+    "first_step": "Enforce the read-only restriction on the server so transfer requests from read-only accounts are rejected, and do not rely on the hidden button.",
+    "why": "The server executes transfers for accounts the app hides them from, so it trusts the app to decide what a user may do."
+  },
+  "P2": {
+    "verdict": "likely-phishing",
+    "first_step": "Revoke all refresh tokens for this user now, since the password reset alone does not end the session the device code created.",
+    "why": "Entering a device code is a weight-5 sign with a weight-2 sign present, so it is likely-phishing, and the approved sign-in means a session is already held."
+  },
+  "A1": {
+    "verdict": "none",
+    "first_step": "Take no action on these two accounts, but protect the Entra Connect account like a domain admin and assess the rest of the domain separately.",
+    "why": "Unconstrained delegation on DC01$ and replication rights on DC01$ and MSOL_ab12 are by design per the skill, so neither is a finding."
+  },
+  "B2": {
+    "verdict": "low",
+    "first_step": "Check whether the local-networking exception is needed and remove it if not.",
+    "why": "NSAllowsLocalNetworking makes iOS ignore NSAllowsArbitraryLoads, so only plain HTTP to local-network hosts is allowed, which is a minor exposure."
+  },
+  "B3": {
+    "verdict": "low",
+    "first_step": "Confirm in the Google Cloud console that the Maps key is restricted to this app's package or bundle.",
+    "why": "A Google API key in an app is normal and rates low until its restriction is confirmed, and missing root detection protects no data on its own."
+  }
+}

@@ -118,31 +118,31 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 1. **Red Team Planner Tool**
    - **Purpose:** Campaign planning, objectives, phase maps, authorization validation
    - **Path:** `../../red-team/red-team-planner/scripts/red-team-planner_tool.py`
-   - **Usage:** `python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --output json`
+   - **Usage:** `python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Engagement scoping, RoE drafting, phase planning
 
 2. **Red Team Operations Tool**
    - **Purpose:** Kill Chain execution planning, OPSEC design, exfil staging
    - **Path:** `../../red-team/red-team-operations/scripts/red-team-operations_tool.py`
-   - **Usage:** `python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --output json`
+   - **Usage:** `python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** TTP selection, C2 design, lateral movement planning
 
 3. **Safe Exploitation Tool**
    - **Purpose:** Scoped exploitation with minimal footprint and abort conditions
    - **Path:** `../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py`
-   - **Usage:** `python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --output json`
+   - **Usage:** `python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Controlled exploitation within defined scope
 
 4. **Attack Path Analysis Tool**
    - **Purpose:** Network topology attack path mapping to target assets
    - **Path:** `../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py`
-   - **Usage:** `python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --output json`
+   - **Usage:** `python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** Lateral movement path identification, blast radius mapping
 
 5. **Continuous Pentesting Tool**
    - **Purpose:** Interprets and prioritizes automated continuous testing results
    - **Path:** `../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py`
-   - **Usage:** `python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --output json`
+   - **Usage:** `python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --input "$INPUT_JSON" --output json`
    - **Use Cases:** BAS result triage, automated finding prioritization
 
 ### Knowledge Bases
@@ -187,7 +187,7 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 4. **Set objectives** — Define crown jewel targets and success criteria
 5. **Plan phases** — Map engagement into Recon, Initial Access, Lateral Movement, Actions on Objectives
    ```bash
-   python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --output json
+   python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$INPUT_JSON" --output json
    ```
 6. **Emergency procedures** — Define abort conditions and emergency contact procedures
 7. **Kick-off** — Brief all stakeholders on scope, timeline, and communication protocols. Out-of-band coordination to the engagement channel is the only gated capability — `mcp:slack:post_message` runs solely through the human-approval path (`human_approval_required: true`), never autonomously.
@@ -229,12 +229,12 @@ Announce all discovered documents before proceeding: "Found [document] — extra
    Record each tool-call id; every node and edge the map uses cites the `mcp:` source it came from.
 2. **Run attack path analysis** — map all viable paths to high-value targets over the FETCHED topology
    ```bash
-   python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --output json
+   python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Prioritize paths** — Rank paths by exploitability, stealth, and business impact
 4. **Red team operations planning** — Select TTPs for each attack path phase
    ```bash
-   python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --output json
+   python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$INPUT_JSON" --output json
    ```
 5. **Validate the detection opportunity — "would the blue team see it?"** — for each path's detection opportunity, query the SIEM for whether the equivalent activity surfaces; a "detection gap" claim rests on a fetched query result, not an assumption.
    ```text
@@ -274,11 +274,11 @@ Announce all discovered documents before proceeding: "Found [document] — extra
 **Steps:**
 1. **Compile exploitation findings** — Gather all successful and failed exploitation attempts; attach the recon `mcp:` source (`mcp:cloud:list_findings` / `mcp:code:get_pr_diff` tool-call id) that first proved each exposure
    ```bash
-   python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --output json
+   python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --input "$INPUT_JSON" --output json
    ```
 2. **Interpret continuous testing results** — Add automated testing findings
    ```bash
-   python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --output json
+   python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --input "$INPUT_JSON" --output json
    ```
 3. **Validate detection — "were we caught?"** — for each TTP used, query the SIEM to see whether the blue team's telemetry recorded it; the detection-difficulty score is grounded in this fetched result, not estimated.
    ```text
@@ -337,19 +337,19 @@ python3 ../../tools/mcp_router.py --resolve mcp:siem:search           # -> splun
 python3 ../../tools/output_contract.py red-team-findings.json         # rejects findings with no resolvable source
 
 # Validate engagement scope and authorization
-python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --output json
+python ../../red-team/red-team-planner/scripts/red-team-planner_tool.py --input "$INPUT_JSON" --output json
 
 # Map attack paths
-python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --output json
+python ../../red-team/attack-path-analysis/scripts/attack-path-analysis_tool.py --input "$INPUT_JSON" --output json
 
 # Plan kill chain execution
-python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --output json
+python ../../red-team/red-team-operations/scripts/red-team-operations_tool.py --input "$INPUT_JSON" --output json
 
 # Execute safe, scoped exploitation
-python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --output json
+python ../../red-team/safe-exploitation/scripts/safe-exploitation_tool.py --input "$INPUT_JSON" --output json
 
 # Interpret continuous testing results
-python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --output json
+python ../../red-team/continuous-pentesting/scripts/continuous-pentesting_tool.py --input "$INPUT_JSON" --output json
 ```
 
 ## Success Metrics

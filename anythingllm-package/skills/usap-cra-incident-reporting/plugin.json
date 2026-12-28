@@ -1,0 +1,41 @@
+{
+  "active": true,
+  "name": "USAP: Cra Incident Reporting",
+  "hubId": "usap-cra-incident-reporting",
+  "schema": "skill-1.0.0",
+  "version": "1.0.0",
+  "description": "USAP agent skill for EU Cyber Resilience Act reporting. Use for deciding whether an exploited vulnerability or severe incident in a product must be reported, and by when (24 h, 72 h, final).",
+  "author": "USAP Team",
+  "license": "MIT",
+  "entrypoint": {
+    "file": "handler.js",
+    "params": {
+      "input": {
+        "description": "JSON input for the skill (findings, posture data, etc.)",
+        "type": "string",
+        "required": false
+      }
+    }
+  },
+  "setup_args": {
+    "USAP_REPO_PATH": {
+      "type": "string",
+      "required": true,
+      "input": {
+        "label": "USAP repo path",
+        "description": "Absolute path to your usap-skills repo",
+        "placeholder": "/Users/you/usap-skills"
+      }
+    }
+  },
+  "examples": [
+    {
+      "prompt": "Run the cra-incident-reporting skill",
+      "call": "{}"
+    },
+    {
+      "prompt": "Analyze with cra-incident-reporting using this data",
+      "call": "{\"input\": \"{}\"}"
+    }
+  ]
+}

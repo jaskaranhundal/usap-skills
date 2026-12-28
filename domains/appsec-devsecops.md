@@ -13,6 +13,7 @@ Skills in this domain secure the software development lifecycle from code review
 | `supply-chain-risk` | L3 | SBOM analysis, malicious package detection (5 categories), SLSA build integrity assessment |
 | `supply-chain-simulation` | L3 | Simulates supply chain attack scenarios to test detection and response capabilities |
 | `appsec-code-review` | L4 | Security-focused static code analysis: OWASP Top 10, logic flaws, dependency audits |
+| `mobile-app-security` | L3 | Reviews Android and iOS apps before release: manifest, network config, Info.plist, token storage, exposed components, embedded keys |
 | `pipeline-security-scan` | L4 | CI/CD pipeline security scanning: secrets in env vars, SAST integration, artifact signing check |
 
 ## Workflow: DevSecOps Security Gate
@@ -21,18 +22,18 @@ Skills in this domain secure the software development lifecycle from code review
 secure-sdlc → appsec-code-review → sast-dast-coordinator → devsecops-pipeline → build-integrity → supply-chain-risk
 ```
 
-## OWASP Top 10 Coverage (2021)
+## OWASP Top 10 Coverage (2025)
 
 - A01: Broken Access Control
-- A02: Cryptographic Failures
-- A03: Injection
-- A04: Insecure Design
-- A05: Security Misconfiguration
-- A06: Vulnerable and Outdated Components
-- A07: Identification and Authentication Failures
-- A08: Software and Data Integrity Failures
-- A09: Security Logging and Monitoring Failures
-- A10: Server-Side Request Forgery
+- A02: Security Misconfiguration
+- A03: Software Supply Chain Failures
+- A04: Cryptographic Failures
+- A05: Injection
+- A06: Insecure Design
+- A07: Authentication Failures
+- A08: Software or Data Integrity Failures
+- A09: Security Logging and Alerting Failures
+- A10: Mishandling of Exceptional Conditions
 
 ## Orchestrator Agent
 
