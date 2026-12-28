@@ -5796,6 +5796,10 @@ python scripts/security-requirements-review_tool.py --input <path/to/doc> --outp
       "source": "document-intake",
       "location": "Section 4.2 — API Design",
       "detail": "Admin endpoint /api/admin/users described with no auth requirement"
+    },
+    {
+      "source": "local://appsec-devsecops/security-requirements-review/SKILL.md",
+      "ref": "document classification and MITRE ATT&CK mapping tables"
     }
   ],
   "next_agents": ["risk-threat-modeling", "compliance-mapping"],

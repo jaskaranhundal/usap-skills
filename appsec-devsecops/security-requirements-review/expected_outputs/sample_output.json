@@ -71,6 +71,10 @@
       "source_document": "payment-platform-prd.md",
       "location": "Section 6.3 — Third-Party Integration",
       "detail": "Payment processor integration described without TLS version requirement or certificate pinning."
+    },
+    {
+      "source": "local://appsec-devsecops/security-requirements-review/SKILL.md",
+      "ref": "document classification and MITRE ATT&CK mapping tables"
     }
   ],
   "next_agents": ["risk-threat-modeling", "compliance-mapping"],
